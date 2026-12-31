@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&family=Fira+Code:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Nunito:wght@400;600;700;800&family=Public+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
+  <script src="assistant.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -22,7 +23,7 @@
         <span>Sarkari<span class="brand-light">Desk</span></span>
       </a>
       <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation"><span></span><span></span></button>
-      <nav class="primary-nav" id="primaryNav" aria-label="Main navigation"><a href="#jobs">Find jobs</a><a href="#websites">Official sites</a><a href="#about">About</a></nav>
+      <nav class="primary-nav" id="primaryNav" aria-label="Main navigation"><a href="#jobs">Find jobs</a><a href="#websites">Official sites</a><a href="#assistant">Ask Mitra</a><a href="#about">About</a></nav>
       <div class="theme-wrap">
         <button class="theme-trigger" id="themeTrigger" aria-haspopup="true" aria-expanded="false" aria-controls="themeMenu"><span class="theme-dot"></span><span id="themeLabel">Newspaper</span><span class="chevron" aria-hidden="true">⌄</span></button>
         <div class="theme-menu" id="themeMenu" role="menu" aria-label="Choose a color theme" hidden></div>
@@ -73,9 +74,58 @@
 
     <section class="official-section" id="websites" aria-labelledby="sitesTitle"><div class="wrap"><div class="section-heading compact"><div><p class="eyebrow">GO TO THE SOURCE</p><h2 id="sitesTitle">Official <em>websites.</em></h2></div><p class="section-note">Always verify details with the recruiting authority.</p></div><div class="site-filters" id="siteFilters" role="group" aria-label="Filter official websites by category"></div><div class="site-directory" id="officialGrid"></div></div></section>
 
+    <section class="assistant-section wrap" id="assistant" aria-labelledby="assistantTitle">
+      <div class="assistant-card">
+        <div class="assistant-copy">
+          <p class="eyebrow">YOUR AI STUDY COMPANION</p>
+          <h2 id="assistantTitle">Ask <em>Mitra.</em></h2>
+          <p>Chat with an AI assistant that knows every job listing and official portal on Sarkari Desk. Bring your own API key from a supported provider — it stays in this browser and is sent directly to your provider, never to us.</p>
+          <ul class="assistant-points">
+            <li>Finds jobs by qualification, age, location or field</li>
+            <li>Explains eligibility, fees, dates and selection stages</li>
+            <li>Points you to the right official portal for your next step</li>
+          </ul>
+          <button class="button-secondary assistant-open" id="aiOpenChat" type="button">Open chat <span aria-hidden="true">↗</span></button>
+        </div>
+        <form class="key-card" id="keyForm" autocomplete="off" aria-label="Connect your own AI provider">
+          <div class="key-card-head"><span class="key-badge">BYOK</span><h3>Connect your own AI provider</h3></div>
+          <label for="aiProvider">Provider</label>
+          <select id="aiProvider"></select>
+          <label for="aiModel">Model</label>
+          <input id="aiModel" type="text" spellcheck="false" autocomplete="off" placeholder="Model name">
+          <label for="aiKey">API key</label>
+          <div class="key-input-row">
+            <input id="aiKey" type="password" spellcheck="false" autocomplete="off" placeholder="Paste your key">
+            <button class="key-toggle" id="aiKeyToggle" type="button" aria-label="Show API key">Show</button>
+          </div>
+          <p class="key-status" id="aiStatus" role="status"></p>
+          <div class="key-actions">
+            <button class="search-submit" type="submit">Save key</button>
+            <button class="button-secondary" id="aiClear" type="button">Remove key</button>
+            <a class="key-link" id="aiKeyLink" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Get a key ↗</a>
+          </div>
+          <p class="key-note">Your key is saved only in this browser's local storage. It is never sent to Sarkari Desk or any server we control.</p>
+        </form>
+      </div>
+    </section>
+
     <section class="about-section wrap" id="about"><div class="about-card"><div class="about-copy"><p class="eyebrow">A LITTLE ABOUT US</p><h2>Good work can<br>change <em>everything.</em></h2><p>Sarkari Desk brings public service opportunities into one calm, clear place. We want every applicant to find the details they need and feel ready for the road ahead.</p><p class="about-story"><strong>Why an owl?</strong> Meet Mitra, our study-room companion. Patient, curious, and always awake for one more page, Mitra is a little reminder that steady preparation opens doors.</p></div><div class="about-owl"><svg class="about-mascot" viewBox="0 0 430 430" aria-hidden="true"></svg><span class="about-stamp">Curiosity<br>takes you<br>places <b>✳</b></span></div></div></section>
   </main>
   <footer class="site-footer"><div class="wrap footer-inner"><a class="brand footer-brand" href="#top"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path class="owl-feather" d="M12 28 17 9l15 11L47 9l5 19v9c0 11-8 18-20 18S12 48 12 37z"/><circle class="owl-eye" cx="24" cy="35" r="8"/><circle class="owl-eye" cx="40" cy="35" r="8"/><circle class="owl-pupil" cx="24" cy="35" r="3"/><circle class="owl-pupil" cx="40" cy="35" r="3"/><path class="owl-beak" d="m28 44 4-5 4 5-4 4z"/></svg><span>Sarkari<span class="brand-light">Desk</span></span></a><p>Data for educational purposes. Please verify all details with official sources.</p><nav aria-label="Footer links"><a href="#jobs">Jobs</a><a href="#websites">Official sites</a><a href="#about">About</a><a href="#top">Back to top ↑</a></nav><small>© <span id="year"></span> Sarkari Desk · Made for your next chapter.</small></div></footer>
+  <button class="chat-fab" id="chatFab" type="button" aria-expanded="false" aria-controls="chatPanel" aria-label="Open Mitra AI chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.2 7.7L3 21l1.8-5.8A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h7M8.5 14h4.5"/></svg><span>Ask Mitra</span></button>
+  <section class="chat-panel" id="chatPanel" aria-label="Mitra AI assistant" hidden>
+    <header class="chat-head">
+      <div><strong>Mitra</strong><span id="chatKeyState">No AI key connected</span></div>
+      <div class="chat-head-actions"><button id="chatClear" type="button" aria-label="Clear conversation" title="Clear conversation">↺</button><button id="chatClose" type="button" aria-label="Close chat" title="Close">×</button></div>
+    </header>
+    <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+    <div class="chat-suggestions" id="chatSuggestions"></div>
+    <form class="chat-form" id="chatForm">
+      <label class="sr-only" for="chatInput">Ask Mitra a question</label>
+      <textarea id="chatInput" rows="1" placeholder="Ask about jobs, eligibility, or how to apply…"></textarea>
+      <button id="chatSend" type="submit" aria-label="Send message">➤</button>
+    </form>
+  </section>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
