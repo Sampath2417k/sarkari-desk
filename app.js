@@ -42,17 +42,30 @@
   const statusDefs = [['all', 'All'], ['Open', 'Open'], ['Closing Soon', 'Closing Soon'], ['Closed', 'Closed'], ['Result Out', 'Result Out'], ['Upcoming', 'Upcoming']];
   const categoryDefs = [['Engineering', 'Engineering'], ['Medical', 'Medical'], ['Defence', 'Defence'], ['Banking', 'Banking'], ['SSC', 'SSC'], ['Diploma', 'Diploma']];
   const ageDefs = [['18-25', '18–25'], ['26-35', '26–35'], ['35+', '35+']];
-  const officialSites = [
-    { name: 'Indian Railways', url: 'https://rrb.gov.in', brand: '#1d4f91', icon: `<rect x="5" y="3" width="14" height="13" rx="4"/><path d="M5 9.5h14"/><circle cx="9" cy="12.5" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="12.5" r="1" fill="currentColor" stroke="none"/><path d="M9 16l-2 4M15 16l2 4M7.5 20h9"/>` },
-    { name: 'University of Delhi', url: 'https://du.ac.in', brand: '#7a1f2b', icon: `<path d="M12 3l7.5 2.8v5.6c0 4.7-3.1 8-7.5 9.6-4.4-1.6-7.5-4.9-7.5-9.6V5.8z"/><path d="M7.6 10.4c1.5-.7 3.1-.5 4.4.5 1.3-1 2.9-1.2 4.4-.5v4.1c-1.5-.7-3.1-.5-4.4.5-1.3-1-2.9-1.2-4.4-.5z"/><path d="M12 10.9v4.1"/>` },
-    { name: 'AIIMS New Delhi', url: 'https://aiims.edu', brand: '#b3261e', icon: `<circle cx="12" cy="12" r="8.6"/><path d="M12 7.4v9.2M7.4 12h9.2" stroke-width="2.2"/>` },
-    { name: 'SSC CGL', url: 'https://ssc.nic.in', brand: '#1e4f8f', icon: `<path d="M9.2 3.5h5.6l1 2.8H8.2z"/><path d="M7 6.6h10"/><circle cx="12" cy="14" r="4.4"/><path d="M12 9.6v8.8M7.6 14h8.8M8.9 10.9l6.2 6.2M15.1 10.9l-6.2 6.2"/><path d="M8 21h8"/>` },
-    { name: 'Income Tax Department', url: 'https://itd.nic.in', brand: '#0f766e', icon: `<circle cx="12" cy="12" r="8.6"/><text x="12" y="16" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" fill="currentColor" stroke="none">₹</text>` },
-    { name: 'Delhi Police', url: 'https://delhipolice.gov.in', brand: '#1e3a8a', icon: `<path d="M12 3l7.2 2.6v5.2c0 4.5-2.9 7.8-7.2 9.7-4.3-1.9-7.2-5.2-7.2-9.7V5.6z"/><path d="M12 7.3l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z" fill="currentColor" stroke="none"/>` },
-    { name: 'IBPS Clerk', url: 'https://ibps.in', brand: '#b45309', icon: `<path d="M3 9.2L12 4l9 5.2"/><path d="M5.2 9.2v7.4M9.5 9.2v7.4M14.5 9.2v7.4M18.8 9.2v7.4"/><path d="M3.5 19.6h17M4.5 16.6h15"/>` },
-    { name: 'State PSC', url: 'https://psc.gov.in', brand: '#6d28d9', icon: `<path d="M12 3.6v1.8"/><path d="M7.5 8.2C7.5 5.9 9.5 4.4 12 4.4s4.5 1.5 4.5 3.8z"/><path d="M4.5 8.2h15"/><path d="M6.2 8.2v8.4M10 8.2v8.4M14 8.2v8.4M17.8 8.2v8.4"/><path d="M4 16.6h16M3 19.8h18"/>` },
-    { name: 'ISRO', url: 'https://isro.gov.in', brand: '#d9480f', icon: `<path d="M14.2 4.2c1.9-1.3 4.2-1.9 6.4-1.7.2 2.2-.4 4.5-1.7 6.4l-5.9 5.9-4.7-4.7z"/><circle cx="16.2" cy="7.8" r="1.4"/><path d="M9.1 9.6l-3.5.9 1.5 3.4M14.4 14.9l-.9 3.5-3.4-1.5M7.6 16.4l-3.2 3.2"/>` }
-  ];
+  const officialIcons = {
+    briefcase: `<rect x="3" y="7.5" width="18" height="12" rx="2.5"/><path d="M9 7.5V5.5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12.5h18"/>`,
+    news: `<rect x="3" y="4.5" width="14" height="15.5" rx="2"/><path d="M17 8h3.5v9.5a2.5 2.5 0 0 1-2.5 2.5M7 9h6M7 12.5h6M7 16h4"/>`,
+    landmark: `<path d="M12 3.6v1.8"/><path d="M7.5 8.2C7.5 5.9 9.5 4.4 12 4.4s4.5 1.5 4.5 3.8z"/><path d="M4.5 8.2h15"/><path d="M6.2 8.2v8.4M10 8.2v8.4M14 8.2v8.4M17.8 8.2v8.4"/><path d="M4 16.6h16M3 19.8h18"/>`,
+    laptop: `<rect x="4" y="5" width="16" height="10.5" rx="1.8"/><path d="M2 19.5h20"/>`,
+    pillar: `<path d="M9.2 3.5h5.6l1 2.8H8.2z"/><path d="M7 6.6h10"/><circle cx="12" cy="14" r="4.4"/><path d="M12 9.6v8.8M7.6 14h8.8M8.9 10.9l6.2 6.2M15.1 10.9l-6.2 6.2"/><path d="M8 21h8"/>`,
+    train: `<rect x="5" y="3" width="14" height="13" rx="4"/><path d="M5 9.5h14"/><circle cx="9" cy="12.5" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="12.5" r="1" fill="currentColor" stroke="none"/><path d="M9 16l-2 4M15 16l2 4M7.5 20h9"/>`,
+    bank: `<path d="M3 9.2L12 4l9 5.2"/><path d="M5.2 9.2v7.4M9.5 9.2v7.4M14.5 9.2v7.4M18.8 9.2v7.4"/><path d="M3.5 19.6h17M4.5 16.6h15"/>`,
+    shield: `<path d="M12 3l7.2 2.6v5.2c0 4.5-2.9 7.8-7.2 9.7-4.3-1.9-7.2-5.2-7.2-9.7V5.6z"/><path d="M12 7.3l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z" fill="currentColor" stroke="none"/>`,
+    anchor: `<circle cx="12" cy="5" r="2.6"/><path d="M12 7.6V21M5 12H3a9 9 0 0 0 18 0h-2"/>`,
+    plane: `<path d="M12 2.3c.9 0 1.5 1.1 1.7 2.6l.5 3.5 6.6 3.4v2.1l-6.6-1.2v4.1l2.1 1.8v1.7L12 19l-4.3.9v-1.7l2.1-1.8v-4.1L3.2 13.9v-2.1l6.6-3.4.5-3.5C10.5 3.4 11.1 2.3 12 2.3z" fill="currentColor" stroke="none"/>`,
+    atom: `<circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/>`,
+    rocket: `<path d="M14.2 4.2c1.9-1.3 4.2-1.9 6.4-1.7.2 2.2-.4 4.5-1.7 6.4l-5.9 5.9-4.7-4.7z"/><circle cx="16.2" cy="7.8" r="1.4"/><path d="M9.1 9.6l-3.5.9 1.5 3.4M14.4 14.9l-.9 3.5-3.4-1.5M7.6 16.4l-3.2 3.2"/>`,
+    bolt: `<path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12z"/>`,
+    flame: `<path d="M12 3c3 3.6 5.5 6.3 5.5 10a5.5 5.5 0 0 1-11 0c0-1.7.8-3.1 1.8-4.5.5 1.3 1.3 2 2.2 2.3C10 8.6 10.6 5.9 12 3z"/>`,
+    gear: `<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.9-2.9l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.9-2.9l.1.1A1.7 1.7 0 0 0 10 4a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.9 2.9l-.1.1A1.7 1.7 0 0 0 21 12a2 2 0 1 1 0 4z"/>`,
+    factory: `<path d="M3 20V9.5l5 3V9.5l5 3V9.5l5 3V20z"/><path d="M3 20h18M7 20v-3.5M11.5 20v-3.5M16 20v-3.5"/><path d="M17 6.5V4h3v2.5"/>`,
+    book: `<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5z"/>`,
+    grad: `<path d="M2.5 9.5 12 4.5l9.5 5L12 14.5z"/><path d="M6.5 12v4.5c1.5 1.3 3.4 2 5.5 2s4-.7 5.5-2V12M21.5 9.5v5.5"/>`,
+    medical: `<circle cx="12" cy="12" r="8.6"/><path d="M12 7.4v9.2M7.4 12h9.2" stroke-width="2.2"/>`,
+    crest: `<path d="M12 3l7.5 2.8v5.6c0 4.7-3.1 8-7.5 9.6-4.4-1.6-7.5-4.9-7.5-9.6V5.8z"/><path d="M7.6 10.4c1.5-.7 3.1-.5 4.4.5 1.3-1 2.9-1.2 4.4-.5v4.1c-1.5-.7-3.1-.5-4.4.5-1.3-1-2.9-1.2-4.4-.5z"/><path d="M12 10.9v4.1"/>`,
+    rupee: `<circle cx="12" cy="12" r="8.6"/><text x="12" y="16" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" fill="currentColor" stroke="none">₹</text>`
+  };
+  let portalData = null; let activeSiteCategory = 'all';
   const appliedKey = 'sarkari-applied';
   let applied = new Set(); let jobs = []; let activeFilter = 'all'; let searchTerm = ''; let toastTimer;
   try { const saved = JSON.parse(localStorage.getItem(appliedKey) || '[]'); if (Array.isArray(saved)) applied = new Set(saved.map(String)); } catch { applied = new Set(); }
@@ -110,10 +123,30 @@
     $('#appliedCount').textContent = String(savedJobs.length);
     $('#appliedGrid').innerHTML = savedJobs.length ? savedJobs.map((job) => `<article class="applied-card"><span class="org-mark" aria-hidden="true">${escapeHTML(String(job.source || job.org || 'JOB').slice(0, 5).toUpperCase())}</span><div class="applied-card-info"><strong>${escapeHTML(job.title || 'Government opportunity')}</strong><span>${escapeHTML(job.org || '')} · ${escapeHTML(job.location || '')}</span></div><button class="remove-applied" type="button" data-toggle-applied="${escapeAttr(String(job.id ?? job.title))}" aria-label="Remove ${escapeAttr(job.title || 'job')} from applied jobs">×</button></article>`).join('') : `<div class="applied-empty"><span aria-hidden="true">✳</span><span>Mark an opportunity as applied to keep it in this list.</span></div>`;
   }
-  function renderOfficialSites() { $('#officialGrid').innerHTML = officialSites.map((site) => `<a class="official-card" href="${escapeAttr(site.url)}" target="_blank" rel="noopener noreferrer"><span class="official-icon" style="--brand:${site.brand}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${site.icon}</svg></span><span class="official-name"><strong>${escapeHTML(site.name)}</strong><span>${escapeHTML(site.url.replace(/^https:\/\//, ''))}</span></span><span class="external-arrow" aria-hidden="true">↗</span></a>`).join(''); }
+  function siteCard(site) {
+    const icon = officialIcons[site.icon] || officialIcons.briefcase;
+    const brand = /^#[0-9a-fA-F]{3,8}$/.test(String(site.brand || '')) ? String(site.brand) : '#1c7655';
+    const covers = String(site.covers || '');
+    const label = `${site.name || 'Official website'}${covers ? ' — ' + covers : ''} (opens in a new tab)`;
+    return `<a class="official-card" href="${escapeAttr(site.url)}" target="_blank" rel="noopener noreferrer" title="${escapeAttr(label)}" aria-label="${escapeAttr(label)}"><span class="official-icon" style="--brand:${brand}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${icon}</svg></span><span class="official-name"><strong>${escapeHTML(site.name || 'Official website')}</strong><span>${escapeHTML(covers)}</span></span><span class="external-arrow" aria-hidden="true">↗</span></a>`;
+  }
+  function renderOfficialSites() {
+    const grid = $('#officialGrid'); const filters = $('#siteFilters'); if (!grid) return;
+    if (!portalData) { grid.innerHTML = '<p class="site-loading">Loading official websites…</p>'; return; }
+    const categories = Array.isArray(portalData.categories) ? portalData.categories : [];
+    const total = categories.reduce((sum, category) => sum + (category.sites?.length || 0), 0);
+    if (activeSiteCategory !== 'all' && !categories.some((category) => category.id === activeSiteCategory)) activeSiteCategory = 'all';
+    if (filters) {
+      const tabs = [{ id: 'all', name: 'All', count: total }].concat(categories.map((category) => ({ id: category.id, name: category.name, count: category.sites?.length || 0 })));
+      filters.innerHTML = tabs.map((tab) => `<button class="filter-chip${activeSiteCategory === tab.id ? ' active' : ''}" type="button" data-site-category="${escapeAttr(tab.id)}" aria-pressed="${activeSiteCategory === tab.id}">${escapeHTML(tab.name)}<span class="chip-count">${tab.count}</span></button>`).join('');
+    }
+    const visible = activeSiteCategory === 'all' ? categories : categories.filter((category) => category.id === activeSiteCategory);
+    grid.innerHTML = visible.length ? visible.map((category) => `<section class="site-group" aria-label="${escapeAttr(category.name)}"><div class="site-group-head"><h3>${escapeHTML(category.name)}</h3><span class="site-count">${category.sites?.length || 0} ${(category.sites?.length || 0) === 1 ? 'portal' : 'portals'}</span></div><div class="official-grid">${(category.sites || []).map(siteCard).join('')}</div></section>`).join('') : '<p class="site-loading">No official websites in this category yet.</p>';
+  }
   function persistApplied() { localStorage.setItem(appliedKey, JSON.stringify([...applied])); }
   document.addEventListener('click', (event) => {
     const filter = event.target.closest('[data-filter]'); if (filter) { activeFilter = filter.dataset.filter; renderJobs(); return; }
+    const siteCategoryButton = event.target.closest('[data-site-category]'); if (siteCategoryButton) { activeSiteCategory = siteCategoryButton.dataset.siteCategory || 'all'; renderOfficialSites(); return; }
     const appliedButton = event.target.closest('[data-toggle-applied]'); if (appliedButton) { const id = appliedButton.dataset.toggleApplied; const job = jobs.find((item, index) => String(item.id ?? item.title ?? index) === id); if (applied.has(id)) { applied.delete(id); showToast(`${job?.title || 'Job'} removed from applied jobs.`); } else { applied.add(id); showToast(`${job?.title || 'Job'} marked as applied.`); } persistApplied(); renderJobs(); renderApplied(); }
     if (event.target.closest('#retryLoad')) location.reload();
   });
@@ -125,6 +158,7 @@
   $('#searchForm').addEventListener('submit', (event) => { event.preventDefault(); searchTerm = searchInput.value.trim().toLowerCase(); $('#jobs').scrollIntoView({ behavior: 'smooth' }); renderJobs(); });
   $('#year').textContent = String(new Date().getFullYear());
 
+  fetch('data/portals.json').then((response) => { if (!response.ok) throw new Error(`HTTP ${response.status}`); return response.json(); }).then((data) => { if (!data || !Array.isArray(data.categories)) throw new Error('The official websites list is missing.'); portalData = data; renderOfficialSites(); }).catch((error) => { console.error('Could not load official websites:', error); const grid = $('#officialGrid'); if (grid) grid.innerHTML = '<p class="site-loading">The official websites directory could not be loaded right now. Please refresh in a moment.</p>'; });
   fetch('data/jobs.json').then((response) => { if (!response.ok) throw new Error(`HTTP ${response.status}`); return response.json(); }).then((data) => {
     if (!Array.isArray(data.jobs)) throw new Error('The jobs list is missing.');
     jobs = data.jobs; renderStats(); renderJobs(); renderApplied(); renderOfficialSites();

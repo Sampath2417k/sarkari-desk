@@ -1,0 +1,124 @@
+{
+  "updated": "2026-12-31",
+  "categories": [
+    {
+      "id": "all-india",
+      "name": "All-India",
+      "sites": [
+        { "name": "National Career Service", "url": "https://www.ncs.gov.in/", "covers": "Job portal & career services", "priority": "A", "brand": "#1c7655", "icon": "briefcase" },
+        { "name": "Employment News", "url": "https://employmentnews.gov.in/", "covers": "Weekly job notices", "priority": "A", "brand": "#7a1f2b", "icon": "news" }
+      ]
+    },
+    {
+      "id": "central",
+      "name": "Central",
+      "sites": [
+        { "name": "UPSC", "url": "https://www.upsc.gov.in/", "covers": "Civil services, ESE, NDA, CDS", "priority": "A", "brand": "#7a1f2b", "icon": "landmark" },
+        { "name": "UPSC Online", "url": "https://upsconline.nic.in/", "covers": "UPSC online application portal", "priority": "A", "brand": "#6d28d9", "icon": "laptop" },
+        { "name": "SSC", "url": "https://ssc.gov.in/", "covers": "CGL, CHSL, JE, MTS, GD", "priority": "A", "brand": "#1e4f8f", "icon": "pillar" },
+        { "name": "Income Tax Department", "url": "https://itd.nic.in/", "covers": "Income Tax recruitment", "priority": "B", "brand": "#0f766e", "icon": "rupee" }
+      ]
+    },
+    {
+      "id": "railways",
+      "name": "Railways",
+      "sites": [
+        { "name": "RRB Applications", "url": "https://www.rrbapply.gov.in/", "covers": "RRB application portal", "priority": "A", "brand": "#1d4f91", "icon": "train" },
+        { "name": "RRB Chandigarh", "url": "https://rrbcdg.gov.in/", "covers": "RRB Chandigarh region", "priority": "C", "brand": "#2563a6", "icon": "train" }
+      ]
+    },
+    {
+      "id": "banking",
+      "name": "Banking & Insurance",
+      "sites": [
+        { "name": "IBPS", "url": "https://www.ibps.in/", "covers": "PO, Clerk, SO, rural banks", "priority": "A", "brand": "#b45309", "icon": "bank" },
+        { "name": "State Bank of India", "url": "https://sbi.bank.in/", "covers": "SBI recruitment", "priority": "A", "brand": "#22409a", "icon": "bank" },
+        { "name": "RBI", "url": "https://www.rbi.org.in/", "covers": "Reserve Bank of India", "priority": "B", "brand": "#7a1f2b", "icon": "bank" },
+        { "name": "NABARD", "url": "https://www.nabard.org/", "covers": "NABARD", "priority": "B", "brand": "#1b6e3c", "icon": "bank" },
+        { "name": "LIC", "url": "https://licindia.in/", "covers": "Life insurance careers", "priority": "C", "brand": "#1f4e9c", "icon": "shield" },
+        { "name": "UIIC", "url": "https://uiic.co.in/", "covers": "United India Insurance", "priority": "C", "brand": "#b45309", "icon": "shield" }
+      ]
+    },
+    {
+      "id": "defence",
+      "name": "Defence",
+      "sites": [
+        { "name": "Indian Army", "url": "https://joinindianarmy.nic.in/", "covers": "Army recruitment", "priority": "A", "brand": "#4b5320", "icon": "shield" },
+        { "name": "Indian Navy", "url": "https://www.joinindiannavy.gov.in/", "covers": "Navy recruitment", "priority": "A", "brand": "#1e3a8a", "icon": "anchor" },
+        { "name": "Indian Air Force", "url": "https://indianairforce.nic.in/", "covers": "Agniveer Vayu, AFCAT, IAF careers", "priority": "A", "brand": "#0e7490", "icon": "plane" },
+        { "name": "Indian Coast Guard", "url": "https://joinindiancoastguard.cdac.in/", "covers": "Coast Guard recruitment", "priority": "B", "brand": "#0f766e", "icon": "anchor" }
+      ]
+    },
+    {
+      "id": "research",
+      "name": "Research & Health",
+      "sites": [
+        { "name": "ISRO", "url": "https://www.isro.gov.in/", "covers": "Scientists, technicians", "priority": "A", "brand": "#d9480f", "icon": "rocket" },
+        { "name": "DRDO", "url": "https://www.drdo.gov.in/", "covers": "Defence research careers", "priority": "A", "brand": "#3b5bdb", "icon": "atom" },
+        { "name": "BARC", "url": "https://www.barc.gov.in/", "covers": "Nuclear sector", "priority": "B", "brand": "#0f766e", "icon": "atom" },
+        { "name": "NPCIL Careers", "url": "https://npcilcareers.co.in/", "covers": "Nuclear power careers", "priority": "B", "brand": "#6d28d9", "icon": "atom" },
+        { "name": "AIIMS New Delhi", "url": "https://aiims.edu/", "covers": "AIIMS recruitment", "priority": "B", "brand": "#b3261e", "icon": "medical" }
+      ]
+    },
+    {
+      "id": "psu",
+      "name": "PSUs (Engineering)",
+      "sites": [
+        { "name": "NTPC Careers", "url": "https://careers.ntpc.co.in/", "covers": "Power sector", "priority": "A", "brand": "#d9480f", "icon": "bolt" },
+        { "name": "POWERGRID", "url": "https://www.powergrid.in/", "covers": "Power transmission", "priority": "A", "brand": "#1d4f91", "icon": "bolt" },
+        { "name": "IOCL", "url": "https://www.iocl.com/", "covers": "Oil and gas", "priority": "B", "brand": "#c2410c", "icon": "flame" },
+        { "name": "ONGC", "url": "https://www.ongcindia.com/", "covers": "Oil and gas", "priority": "B", "brand": "#b45309", "icon": "flame" },
+        { "name": "GAIL", "url": "https://www.gailonline.com/", "covers": "Oil and gas", "priority": "B", "brand": "#0f766e", "icon": "flame" },
+        { "name": "BHEL Careers", "url": "https://careers.bhel.in/", "covers": "Manufacturing", "priority": "B", "brand": "#7a1f2b", "icon": "gear" },
+        { "name": "BEL", "url": "https://www.bel-india.in/", "covers": "Manufacturing", "priority": "B", "brand": "#1e4f8f", "icon": "gear" },
+        { "name": "HAL", "url": "https://hal-india.co.in/", "covers": "Aerospace manufacturing", "priority": "B", "brand": "#0e7490", "icon": "plane" },
+        { "name": "SAIL", "url": "https://www.sail.co.in/", "covers": "Steel manufacturing", "priority": "B", "brand": "#475569", "icon": "factory" }
+      ]
+    },
+    {
+      "id": "telangana",
+      "name": "Telangana",
+      "sites": [
+        { "name": "TGPSC", "url": "https://www.tgpsc.gov.in/", "covers": "State commission", "priority": "A", "brand": "#6d28d9", "icon": "landmark" },
+        { "name": "TGPRB", "url": "https://tgprb.in/", "covers": "Telangana police recruitment", "priority": "A", "brand": "#b3261e", "icon": "shield" }
+      ]
+    },
+    {
+      "id": "andhra-pradesh",
+      "name": "Andhra Pradesh",
+      "sites": [
+        { "name": "APPSC", "url": "https://psc.ap.gov.in/", "covers": "State commission", "priority": "A", "brand": "#b45309", "icon": "landmark" },
+        { "name": "AP SLPRB", "url": "https://slprb.ap.gov.in/", "covers": "Andhra Pradesh police recruitment", "priority": "A", "brand": "#1e3a8a", "icon": "shield" },
+        { "name": "APTRANSCO", "url": "https://aptransco.gov.in/", "covers": "Power utility", "priority": "B", "brand": "#0f766e", "icon": "bolt" }
+      ]
+    },
+    {
+      "id": "delhi",
+      "name": "Delhi",
+      "sites": [
+        { "name": "Delhi Police", "url": "https://delhipolice.gov.in/", "covers": "Delhi Police recruitment", "priority": "B", "brand": "#1e3a8a", "icon": "shield" }
+      ]
+    },
+    {
+      "id": "teaching",
+      "name": "Teaching & Universities",
+      "sites": [
+        { "name": "CTET", "url": "https://ctet.nic.in/", "covers": "Central Teacher Eligibility Test", "priority": "B", "brand": "#0f766e", "icon": "book" },
+        { "name": "UGC NET", "url": "https://ugcnet.nta.nic.in/", "covers": "Eligibility test for teaching", "priority": "B", "brand": "#1e4f8f", "icon": "grad" },
+        { "name": "Kendriya Vidyalaya Sangathan", "url": "https://kvs.gov.in/", "covers": "Central schools", "priority": "B", "brand": "#b45309", "icon": "grad" },
+        { "name": "Navodaya Vidyalaya", "url": "https://navodaya.gov.in/", "covers": "Central schools", "priority": "B", "brand": "#1b6e3c", "icon": "book" },
+        { "name": "University of Delhi", "url": "https://du.ac.in/", "covers": "DU teaching and non-teaching posts", "priority": "B", "brand": "#7a1f2b", "icon": "crest" }
+      ]
+    },
+    {
+      "id": "internships",
+      "name": "Internships & Apprenticeships",
+      "sites": [
+        { "name": "AICTE Internships", "url": "https://internship.aicte-india.org/", "covers": "AICTE internships", "priority": "A", "brand": "#6d28d9", "icon": "laptop" },
+        { "name": "NATS", "url": "https://nats.education.gov.in/", "covers": "Graduate and diploma apprentices", "priority": "A", "brand": "#0f766e", "icon": "briefcase" },
+        { "name": "Apprenticeship India", "url": "https://www.apprenticeshipindia.gov.in/", "covers": "Trade apprentices", "priority": "B", "brand": "#b45309", "icon": "gear" },
+        { "name": "PM Internship Scheme", "url": "https://pminternship.mca.gov.in/", "covers": "PM Internship Scheme", "priority": "B", "brand": "#1e3a8a", "icon": "briefcase" }
+      ]
+    }
+  ]
+}
