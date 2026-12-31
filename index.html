@@ -165,9 +165,14 @@
     </div>
   </header>
 
-  <section class="hero">
+  <section class="hero" style="text-align:center; padding:2rem 1rem; background:var(--card-bg); margin-bottom:1.5rem; border-bottom:1px solid var(--border-color);">
     <h2>India's Largest Government Job Portal</h2>
     <p>Find the latest Sarkari Naukri across central and state governments, UPSC, SSC, Banking, Railways, and more. Updated daily.</p>
+    <!-- Search Box -->
+    <div style="max-width:600px; margin:1.5rem auto 0; display:flex; gap:.5rem;">
+      <input type="text" id="searchInput" placeholder="Search by title, organization, qualification..." style="flex:1; padding:.8rem 1rem; border:1px solid var(--border-color); border-radius:6px; font-size:1rem; font-family:inherit; background:var(--bg-color); color:var(--text-color);">
+      <button id="searchBtn" style="padding:.8rem 1.5rem; background:var(--accent-color); color:white; border:none; border-radius:6px; font-weight:600; cursor:pointer;">Search</button>
+    </div>
   </section>
 
   <!-- Filter Bar -->
@@ -216,6 +221,18 @@
   <script>
     // Theme system
     const themeConfig = {
+  "Newspaper": { "--bg-color":"#f4f1e9", "--text-color":"#2c2c2c", "--accent-color":"#7d5a30", "--font":"'Merriweather',serif" },
+  "Material You": { "--bg-color":"#ffffff", "--text-color":"#212121", "--accent-color":"#6200ee", "--font":"'Roboto',sans-serif" },
+  "Catppuccin": { "--bg-color":"#f4f1f5", "--text-color":"#4c4f69", "--accent-color":"#8aadf1", "--font":"'Inter',sans-serif" },
+  "Gruvbox": { "--bg-color":"#fbf1c7", "--text-color":"#3c3836", "--accent-color":"#d79921", "--font":"'Fira Code',monospace" },
+  "Nord": { "--bg-color":"#2e3440", "--text-color":"#d8dee9", "--accent-color":"#88c0d0", "--font":"'Poppins',sans-serif" },
+  "Dracula": { "--bg-color":"#282a36", "--text-color":"#f8f8f2", "--accent-color":"#bd93f9", "--font":"'Poppins',sans-serif" },
+  "AMOLED black": { "--bg-color":"#000000", "--text-color":"#ffffff", "--accent-color":"#ff00ff", "--font":"'Poppins',sans-serif" },
+  "Retro pixel": { "--bg-color":"#000000", "--text-color":"#ffff00", "--accent-color":"#ffa500", "--font":"'VT323',monospace" },
+  "Solarized Light": { "--bg-color":"#fdf6e3", "--text-color":"#657b83", "--accent-color":"#2aa198", "--font":"'Consolas',monospace" },
+  "Solarized Dark": { "--bg-color":"#002b36", "--text-color":"#839496", "--accent-color":"#859900", "--font":"'Consolas',monospace" },
+  "Monokai": { "--bg-color":"#272822", "--text-color":"#f8f8f2", "--accent-color":"#f92672", "--font":"'Monaco',monospace" },
+  "One Dark": { "--bg-color":"#282c34", "--text-color":"#abb2bf", "--accent-color":"#e06c75", "--font":"'Monaco',monospace" }
       "Newspaper": { "--bg-color":"#f4f1e9", "--text-color":"#2c2c2c", "--accent-color":"#7d5a30", "--font":"'Merriweather',serif" },
       "Material You": { "--bg-color":"#ffffff", "--text-color":"#212121", "--accent-color":"#6200ee", "--font":"'Roboto',sans-serif" },
       "Catppuccin": { "--bg-color":"#f4f1f5", "--text-color":"#4c4f69", "--accent-color":"#8aadf1", "--font":"'Inter',sans-serif" },
@@ -270,6 +287,25 @@
       .then(res => res.json())
       .then(data => {
         allJobs = data.jobs;
+        // Add external application links
+        allJobs.forEach(job => {
+          if (job.officialApplyLink) {
+            job.applyUrl = job.officialApplyLink;
+          } else {
+            const orgMap = {
+              'Indian Railways': 'https://rrb.gov.in',
+              'University of Delhi': 'https://du.ac.in',
+              'AIIMS New Delhi': 'https://aiims.edu',
+              'SSC CGL': 'https://ssc.nic.in',
+              'Income Tax Department': 'https://itd.nic.in',
+              'Delhi Police': 'https://delhipolice.gov.in',
+              'IBPS Clerk': 'https://ibps.in',
+              'State PSC': 'https://psc.gov.in',
+              'ISRO': 'https://isro.gov.in'
+            };
+            job.applyUrl = orgMap[job.org] || '#';
+          }
+        });
         filteredJobs = allJobs;
         renderJobs(filteredJobs);
         updateFilterCounts(filteredJobs);
@@ -295,9 +331,10 @@
           <div class="job-title">${j.title}</div>
           <div class="job-org">${j.org}</div>
           <div class="job-location">${j.location}</div>
-          <div class="job-date">${j.date}</div>
-          <div style="margin-top:.5rem;">
-            <button class="apply-btn" data-id="${j.id}" style="margin-right:.5rem; padding:.4rem .8rem; font-size:.8rem; border:none; border-radius:4px; cursor:pointer; background:var(--accent-color); color:white;">Apply</button>
+          <div class="job-date">Last Date: ${j.importantDates?.lastDate || 'N/A'}</div>
+          <div style="margin-top:.5rem; display:flex; gap:.5rem; align-items:center; flex-wrap:wrap;">
+            <button class="apply-btn" data-id="${j.id}" style="padding:.4rem .8rem; font-size:.8rem; border:none; border-radius:4px; cursor:pointer; background:var(--accent-color); color:white;">Bookmark</button>
+            <a href="${j.applyUrl || j.officialApplyLink || '#'}" target="_blank" rel="noopener noreferrer" style="padding:.4rem .8rem; font-size:.8rem; border:1px solid var(--accent-color); border-radius:4px; text-decoration:none; color:var(--accent-color); font-weight:500;">Official Apply ↗</a>
             <span class="badge ${j.status.toLowerCase().replace(/\s+/g, '-')}">${j.status}</span>
           </div>
         `;
@@ -389,18 +426,43 @@
       });
     }
 
-    // Filter functionality
+    // Search & Filter functionality
     document.addEventListener('DOMContentLoaded', () => {
       const filterChips = document.querySelectorAll('.filter-chip');
+      const searchInput = document.getElementById('searchInput');
+      const searchBtn = document.getElementById('searchBtn');
+
+      function performSearch() {
+        const query = (searchInput.value || '').toLowerCase().trim();
+        if (!query) {
+          filteredJobs = allJobs;
+        } else {
+          filteredJobs = allJobs.filter(j =>
+            j.title.toLowerCase().includes(query) ||
+            j.org.toLowerCase().includes(query) ||
+            j.location.toLowerCase().includes(query) ||
+            (j.eligibility?.qualification || '').toLowerCase().includes(query) ||
+            j.status.toLowerCase().includes(query)
+          );
+        }
+        renderJobs(filteredJobs);
+      }
+
+      if (searchBtn) searchBtn.addEventListener('click', performSearch);
+      if (searchInput) searchInput.addEventListener('keyup', (e) => {
+        if (e.key === 'Enter') performSearch();
+      });
+
       filterChips.forEach(chip => {
         chip.addEventListener('click', () => {
           filterChips.forEach(c => c.classList.remove('active'));
           chip.classList.add('active');
+          if (searchInput) searchInput.value = '';
 
           if (chip.dataset.filter === 'all') {
             filteredJobs = allJobs;
           } else if (chip.dataset.status) {
-            filteredJobs = allJobs.filter(j => j.status === chip.dataset.status);
+            filteredJobs = allJobs.filter(j => j.status.toLowerCase() === chip.dataset.status.toLowerCase() || j.status.toLowerCase().replace(/\s+/g, '-') === chip.dataset.status);
           } else if (chip.dataset.qualification) {
             const qual = chip.dataset.qualification;
             filteredJobs = allJobs.filter(j =>
