@@ -87,16 +87,27 @@
     if (band === '26-35') return min <= 35 && max >= 26;
     return max >= 35;
   }
-  function matchesFilter(job, filter) { if (filter === 'all') return true; if (statusDefs.some(([key]) => key === filter)) return job.status === filter; if (ageDefs.some(([key]) => key === filter)) return inAgeBand(job, filter); return matchesCategory(job, filter); }
+  function effectiveStatus(job) {
+    const stored = String(job.status || '').trim();
+    const lastDateRaw = job.importantDates?.lastDate;
+    if (!lastDateRaw) return stored || 'Upcoming';
+    const lastDate = new Date(`${lastDateRaw}T23:59:59`);
+    if (Number.isNaN(lastDate.getTime())) return stored || 'Upcoming';
+    const now = new Date();
+    if (now > lastDate) return stored === 'Result Out' ? 'Result Out' : 'Closed';
+    const daysLeft = Math.ceil((lastDate - now) / 86400000);
+    return daysLeft <= 7 ? 'Closing Soon' : 'Open';
+  }
+  function matchesFilter(job, filter) { if (filter === 'all') return true; if (statusDefs.some(([key]) => key === filter)) return effectiveStatus(job) === filter; if (ageDefs.some(([key]) => key === filter)) return inAgeBand(job, filter); return matchesCategory(job, filter); }
   function escapeAttr(value) { return escapeHTML(value); }
   function formatDate(value) { if (!value) return 'Not listed'; const date = new Date(`${value}T00:00:00`); return Number.isNaN(date.getTime()) ? escapeHTML(value) : new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }).format(date); }
   function statusClass(status) { return ({ 'Open': 'status-open', 'Closing Soon': 'status-closing', 'Closed': 'status-closed', 'Result Out': 'status-result', 'Upcoming': 'status-upcoming' })[status] || 'status-upcoming'; }
   function showToast(message) { const toast = $('#toast'); toast.textContent = message; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2600); }
   function renderStats() {
     const vacancies = jobs.reduce((total, job) => total + (Number(job.vacancies) || 0), 0);
-    const open = jobs.filter((job) => job.status === 'Open' || job.status === 'Closing Soon').length;
+    const open = jobs.filter((job) => { const status = effectiveStatus(job); return status === 'Open' || status === 'Closing Soon'; }).length;
     const categories = new Set(jobs.map(categoryFor)).size;
-    $('#stats').innerHTML = [[jobs.length, 'Current listings'], [open, 'Open opportunities'], [vacancies.toLocaleString('en-IN'), 'Total vacancies'], [categories, 'Career fields']].map(([value, label]) => `<div class="stat"><strong>${escapeHTML(value)}</strong><span>${escapeHTML(label)}</span></div>`).join('');
+    $('#stats').innerHTML = [[jobs.length, 'Total listings'], [open, 'Open opportunities'], [vacancies.toLocaleString('en-IN'), 'Total vacancies'], [categories, 'Career fields']].map(([value, label]) => `<div class="stat"><strong>${escapeHTML(value)}</strong><span>${escapeHTML(label)}</span></div>`).join('');
   }
   function renderFilterGroup(container, defs) {
     const host = $(container);
@@ -107,7 +118,7 @@
   }
   function renderFilters() { renderFilterGroup('#statusFilters', statusDefs); renderFilterGroup('#categoryFilters', categoryDefs); renderFilterGroup('#ageFilters', ageDefs); }
   function jobCard(job, index) {
-    const id = String(job.id ?? job.title ?? index); const isApplied = applied.has(id); const status = String(job.status || 'Upcoming');
+    const id = String(job.id ?? job.title ?? index); const isApplied = applied.has(id); const status = effectiveStatus(job);
     const qualification = job.eligibility?.qualification || 'Qualification not listed'; const dates = job.importantDates || {};
     const applyUrl = /^https:\/\//i.test(job.officialApplyLink || '') ? job.officialApplyLink : '#websites';
     return `<article class="job-card${isApplied ? ' is-applied' : ''}" data-job-id="${escapeAttr(id)}"><div class="job-card-top"><span class="org-mark" aria-hidden="true">${escapeHTML(String(job.source || job.org || 'JOB').slice(0, 5).toUpperCase())}</span><span class="status-badge ${statusClass(status)}">${escapeHTML(status)}</span></div><h3 class="job-title">${escapeHTML(job.title || 'Government opportunity')}</h3><p class="job-org">${escapeHTML(job.org || 'Recruiting authority not listed')}</p><p class="job-location">⌖ ${escapeHTML(job.location || 'Location not listed')}</p><span class="job-qualification">${escapeHTML(qualification)}</span><div class="job-facts"><div class="fact"><span>Vacancies</span><strong>${Number.isFinite(Number(job.vacancies)) ? Number(job.vacancies).toLocaleString('en-IN') : 'Not listed'}</strong></div><div class="fact"><span>Application fee</span><strong>${escapeHTML(job.fee || 'Not listed')}</strong></div><div class="fact"><span>Pay scale</span><strong>${escapeHTML(job.payLevel || 'Not listed')}</strong></div><div class="fact"><span>Selection</span><strong>${escapeHTML(Array.isArray(job.selectionStages) ? job.selectionStages.join(' · ') : job.selectionStages || 'Not listed')}</strong></div></div><div class="job-dates"><div class="fact"><span>Last date</span><strong>${formatDate(dates.lastDate)}</strong></div><div class="fact"><span>Exam date</span><strong>${formatDate(dates.examDate)}</strong></div></div><div class="job-actions"><a class="apply-link" href="${escapeAttr(applyUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Apply for ${escapeAttr(job.title || 'this job')} on the official website">Official apply ↗</a><button class="applied-toggle" type="button" aria-pressed="${isApplied}" data-toggle-applied="${escapeAttr(id)}">${isApplied ? '✓ Applied' : 'Mark applied'}</button></div></article>`;

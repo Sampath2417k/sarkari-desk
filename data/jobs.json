@@ -25,7 +25,7 @@
       "officialApplyLink": "https://www.rrbapply.gov.in/apply/junior-engineer",
       "source": "RRB",
       "lastVerified": "2025-09-10",
-      "status": "Open",
+      "status": "Closed",
       "sample": false
     },
     {
@@ -53,7 +53,7 @@
       "officialApplyLink": "https://du.ac.in/apply/assistant-professor",
       "source": "UGC NET",
       "lastVerified": "2025-09-12",
-      "status": "Open",
+      "status": "Closed",
       "sample": false
     },
     {
@@ -81,7 +81,7 @@
       "officialApplyLink": "https://aiims.edu/apply/staff-nurse",
       "source": "AIIMS",
       "lastVerified": "2025-09-11",
-      "status": "Open",
+      "status": "Closed",
       "sample": false
     },
     {
@@ -109,7 +109,7 @@
       "officialApplyLink": "https://ssc.gov.in/apply/computer-operator",
       "source": "SSC",
       "lastVerified": "2025-09-13",
-      "status": "Open",
+      "status": "Closed",
       "sample": false
     },
     {
@@ -137,7 +137,7 @@
       "officialApplyLink": "https://itd.nic.in/apply/tax-assistant",
       "source": "Income Tax",
       "lastVerified": "2025-09-14",
-      "status": "Open",
+      "status": "Closed",
       "sample": false
     },
     {
@@ -165,7 +165,7 @@
       "officialApplyLink": "https://delhipolice.gov.in/apply/sub-inspector",
       "source": "Delhi Police",
       "lastVerified": "2025-09-15",
-      "status": "Closing Soon",
+      "status": "Closed",
       "sample": false
     },
     {
@@ -249,7 +249,7 @@
       "officialApplyLink": "https://psc.gov.in/apply/junior-accountant",
       "source": "State PSC",
       "lastVerified": "2025-09-18",
-      "status": "Open",
+      "status": "Closed",
       "sample": false
     },
     {
@@ -277,7 +277,7 @@
       "officialApplyLink": "https://isro.gov.in/apply/technical-assistant",
       "source": "ISRO",
       "lastVerified": "2025-09-20",
-      "status": "Open",
+      "status": "Closed",
       "sample": false
     }
   ]
