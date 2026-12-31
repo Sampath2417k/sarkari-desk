@@ -1,689 +1,81 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="newspaper">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <title>Sarkari Desk - India's Government Job Portal</title>
-  <!-- Theme Config loaded via JS -->
-  <style>
-    :root {
-      --bg-color:#f8f9fa;
-      --text-color:#212529;
-      --accent-color:#198754;
-      --accent-secondary:#146b40;
-      --accent-light:#d1e7dd;
-      --accent-hover:#187741;
-      --card-bg:#ffffff;
-      --card-shadow:0 4px 20px rgba(25,135,84,.1);
-      --border-color:#dee2e6;
-      --border-light:#e9ecef;
-      --theme-bg:#f8f9fa;
-      --theme-text:#212529;
-      --transition-speed:.2s ease;
-    }
-    .dark-theme {
-      --bg-color:#1a1f26;
-      --text-color:#e0e6ed;
-      --accent-color:#28a745;
-      --accent-secondary:#1e7e34;
-      --accent-light:#1f3026;
-      --accent-hover:#218838;
-      --card-bg:#242a32;
-      --card-shadow:0 4px 20px rgba(0,0,0,.4);
-      --border-color:#495057;
-      --border-light:#5a626e;
-      --theme-bg:#1e242c;
-      --theme-text:#dee2e3;
-    }
-    * { box-sizing:border-box; }
-    body {
-      font-family:var(--font);
-      background:var(--bg-color);
-      color:var(--text-color);
-      transition:background-color .3s,color .3s;
-      margin:0;
-    }
-    a { text-decoration:none; color:inherit; }
-    a:hover { color:var(--accent-color); }
-    ul { list-style:none; margin:0; padding:0; }
-    h1, h2, h3 { margin:0 0 .5rem; }
-    img { max-width:100%; height:auto; }
-
-    /* Container */
-    .max-width { max-width:1200px; margin:0 auto; padding:0 1.5rem; }
-
-    /* Header */
-    header {
-      position:sticky; top:0; background:var(--card-bg); padding:1rem 2rem;
-      box-shadow:var(--card-shadow); z-index:100;
-      border-bottom:1px solid var(--border-light);
-    }
-    .Header-container {
-      max-width:1200px; margin:0 auto; display:flex; justify-content:space-between; align-items:center;
-      flex-wrap:wrap; gap:1rem;
-    }
-    .logo {
-      font-size:1.75rem; font-weight:600; color:var(--accent-color);
-      display:flex; align-items-center; gap:.4rem;
-      font-family:var(--font);
-      transition:transform var(--transition-speed);
-    }
-    .logo:hover { transform:scale(1.02); }
-    .logo span { color:var(--text-color); }
-
-    /* Navigation */
-    .nav { display:flex; gap:1.25rem; }
-    .nav a {
-      font-weight:500; color:var(--text-color);
-      position:relative; padding-bottom:2px;
-      font-size:.95rem; transition:color var(--transition-speed);
-    }
-    .nav a::after {
-      content:''; position:absolute; bottom:-2px; width:0; height:2px; background:var(--accent-color);
-      transition:width .3s var(--transition-speed);
-    }
-    .nav a:hover { color:var(--accent-color); }
-    .nav a:hover::after { width:100%; }
-    .nav a:focus-visible { outline:2px solid var(--accent-color); outline-offset:2px; }
-
-    /* Theme Dropdown */
-    .theme-dropdown {
-      position: relative;
-      display: inline-block;
-    }
-    .theme-btn {
-      background:none; border:none; font-size:1rem; cursor:pointer; color:var(--text-color);
-      transition:color var(--transition-speed), background var(--transition-speed);
-      padding:.5rem .75rem; border-radius:6px; font-weight:500;
-      border:1px solid var(--border-color);
-      background:var(--bg-color);
-    }
-    .theme-btn:hover { color:var(--accent-color); border-color:var(--accent-color); }
-    .theme-btn:focus-visible { outline:2px solid var(--accent-color); outline-offset:2px; }
-    .theme-dropdown-content {
-      display: none;
-      position: absolute;
-      right: 0; top: 125%; background:var(--card-bg); min-width:180px;
-      box-shadow:0 8px 24px rgba(0,0,0,.15); border-radius:8px; z-index:100;
-      border:1px solid var(--border-color); padding:.5rem 0;
-      animation:dropdownIn var(--transition-speed);
-    }
-    @keyframes dropdownIn {
-      from { opacity:0; transform:translateY(-4px); }
-      to { opacity:1; transform:translateY(0); }
-    }
-    .theme-dropdown-content a {
-      display: block; padding:.5rem 1rem; clear:both; font-size:.85rem;
-      color:var(--text-color); text-decoration:none; white-space:nowrap;
-      transition:background var(--transition-speed), color var(--transition-speed);
-    }
-    .theme-dropdown-content a:hover { background:var(--bg-color); color:var(--accent-color); }
-    .theme-dropdown:hover .theme-dropdown-content { display: block; }
-    .theme-dropdown:has(.theme-dropdown-content:hover) .theme-dropdown-content { display: block; }
-
-    /* Filter Bar */
-    .filter-bar {
-      background:var(--card-bg); padding:1.5rem 2rem; margin:2rem 0;
-      border-radius:12px; border:1px solid var(--border-color); margin-bottom:2rem;
-      box-shadow:var(--card-shadow);
-      transition:background var(--transition-speed);
-    }
-    .filter-container {
-      max-width:1200px; margin:0 auto; display:flex; flex-wrap:wrap; gap:.75rem; align-items:center;
-      flex-wrap:wrap;
-    }
-    .filter-chip {
-      display:inline-block; padding:.5rem .9rem; font-size:.85rem; color:var(--text-color);
-      background:transparent; border:1px solid var(--border-light); border-radius:28px;
-      cursor:pointer; transition:all var(--transition-speed); font-weight:500; font-size:.85rem;
-    }
-    .filter-chip:hover { border-color:var(--accent-color); color:var(--accent-color); }
-    .filter-chip.active {
-      background:var(--accent-color); color:#ffffff; border-color:var(--accent-color);
-      box-shadow:0 2px 8px rgba(25,135,84,.2);
-    }
-    .filter-chip span { vertical-align:middle; margin-left:.4rem; }
-    .filter-chip:focus-visible { outline:2px solid var(--accent-color); outline-offset:2px; }
-
-    /* Status Badges */
-    .badge {
-      display:inline-block; padding:.25rem .5rem; font-size:.7rem; border-radius:4px;
-      font-weight:500; margin-left:.25rem; text-transform:capitalize;
-    }
-    .badge-upcoming { background:#e8f6ff; color:#0284c7; }
-    .badge-open { background:#f0fdf4; color:#16a34a; }
-    .badge-closing { background:#fffbeb; color:#d97706; }
-    .badge-closed { background:#fef2f2; color:#dc2626; }
-    .badge-result { background:#f0f4ff; color:#3b82f6; }
-
-    /* Application Badge */
-    .badge-applied { background:#a855f6; color:#ffffff; }
-
-    /* Jobs Section */
-    #jobs { padding:2rem 0; }
-    .jobs-grid {
-      display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:1.25rem;
-    }
-    .job-card {
-      background:var(--card-bg); border:1px solid var(--border-color); border-radius:8px;
-      padding:1.5rem; transition:transform .2s,box-shadow .2s; display:flex; flex-direction:column;
-      justify-content:space-between;
-    }
-    .job-card:hover { transform:translateY(-2px); box-shadow:0 4px 16px rgba(0,0,0,.08); }
-    .job-card.applied { border-color:#a855f6; }
-    .job-card.applied .job-title { color:#a855f6; }
-
-    .job-card .job-title { font-size:1.15rem; font-weight:600; margin-bottom .4rem; line-height:1.3; }
-    .job-card .job-org { font-size:.85rem; color:var(--text-color); opacity:.8; margin-bottom .2rem; }
-    .job-card .job-location { font-size:.8rem; color:var(--text-color); opacity:.6; margin-bottom .2rem; }
-    .job-card .job-date { font-size:.7rem; color:var(--accent-color); font-weight:500; }
-
-    /* Applied State */
-    .job-card.applied { border-color:#a855f6; }
-    .job-card.applied .job-title { color:#a855f6; }
-
-    /* Responsive */
-    @media(max-width:768px) {
-      .Header-container { flex-direction:column; gap:.75rem; text-align:center; }
-      .nav { margin-top:.75rem; width:100%; justify-content:center; }
-      .filter-container { flex-direction:column; align-items:center; text-align:center; }
-      .filter-chip { margin:.2rem 0; }
-      .jobs-grid { grid-template-columns:1fr; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="Find government job opportunities across India with Sarkari Desk.">
+  <title>Sarkari Desk — Your next chapter, in public service</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231c7655'/%3E%3Cpath d='M13 28 18 9l14 11L46 9l5 19v9c0 11-8 18-19 18S13 48 13 37z' fill='%23e9b96e'/%3E%3Ccircle cx='24' cy='35' r='8' fill='white'/%3E%3Ccircle cx='40' cy='35' r='8' fill='white'/%3E%3Ccircle cx='24' cy='35' r='3' fill='%232b3940'/%3E%3Ccircle cx='40' cy='35' r='3' fill='%232b3940'/%3E%3Cpath d='m28 44 4-5 4 5-4 4z' fill='%23cf754c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&family=Fira+Code:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Nunito:wght@400;600;700;800&family=Public+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-
-  <header>
-    <div class="Header-container">
-      <div class="logo">Sarkari<span>.</span>Desk</div>
-      <nav class="nav">
-        <a href="/">Home</a><a href="#jobs">Jobs</a><a href="#about">About</a>
-      </nav>
-      <div class="theme-dropdown">
-      <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">🌙</button>
-      <div class="theme-dropdown-content" id="themeDropdown">
-        <a href="#" data-theme="Newspaper">Newspaper</a>
-        <a href="#" data-theme="Material You">Material You</a>
-        <a href="#" data-theme="Catppuccin">Catppuccin</a>
-        <a href="#" data-theme="Gruvbox">Gruvbox</a>
-        <a href="#" data-theme="Nord">Nord</a>
-        <a href="#" data-theme="Dracula">Dracula</a>
-        <a href="#" data-theme="AMOLED black">AMOLED black</a>
-        <a href="#" data-theme="Retro pixel">Retro pixel</a>
-        <a href="#" data-theme="Solarized Light">Solarized Light</a>
-        <a href="#" data-theme="Solarized Dark">Solarized Dark</a>
-        <a href="#" data-theme="Monokai">Monokai</a>
-        <a href="#" data-theme="One Dark">One Dark</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="#top" aria-label="Sarkari Desk home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path class="owl-feather" d="M12 28 17 9l15 11L47 9l5 19v9c0 11-8 18-20 18S12 48 12 37z"/><circle class="owl-eye" cx="24" cy="35" r="8"/><circle class="owl-eye" cx="40" cy="35" r="8"/><circle class="owl-pupil" cx="24" cy="35" r="3"/><circle class="owl-pupil" cx="40" cy="35" r="3"/><path class="owl-beak" d="m28 44 4-5 4 5-4 4z"/><path class="owl-feather-detail" d="M18 17 21 25m25-8-3 8"/></svg>
+        <span>Sarkari<span class="brand-light">Desk</span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation"><span></span><span></span></button>
+      <nav class="primary-nav" id="primaryNav" aria-label="Main navigation"><a href="#jobs">Find jobs</a><a href="#websites">Official sites</a><a href="#about">About</a></nav>
+      <div class="theme-wrap">
+        <button class="theme-trigger" id="themeTrigger" aria-haspopup="true" aria-expanded="false" aria-controls="themeMenu"><span class="theme-dot"></span><span id="themeLabel">Newspaper</span><span class="chevron" aria-hidden="true">⌄</span></button>
+        <div class="theme-menu" id="themeMenu" role="menu" aria-label="Choose a color theme" hidden></div>
       </div>
-    </div>
     </div>
   </header>
 
-  <section class="hero" style="text-align:center; padding:3rem 1.5rem; background:var(--card-bg); margin-bottom:2rem; border-bottom:1px solid var(--border-color); border-radius:8px 8px 0 0;">
-    <div style="max-width:720px; margin:0 auto;">
-      <h2 style="color:var(--text-color); font-weight:600; margin-bottom .75rem;">India's Government Job Portal</h2>
-      <p style="color:var(--text-color); opacity:.6; font-size:1.05rem; line-height:1.6;">Find the latest Sarkari Naukri across central and state governments, UPSC, SSC, Banking, Railways, and more. Updated daily for aspiring candidates.</p>
-    </div>
-    <!-- Search Box -->
-    <div style="max-width:600px; margin:1.5rem auto 0; display:flex; gap:.5rem; justify-content:center;">
-      <input type="text" id="searchInput" placeholder="Search by title, organization, qualification..." style="flex:1; padding:.85rem 1rem; border:1px solid var(--border-color); border-radius:8px; font-size:1rem; font-family:inherit; background:var(--bg-color); color:var(--text-color);">
-      <button id="searchBtn" style="padding:.85rem 1.5rem; background:var(--accent-color); color:white; border:none; border-radius:8px; font-weight:600; cursor:pointer;">Search</button>
-    </div>
-  </section>
-
-  <section class="filter-bar">
-    <div class="filter-container">
-      <span>Filter by:</span>
-
-      <!-- Qualification Filter -->
-      <button class="filter-chip all active" data-filter="all">All Categories</button>
-
-      <!-- Status Filters -->
-      <button class="filter-chip" data-status="open">Open</button>
-      <button class="filter-chip" data-status="closing">Closing Soon</button>
-      <button class="filter-chip" data-status="closed">Closed</button>
-      <button class="filter-chip" data-status="result">Result Out</button>
-
-      <!-- Qualification Level -->
-      <button class="filter-chip" data-qualification="engineering">Engineering</button>
-      <button class="filter-chip" data-qualification="medical">Medical</button>
-      <button class="filter-chip" data-qualification="defence">Defence</button>
-      <button class="filter-chip" data-qualification="banking">Banking</button>
-      <button class="filter-chip" data-qualification="ssc">SSC</button>
-      <button class="filter-chip" data-qualification="internship">Internship</button>
-      <button class="filter-chip" data-qualification="diploma">Diploma</button>
-
-      <!-- Age Group -->
-      <button class="filter-chip" data-age="18-25">18-25</button>
-      <button class="filter-chip" data-age="26-35">26-35</button>
-      <button class="filter-chip" data-age="35+">35+</button>
-    </div>
-  </section>
-
-  <!-- Engineering Section for B.Tech/Diploma Students -->
-  <section id="engineering-jobs" style="padding:2rem; background:var(--card-bg); margin:2rem 0; border-radius:8px; border:1px solid var(--border-color);">
-    <div style="max-width:1200px; margin:0 auto; padding:1rem 1.5rem;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-        <h2 style="color:var(--text-color); font-weight:600; margin:0;">Engineering Jobs - B.Tech / Diploma</h2>
-        <button id="toggleEngBtn" style="padding:.5rem 1rem; font-size:.85rem; background:var(--accent-color); color:white; border:none; border-radius:6px; cursor:pointer;">Show All Jobs</button>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-inner wrap">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A clearer path to public service</p>
+          <h1>Your next chapter<br>starts <em>in service.</em></h1>
+          <p class="hero-description">Explore government careers across India. Find the details that matter, then take your next step with confidence.</p>
+          <form class="search-form" id="searchForm" role="search">
+            <span class="search-icon" aria-hidden="true">⌕</span><label class="sr-only" for="jobSearch">Search jobs, departments or locations</label>
+            <input id="jobSearch" type="search" placeholder="Try “Railways” or “Delhi”…" autocomplete="off">
+            <button class="search-clear" id="clearSearch" type="button" aria-label="Clear search" hidden>×</button>
+            <button class="search-submit" type="submit">Search <span aria-hidden="true">↗</span></button>
+          </form>
+          <a class="text-link hero-link" href="#jobs">Browse all opportunities <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-art" aria-label="A wise owl companion sitting beside books and a cup of chai">
+          <div class="art-sun"></div><div class="art-arch"></div><div class="art-shelf"></div>
+          <svg class="mascot" viewBox="0 0 430 430" role="img" aria-labelledby="owlTitle owlDesc"><title id="owlTitle">Mitra, the Sarkari Desk owl</title><desc id="owlDesc">A friendly, wise owl in a warm study nook, ready to guide your job search.</desc><defs><linearGradient id="bodyGrad" x1="0" x2="1" y1="0" y2="1"><stop stop-color="var(--owl-light)"/><stop offset="1" stop-color="var(--owl-dark)"/></linearGradient><linearGradient id="wingGrad" x1="0" x2="1"><stop stop-color="var(--owl-dark)"/><stop offset="1" stop-color="var(--owl-light)"/></linearGradient><radialGradient id="eyeShine"><stop stop-color="#fff"/><stop offset="1" stop-color="#d9e8dd"/></radialGradient></defs><ellipse cx="215" cy="385" rx="137" ry="17" fill="var(--accent)" opacity=".12"/><path d="M98 232c0-96 48-163 117-163s117 67 117 163v111H98z" fill="url(#bodyGrad)"/><path d="M104 148 116 72l67 55m143 21-12-76-67 55" fill="var(--owl-dark)" stroke="var(--owl-dark)" stroke-width="5" stroke-linejoin="round"/><path d="M122 278c-29-13-45-43-36-70 8-24 32-31 53-15m169 85c29-13 45-43 36-70-8-24-32-31-53-15" fill="url(#wingGrad)"/><path d="M130 251c12 17 17 38 15 61m155-61c-12 17-17 38-15 61" fill="none" stroke="var(--owl-highlight)" stroke-width="5" stroke-linecap="round" opacity=".7"/><ellipse cx="215" cy="224" rx="95" ry="89" fill="var(--owl-bib)"/><path d="M133 196c-2-38 21-67 54-67 20 0 36 11 45 29 9-18 25-29 45-29 33 0 56 29 54 67-2 46-37 71-99 71s-97-25-99-71" fill="var(--owl-face)"/><ellipse cx="178" cy="197" rx="29" ry="32" fill="url(#eyeShine)"/><ellipse cx="252" cy="197" rx="29" ry="32" fill="url(#eyeShine)"/><circle cx="181" cy="198" r="15" fill="var(--owl-ink)"/><circle cx="249" cy="198" r="15" fill="var(--owl-ink)"/><circle cx="186" cy="192" r="5" fill="white"/><circle cx="254" cy="192" r="5" fill="white"/><path d="m205 220 10-13 10 13-10 14z" fill="var(--owl-beak)"/><path d="M174 267c11 12 25 18 41 18s30-6 41-18" fill="none" stroke="var(--owl-detail)" stroke-width="4" stroke-linecap="round"/><path d="M176 343v21m78-21v21" stroke="var(--owl-beak)" stroke-width="9" stroke-linecap="round"/><path d="M162 366h-18m18 0 9 5m85-5h18m-18 0-9 5" stroke="var(--owl-beak)" stroke-width="7" stroke-linecap="round"/><path d="M131 115c18 9 31 24 38 43m130-43c-18 9-31 24-38 43" fill="none" stroke="var(--owl-highlight)" stroke-width="4" stroke-linecap="round" opacity=".75"/><path d="M119 305h192" stroke="var(--owl-detail)" stroke-width="4" opacity=".35"/></svg>
+          <div class="art-book book-one"></div><div class="art-book book-two"></div><div class="art-cup"><span></span></div>
+          <div class="mascot-note"><span class="note-star">✳</span><span><strong>Meet Mitra</strong><small>Your guide to what’s next</small></span></div>
+        </div>
       </div>
-      <p style="color:var(--text-color); opacity:.6; font-size:.9rem; margin:0;">
-        Filter for engineering/technical qualifications (Diploma, B.Tech, B.E., Computer Science)
-      </p>
-    </div>
-  </section>
+      <div class="stats-wrap wrap" id="stats" aria-label="Job listing statistics"></div>
+    </section>
 
-  <section id="all-websites" style="padding:2rem; background:var(--card-bg); margin:2rem 0; border-radius:8px; border:1px solid var(--border-color);">
-    <div style="max-width:1200px; margin:0 auto; padding:1rem 1.5rem;">
-      <h3 style="color:var(--text-color); font-weight:600; margin-bottom:1rem;">Visit All Listed Government Websites</h3>
-      <p style="color:var(--text-color); opacity:.6; margin-bottom:1rem;">Quick links to official application portals for all job categories:</p>
-      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:.5rem;">
-        <a href="https://rrb.gov.in" target="_blank" rel="noopener noreferrer" style="padding:.5rem; background:var(--bg-color); border:1px solid var(--border-color); border-radius:6px; text-decoration:none; color:var(--text-color); font-size:.85rem; display:flex; align-items:center; gap:.5rem;">
-          <span>RRB/Indian Railways</span>
-        </a>
-        <a href="https://du.ac.in" target="_blank" rel="noopener noreferrer" style="padding:.5rem; background:var(--bg-color); border:1px solid var(--border-color); border-radius:6px; text-decoration:none; color:var(--text-color); font-size:.85rem; display:flex; align-items:center; gap:.5rem;">
-          <span>University of Delhi</span>
-        </a>
-        <a href="https://aiims.edu" target="_blank" rel="noopener noreferrer" style="padding:.5rem; background:var(--bg-color); border:1px solid var(--border-color); border-radius:6px; text-decoration:none; color:var(--text-color); font-size:.85rem; display:flex; align-items:center; gap:.5rem;">
-          <span>AIIMS New Delhi</span>
-        </a>
-        <a href="https://ssc.nic.in" target="_blank" rel="noopener noreferrer" style="padding:.5rem; background:var(--bg-color); border:1px solid var(--border-color); border-radius:6px; text-decoration:none; color:var(--text-color); font-size:.85rem; display:flex; align-items:center; gap:.5rem;">
-          <span>SSC CGL</span>
-        </a>
-        <a href="https://itd.nic.in" target="_blank" rel="noopener noreferrer" style="padding:.5rem; background:var(--bg-color); border:1px solid var(--border-color); border-radius:6px; text-decoration:none; color:var(--text-color); font-size:.85rem; display:flex; align-items:center; gap:.5rem;">
-          <span>Income Tax Dept</span>
-        </a>
-        <a href="https://delhipolice.gov.in" target="_blank" rel="noopener noreferrer" style="padding:.5rem; background:var(--bg-color); border:1px solid var(--border-color); border-radius:6px; text-decoration:none; color:var(--text-color); font-size:.85rem; display:flex; align-items:center; gap:.5rem;">
-          <span>Delhi Police</span>
-        </a>
-        <a href="https://ibps.in" target="_blank" rel="noopener noreferrer" style="padding:.5rem; background:var(--bg-color); border:1px solid var(--border-color); border-radius:6px; text-decoration:none; color:var(--text-color); font-size:.85rem; display:flex; align-items:center; gap:.5rem;">
-          <span>IBPS Clerk</span>
-        </a>
-        <a href="https://psc.gov.in" target="_blank" rel="noopener noreferrer" style="padding:.5rem; background:var(--bg-color); border:1px solid var(--border-color); border-radius:6px; text-decoration:none; color:var(--text-color); font-size:.85rem; display:flex; align-items:center; gap:.5rem;">
-          <span>State PSC</span>
-        </a>
-        <a href="https://isro.gov.in" target="_blank" rel="noopener noreferrer" style="padding:.5rem; background:var(--bg-color); border:1px solid var(--border-color); border-radius:6px; text-decoration:none; color:var(--text-color); font-size:.85rem; display:flex; align-items:center; gap:.5rem;">
-          <span>ISRO</span>
-        </a>
-      </div>
-    </div>
-  </section>
+    <section class="jobs-section wrap" id="jobs" aria-labelledby="jobsTitle">
+      <div class="section-heading"><div><p class="eyebrow">THE OPPORTUNITY BOARD</p><h2 id="jobsTitle">Find your <em>fit.</em></h2></div><p class="section-note">Thoughtful work. A chance to make a difference.</p></div>
+      <section class="filter-panel" aria-label="Filter job listings">
+        <div class="filter-group"><h3>Application status</h3><div class="chip-row" id="statusFilters"></div></div>
+        <div class="filter-divider"></div>
+        <div class="filter-group"><h3>Field &amp; qualification</h3><div class="chip-row" id="categoryFilters"></div></div>
+        <div class="filter-divider"></div>
+        <div class="filter-group"><h3>Age eligibility</h3><div class="chip-row" id="ageFilters"></div></div>
+      </section>
+      <div class="results-line"><p id="resultsSummary" aria-live="polite"></p><button class="reset-filters" id="resetFilters" type="button">Reset filters <span aria-hidden="true">↺</span></button></div>
+      <div class="jobs-grid" id="jobsGrid" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden><span class="empty-icon" aria-hidden="true">⌕</span><h3>No matches just yet</h3><p>Try a different search or reset your filters to see every opportunity.</p><button class="button-secondary" id="emptyReset" type="button">Show all listings</button></div>
+    </section>
 
-  <section id="internships" style="padding:2rem; background:var(--card-bg); margin:2rem 0; border-radius:8px; border:1px solid var(--border-color);">
-    <div style="max-width:1200px; margin:0 auto; padding:1rem 1.5rem;">
-      <h3 style="color:var(--text-color); font-weight:600; margin-bottom:1rem;">Internship Opportunities</h3>
-      <p style="color:var(--text-color); opacity:.6; margin-bottom:1rem;">Industry exposure and training positions for students:</p>
-      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:1.5rem;">
-        <!-- Internship cards will be populated by JavaScript -->
-      </div>
-    </div>
-  </section>
+    <section class="applied-section wrap" id="applied" aria-labelledby="appliedTitle"><div class="section-heading compact"><div><p class="eyebrow">YOUR APPLICATIONS</p><h2 id="appliedTitle">Applied <em>jobs.</em> <span class="count-pill" id="appliedCount">0</span></h2></div><p class="section-note">Keep track of the opportunities you’re working toward.</p></div><div id="appliedGrid" class="applied-grid"></div></section>
 
-  <section id="jobs" style="padding:2rem;">
-    <h2 style="text-align:center;margin-bottom:1.5rem;">Current Listings</h2>
-    <div class="jobs-grid" id="jobsGrid"></div>
-  </section>
+    <section class="official-section" id="websites"><div class="wrap"><div class="section-heading compact"><div><p class="eyebrow">GO TO THE SOURCE</p><h2>Official <em>websites.</em></h2></div><p class="section-note">Always verify details with the recruiting authority.</p></div><div class="official-grid" id="officialGrid"></div></div></section>
 
-  <section id="applied-section" style="padding:2rem; background:var(--card-bg); margin:2rem 0; border-radius:8px;">
-    <h2 style="text-align:center;margin-bottom:1rem;">Applied Jobs</h2>
-    <div id="appliedGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:1rem;"></div>
-    <p style="text-align:center;color:var(--text-color);opacity:.6;padding:1rem;" id="noAppliedMsg">No jobs applied yet. Click "Apply" on any job card to save it.</p>
-  </section>
-
-  <footer>
-    <p>Made with ❤️ for Indian job seekers | Data for educational purposes</p>
-  </footer>
-
-  <script>
-    // Engineering Jobs Filter
-    const engineeringQualifications = ['Diploma in Engineering', 'B.Tech', 'B.E.', 'Bachelor of Technology', 'Engineering'];
-
-    function isEngineeringJob(job) {
-      const qual = (job.eligibility?.qualification || '').toLowerCase();
-      return engineeringQualifications.some(q => qual.includes(q.toLowerCase()));
-    }
-
-    // Engineering Section Toggle
-    const engineeringSection = document.getElementById('engineering-jobs');
-    const toggleEngBtn = document.getElementById('toggleEngBtn');
-
-    if (toggleEngBtn) {
-      toggleEngBtn.addEventListener('click', () => {
-        const showAll = toggleEngBtn.textContent.includes('Show All');
-        if (showAll) {
-          toggleEngBtn.textContent = 'Show Engineering Only';
-          if (engineeringSection) {
-            engineeringSection.style.display = 'block';
-          }
-        } else {
-          toggleEngBtn.textContent = 'Show All Jobs';
-          if (engineeringSection) {
-            // Show only engineering jobs, hide others
-            const engineeringJobs = allJobs.filter(isEngineeringJob);
-            if (engineeringJobs.length > 0) {
-              engineeringSection.style.display = 'block';
-            } else {
-              engineeringSection.style.display = 'none';
-            }
-          }
-        }
-      });
-    }
-
-    // Initialize engineering jobs visibility on load
-    document.addEventListener('DOMContentLoaded', () => {
-      const engineeringJobs = allJobs.filter(isEngineeringJob);
-      const engineeringSection = document.getElementById('engineering-jobs');
-
-      if (engineeringSection) {
-        if (engineeringJobs.length > 0) {
-          engineeringSection.style.display = 'block';
-          // Update toggle button text based on initial state
-          if (toggleEngBtn) {
-            toggleEngBtn.textContent = 'Show Engineering Only';
-          }
-        } else {
-          engineeringSection.style.display = 'none';
-          if (toggleEngBtn) {
-            toggleEngBtn.textContent = 'Show All Jobs';
-          }
-        }
-      }
-    });
-
-    const themeConfig = {
-      "Newspaper": { "--bg-color":"#f4f1e9", "--text-color":"#2c2c2c", "--accent-color":"#7d5a30", "--font":"'Merriweather',serif" },
-      "Material You": { "--bg-color":"#ffffff", "--text-color":"#212121", "--accent-color":"#6200ee", "--font":"'Roboto',sans-serif" },
-      "Catppuccin": { "--bg-color":"#f4f1f5", "--text-color":"#4c4f69", "--accent-color":"#8aadf1", "--font":"'Inter',sans-serif" },
-      "Gruvbox": { "--bg-color":"#fbf1c7", "--text-color":"#3c3836", "--accent-color":"#d79921", "--font":"'Fira Code',monospace" },
-      "Nord": { "--bg-color":"#2e3440", "--text-color":"#d8dee9", "--accent-color":"#88c0d0", "--font":"'Poppins',sans-serif" },
-      "Dracula": { "--bg-color":"#282a36", "--text-color":"#f8f8f2", "--accent-color":"#bd93f9", "--font":"'Poppins',sans-serif" },
-      "AMOLED black": { "--bg-color":"#000000", "--text-color":"#ffffff", "--accent-color":"#ff00ff", "--font":"'Poppins',sans-serif" },
-      "Retro pixel": { "--bg-color":"#000000", "--text-color":"#ffff00", "--accent-color":"#ffa500", "--font":"'VT323',monospace" },
-      "Solarized Light": { "--bg-color":"#fdf6e3", "--text-color":"#657b83", "--accent-color":"#2aa198", "--font":"'Consolas',monospace" },
-      "Solarized Dark": { "--bg-color":"#002b36", "--text-color":"#839496", "--accent-color":"#859900", "--font":"'Consolas',monospace" },
-      "Monokai": { "--bg-color":"#272822", "--text-color":"#f8f8f2", "--accent-color":"#f92672", "--font":"'Monaco',monospace" },
-      "One Dark": { "--bg-color":"#282c34", "--text-color":"#abb2bf", "--accent-color":"#e06c75", "--font":"'Monaco',monospace" }
-    };
-
-    const storedTheme = localStorage.getItem('sarkari-theme');
-    const html = document.documentElement;
-
-    // Apply stored theme variables
-    if (storedTheme && themeConfig[storedTheme]) {
-      const theme = themeConfig[storedTheme];
-      Object.keys(theme).forEach(key => {
-        html.style.setProperty(key, theme[key]);
-      });
-      html.classList.add('light-theme');
-    } else {
-      html.classList.add('light-theme');
-    }
-
-    // Theme toggle handler
-    const themeToggle = document.getElementById('themeToggle');
-    const themeDropdown = document.getElementById('themeDropdown');
-    let currentThemeKey = storedTheme || 'Newspaper';
-
-    // Theme dropdown click handler
-    themeDropdown.addEventListener('click', (e) => {
-      const link = e.target.closest('a');
-      if (link) {
-        e.preventDefault();
-        const themeName = link.getAttribute('data-theme');
-        currentThemeKey = themeName;
-        localStorage.setItem('sarkari-theme', themeName);
-
-        const theme = themeConfig[themeName];
-        if (theme) {
-          Object.keys(theme).forEach(key => {
-            html.style.setProperty(key, theme[key]);
-          });
-        }
-        html.classList.remove('light-theme', 'dark-theme');
-        if (themeName.startsWith('Dracula') || themeName === 'AMOLED black' || themeName === 'Retro pixel') {
-          html.classList.add('dark-theme');
-        } else {
-          html.classList.add('light-theme');
-        }
-        // Update button text to match selected theme
-        themeToggle.textContent = '🌙'; // reset, or could set based on theme
-      }
-    });
-
-    themeToggle.addEventListener('click', (e) => {
-      e.stopPropagation(); // prevent closing dropdown when clicking button
-      const keys = Object.keys(themeConfig);
-      currentThemeKey = keys[(keys.indexOf(currentThemeKey) + 1) % keys.length];
-      localStorage.setItem('sarkari-theme', currentThemeKey);
-
-      const theme = themeConfig[currentThemeKey];
-      Object.keys(theme).forEach(key => {
-        html.style.setProperty(key, theme[key]);
-      });
-      html.classList.remove('light-theme', 'dark-theme');
-      if (currentThemeKey.startsWith('Dracula') || currentThemeKey === 'AMOLED black' || currentThemeKey === 'Retro pixel') {
-        html.classList.add('dark-theme');
-      } else {
-        html.classList.add('light-theme');
-      }
-    });
-
-    // Load job data from JSON
-    let allJobs = [];
-    let appliedJobs = JSON.parse(localStorage.getItem('sarkari-applied') || '[]');
-    let filteredJobs = [];
-
-    fetch('data/jobs.json')
-      .then(res => res.json())
-      .then(data => {
-        allJobs = data.jobs;
-        // Add external application links
-        allJobs.forEach(job => {
-          if (job.officialApplyLink) {
-            job.applyUrl = job.officialApplyLink;
-          } else {
-            const orgMap = {
-              'Indian Railways': 'https://rrb.gov.in',
-              'University of Delhi': 'https://du.ac.in',
-              'AIIMS New Delhi': 'https://aiims.edu',
-              'SSC CGL': 'https://ssc.nic.in',
-              'Income Tax Department': 'https://itd.nic.in',
-              'Delhi Police': 'https://delhipolice.gov.in',
-              'IBPS Clerk': 'https://ibps.in',
-              'State PSC': 'https://psc.gov.in',
-              'ISRO': 'https://isro.gov.in'
-            };
-            job.applyUrl = orgMap[job.org] || '#';
-          }
-        });
-        filteredJobs = allJobs;
-        renderJobs(filteredJobs);
-        updateFilterCounts(filteredJobs);
-        renderAppliedJobs();
-      })
-      .catch(err => {
-        console.error('Error loading jobs:', err);
-      });
-
-    function renderJobs(jobsToRender) {
-      const grid = document.getElementById('jobsGrid');
-      grid.innerHTML = '';
-      if (jobsToRender.length === 0) {
-        grid.innerHTML = '<p style="text-align:center;color:var(--text-color);opacity:.6;padding:2rem;">No jobs match your filters. Try adjusting the filters above.</p>';
-        return;
-      }
-      jobsToRender.forEach(j => {
-        const isApplied = appliedJobs.some(a => a.id === j.id);
-        const card = document.createElement('div');
-        card.className = `job-card${isApplied ? ' applied' : ''}`;
-        card.dataset.id = j.id;
-        card.innerHTML = `
-          <div class="job-title">${j.title}</div>
-          <div class="job-org">${j.org}</div>
-          <div class="job-location">${j.location}</div>
-          <div class="job-date">Last Date: ${j.importantDates?.lastDate || 'N/A'}</div>
-          <div style="margin-top:.5rem; display:flex; gap:.5rem; align-items:center; flex-wrap:wrap;">
-            <button class="apply-btn" data-id="${j.id}" style="padding:.4rem .8rem; font-size:.8rem; border:none; border-radius:4px; cursor:pointer; background:var(--accent-color); color:white;">Bookmark</button>
-            <a href="${j.applyUrl || j.officialApplyLink || '#'}" target="_blank" rel="noopener noreferrer" style="padding:.4rem .8rem; font-size:.8rem; border:1px solid var(--accent-color); border-radius:4px; text-decoration:none; color:var(--accent-color); font-weight:500;">Official Apply ↗</a>
-            <span class="badge ${j.status.toLowerCase().replace(/\s+/g, '-')}">${j.status}</span>
-          </div>
-        `;
-
-        // Add apply handler
-        const applyBtn = card.querySelector('.apply-btn');
-        if (applyBtn) {
-          applyBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            applyJob(j);
-          });
-        }
-
-        grid.appendChild(card);
-      });
-    }
-
-    function applyJob(job) {
-      if (appliedJobs.some(a => a.id === job.id)) {
-        alert('You have already applied to this job!');
-        return;
-      }
-
-      appliedJobs.push({
-        id: job.id,
-        title: job.title,
-        org: job.org,
-        location: job.location,
-        date: job.date,
-        appliedAt: new Date().toISOString()
-      });
-
-      localStorage.setItem('sarkari-applied', JSON.stringify(appliedJobs));
-      renderAppliedJobs();
-      renderJobs(allJobs);
-      alert(`Applied to ${job.title} at ${job.org}!`);
-    }
-
-    function renderAppliedJobs() {
-      const grid = document.getElementById('appliedGrid');
-      const noMsg = document.getElementById('noAppliedMsg');
-
-      if (appliedJobs.length === 0) {
-        grid.innerHTML = '';
-        noMsg.style.display = 'block';
-        return;
-      }
-
-      noMsg.style.display = 'none';
-      grid.innerHTML = '';
-
-      appliedJobs.forEach(app => {
-        const card = document.createElement('div');
-        card.className = 'job-card applied';
-        card.innerHTML = `
-          <div class="job-title">${app.title}</div>
-          <div class="job-org">${app.org}</div>
-          <div class="job-location">${app.location}</div>
-          <div class="job-date">Applied: ${new Date(app.appliedAt).toLocaleDateString()}</div>
-          <button class="remove-apply-btn" data-id="${app.id}" style="margin-top:.5rem; padding:.4rem .8rem; font-size:.8rem; border:none; border-radius:4px; cursor:pointer; background:#e53e3e; color:white;">Remove</button>
-        `;
-
-        const removeBtn = card.querySelector('.remove-apply-btn');
-        if (removeBtn) {
-          removeBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            removeApplication(app.id);
-          });
-        }
-
-        grid.appendChild(card);
-      });
-    }
-
-    function removeApplication(jobId) {
-      appliedJobs = appliedJobs.filter(a => a.id !== jobId);
-      localStorage.setItem('sarkari-applied', JSON.stringify(appliedJobs));
-      renderAppliedJobs();
-      renderJobs(allJobs);
-    }
-
-    function updateFilterCounts(jobsToRender) {
-      const openCount = jobsToRender.filter(j => j.status === 'Open').length;
-      const chips = document.querySelectorAll('.filter-chip[data-status]');
-      chips.forEach(chip => {
-        if (chip.dataset.status === 'open') {
-          chip.textContent = `Open (${openCount})`;
-        }
-      });
-    }
-
-    // Search & Filter functionality
-    document.addEventListener('DOMContentLoaded', () => {
-      const filterChips = document.querySelectorAll('.filter-chip');
-      const searchInput = document.getElementById('searchInput');
-      const searchBtn = document.getElementById('searchBtn');
-
-      function performSearch() {
-        const query = (searchInput.value || '').toLowerCase().trim();
-        if (!query) {
-          filteredJobs = allJobs;
-        } else {
-          filteredJobs = allJobs.filter(j =>
-            j.title.toLowerCase().includes(query) ||
-            j.org.toLowerCase().includes(query) ||
-            j.location.toLowerCase().includes(query) ||
-            (j.eligibility?.qualification || '').toLowerCase().includes(query) ||
-            j.status.toLowerCase().includes(query)
-          );
-        }
-        renderJobs(filteredJobs);
-      }
-
-      if (searchBtn) searchBtn.addEventListener('click', performSearch);
-      if (searchInput) searchInput.addEventListener('keyup', (e) => {
-        if (e.key === 'Enter') performSearch();
-      });
-
-      filterChips.forEach(chip => {
-        chip.addEventListener('click', () => {
-          filterChips.forEach(c => c.classList.remove('active'));
-          chip.classList.add('active');
-          if (searchInput) searchInput.value = '';
-
-          if (chip.dataset.filter === 'all') {
-            filteredJobs = allJobs;
-          } else if (chip.dataset.status) {
-            filteredJobs = allJobs.filter(j => j.status.toLowerCase() === chip.dataset.status.toLowerCase() || j.status.toLowerCase().replace(/\s+/g, '-') === chip.dataset.status);
-          } else if (chip.dataset.qualification) {
-            const qual = chip.dataset.qualification;
-            if (qual === 'internship') {
-              filteredJobs = allJobs.filter(j =>
-                (j.title.toLowerCase().includes('intern') ||
-                 j.org.toLowerCase().includes('intern') ||
-                 j.title.toLowerCase().includes('training')) &&
-                !isEngineeringJob(j)
-              );
-            } else {
-              filteredJobs = allJobs.filter(j =>
-                (j.eligibility?.qualification || '').toLowerCase().includes(qual.toLowerCase())
-              );
-            }
-          } else if (chip.dataset.age) {
-            const ageRange = chip.dataset.age;
-            if (ageRange === '18-25') {
-              filteredJobs = allJobs.filter(j => (j.eligibility?.age?.min || 0) >= 18 && (j.eligibility?.age?.max || 100) <= 25);
-            } else if (ageRange === '26-35') {
-              filteredJobs = allJobs.filter(j => (j.eligibility?.age?.min || 0) >= 26 && (j.eligibility?.age?.max || 100) <= 35);
-            } else if (ageRange === '35+') {
-              filteredJobs = allJobs.filter(j => (j.eligibility?.age?.max || 0) >= 35);
-            }
-          }
-          renderJobs(filteredJobs);
-        });
-      });
-    });
-  </script>
+    <section class="about-section wrap" id="about"><div class="about-card"><div class="about-copy"><p class="eyebrow">A LITTLE ABOUT US</p><h2>Good work can<br>change <em>everything.</em></h2><p>Sarkari Desk brings public service opportunities into one calm, clear place. We want every applicant to find the details they need and feel ready for the road ahead.</p><p class="about-story"><strong>Why an owl?</strong> Meet Mitra, our study-room companion. Patient, curious, and always awake for one more page, Mitra is a little reminder that steady preparation opens doors.</p></div><div class="about-owl"><svg class="about-mascot" viewBox="0 0 430 430" aria-hidden="true"></svg><span class="about-stamp">Curiosity<br>takes you<br>places <b>✳</b></span></div></div></section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand footer-brand" href="#top"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path class="owl-feather" d="M12 28 17 9l15 11L47 9l5 19v9c0 11-8 18-20 18S12 48 12 37z"/><circle class="owl-eye" cx="24" cy="35" r="8"/><circle class="owl-eye" cx="40" cy="35" r="8"/><circle class="owl-pupil" cx="24" cy="35" r="3"/><circle class="owl-pupil" cx="40" cy="35" r="3"/><path class="owl-beak" d="m28 44 4-5 4 5-4 4z"/></svg><span>Sarkari<span class="brand-light">Desk</span></span></a><p>Data for educational purposes. Please verify all details with official sources.</p><nav aria-label="Footer links"><a href="#jobs">Jobs</a><a href="#websites">Official sites</a><a href="#about">About</a><a href="#top">Back to top ↑</a></nav><small>© <span id="year"></span> Sarkari Desk · Made for your next chapter.</small></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
