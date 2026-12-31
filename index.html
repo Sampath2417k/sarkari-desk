@@ -11,21 +11,30 @@
       --bg-color:#f8f9fa;
       --text-color:#212529;
       --accent-color:#198754;
+      --accent-secondary:#146b40;
+      --accent-light:#d1e7dd;
       --accent-hover:#187741;
       --card-bg:#ffffff;
+      --card-shadow:0 4px 20px rgba(25,135,84,.1);
       --border-color:#dee2e6;
+      --border-light:#e9ecef;
       --theme-bg:#f8f9fa;
       --theme-text:#212529;
+      --transition-speed:.2s ease;
     }
     .dark-theme {
-      --bg-color:#212529;
-      --text-color:#adb5bd;
+      --bg-color:#1a1f26;
+      --text-color:#e0e6ed;
       --accent-color:#28a745;
+      --accent-secondary:#1e7e34;
+      --accent-light:#1f3026;
       --accent-hover:#218838;
-      --card-bg:#343a40;
+      --card-bg:#242a32;
+      --card-shadow:0 4px 20px rgba(0,0,0,.4);
       --border-color:#495057;
-      --theme-bg:#212529;
-      --theme-text:#adb5bd;
+      --border-light:#5a626e;
+      --theme-bg:#1e242c;
+      --theme-text:#dee2e3;
     }
     * { box-sizing:border-box; }
     body {
@@ -47,7 +56,8 @@
     /* Header */
     header {
       position:sticky; top:0; background:var(--card-bg); padding:1rem 2rem;
-      box-shadow:0 1px 3px rgba(0,0,0,.1); z-index:100;
+      box-shadow:var(--card-shadow); z-index:100;
+      border-bottom:1px solid var(--border-light);
     }
     .Header-container {
       max-width:1200px; margin:0 auto; display:flex; justify-content:space-between; align-items:center;
@@ -55,47 +65,86 @@
     }
     .logo {
       font-size:1.75rem; font-weight:600; color:var(--accent-color);
-      display:flex; align-items:center; gap:.4rem;
+      display:flex; align-items-center; gap:.4rem;
       font-family:var(--font);
+      transition:transform var(--transition-speed);
     }
+    .logo:hover { transform:scale(1.02); }
     .logo span { color:var(--text-color); }
 
     /* Navigation */
     .nav { display:flex; gap:1.25rem; }
     .nav a {
-      font-weight:500; color:var(--text-color); transition:color .2s; position:relative;
-      padding-bottom:2px;
+      font-weight:500; color:var(--text-color);
+      position:relative; padding-bottom:2px;
+      font-size:.95rem; transition:color var(--transition-speed);
     }
     .nav a::after {
       content:''; position:absolute; bottom:-2px; width:0; height:2px; background:var(--accent-color);
-      transition:width .2s;
+      transition:width .3s var(--transition-speed);
     }
     .nav a:hover { color:var(--accent-color); }
     .nav a:hover::after { width:100%; }
+    .nav a:focus-visible { outline:2px solid var(--accent-color); outline-offset:2px; }
 
-    /* Theme Toggle */
-    .theme-toggle {
-      background:none; border:none; font-size:1rem; cursor:pointer; color:var(--text-color);
-      transition:color .2s; padding:.5rem .75rem; border-radius:6px; font-weight:500;
+    /* Theme Dropdown */
+    .theme-dropdown {
+      position: relative;
+      display: inline-block;
     }
-    .theme-toggle:hover { color:var(--accent-color); }
+    .theme-btn {
+      background:none; border:none; font-size:1rem; cursor:pointer; color:var(--text-color);
+      transition:color var(--transition-speed), background var(--transition-speed);
+      padding:.5rem .75rem; border-radius:6px; font-weight:500;
+      border:1px solid var(--border-color);
+      background:var(--bg-color);
+    }
+    .theme-btn:hover { color:var(--accent-color); border-color:var(--accent-color); }
+    .theme-btn:focus-visible { outline:2px solid var(--accent-color); outline-offset:2px; }
+    .theme-dropdown-content {
+      display: none;
+      position: absolute;
+      right: 0; top: 125%; background:var(--card-bg); min-width:180px;
+      box-shadow:0 8px 24px rgba(0,0,0,.15); border-radius:8px; z-index:100;
+      border:1px solid var(--border-color); padding:.5rem 0;
+      animation:dropdownIn var(--transition-speed);
+    }
+    @keyframes dropdownIn {
+      from { opacity:0; transform:translateY(-4px); }
+      to { opacity:1; transform:translateY(0); }
+    }
+    .theme-dropdown-content a {
+      display: block; padding:.5rem 1rem; clear:both; font-size:.85rem;
+      color:var(--text-color); text-decoration:none; white-space:nowrap;
+      transition:background var(--transition-speed), color var(--transition-speed);
+    }
+    .theme-dropdown-content a:hover { background:var(--bg-color); color:var(--accent-color); }
+    .theme-dropdown:hover .theme-dropdown-content { display: block; }
+    .theme-dropdown:has(.theme-dropdown-content:hover) .theme-dropdown-content { display: block; }
 
     /* Filter Bar */
     .filter-bar {
-      background:var(--card-bg); padding:1.25rem 2rem; margin:2rem 0;
-      border-radius:8px; border:1px solid var(--border-color); margin-bottom:2rem;
+      background:var(--card-bg); padding:1.5rem 2rem; margin:2rem 0;
+      border-radius:12px; border:1px solid var(--border-color); margin-bottom:2rem;
+      box-shadow:var(--card-shadow);
+      transition:background var(--transition-speed);
     }
     .filter-container {
       max-width:1200px; margin:0 auto; display:flex; flex-wrap:wrap; gap:.75rem; align-items:center;
+      flex-wrap:wrap;
     }
     .filter-chip {
-      display:inline-block; padding:.4rem .8rem; font-size:.8rem; color:var(--text-color);
-      background:transparent; border:1px solid var(--border-color); border-radius:20px;
-      cursor:pointer; transition:all .2s; font-weight:500; font-size:.85rem;
+      display:inline-block; padding:.5rem .9rem; font-size:.85rem; color:var(--text-color);
+      background:transparent; border:1px solid var(--border-light); border-radius:28px;
+      cursor:pointer; transition:all var(--transition-speed); font-weight:500; font-size:.85rem;
     }
-    .filter-chip:hover { background:var(--bg-color); }
-    .filter-chip.active { background:var(--accent-color); color:#ffffff; border-color:var(--accent-color); }
-    .filter-chip span { vertical-align:middle; margin-left:.3rem; }
+    .filter-chip:hover { border-color:var(--accent-color); color:var(--accent-color); }
+    .filter-chip.active {
+      background:var(--accent-color); color:#ffffff; border-color:var(--accent-color);
+      box-shadow:0 2px 8px rgba(25,135,84,.2);
+    }
+    .filter-chip span { vertical-align:middle; margin-left:.4rem; }
+    .filter-chip:focus-visible { outline:2px solid var(--accent-color); outline-offset:2px; }
 
     /* Status Badges */
     .badge {
@@ -152,7 +201,23 @@
       <nav class="nav">
         <a href="/">Home</a><a href="#jobs">Jobs</a><a href="#about">About</a>
       </nav>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+      <div class="theme-dropdown">
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">🌙</button>
+      <div class="theme-dropdown-content" id="themeDropdown">
+        <a href="#" data-theme="Newspaper">Newspaper</a>
+        <a href="#" data-theme="Material You">Material You</a>
+        <a href="#" data-theme="Catppuccin">Catppuccin</a>
+        <a href="#" data-theme="Gruvbox">Gruvbox</a>
+        <a href="#" data-theme="Nord">Nord</a>
+        <a href="#" data-theme="Dracula">Dracula</a>
+        <a href="#" data-theme="AMOLED black">AMOLED black</a>
+        <a href="#" data-theme="Retro pixel">Retro pixel</a>
+        <a href="#" data-theme="Solarized Light">Solarized Light</a>
+        <a href="#" data-theme="Solarized Dark">Solarized Dark</a>
+        <a href="#" data-theme="Monokai">Monokai</a>
+        <a href="#" data-theme="One Dark">One Dark</a>
+      </div>
+    </div>
     </div>
   </header>
 
@@ -187,11 +252,72 @@
       <button class="filter-chip" data-qualification="defence">Defence</button>
       <button class="filter-chip" data-qualification="banking">Banking</button>
       <button class="filter-chip" data-qualification="ssc">SSC</button>
+      <button class="filter-chip" data-qualification="internship">Internship</button>
+      <button class="filter-chip" data-qualification="diploma">Diploma</button>
 
       <!-- Age Group -->
       <button class="filter-chip" data-age="18-25">18-25</button>
       <button class="filter-chip" data-age="26-35">26-35</button>
       <button class="filter-chip" data-age="35+">35+</button>
+    </div>
+  </section>
+
+  <!-- Engineering Section for B.Tech/Diploma Students -->
+  <section id="engineering-jobs" style="padding:2rem; background:var(--card-bg); margin:2rem 0; border-radius:8px; border:1px solid var(--border-color);">
+    <div style="max-width:1200px; margin:0 auto; padding:1rem 1.5rem;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <h2 style="color:var(--text-color); font-weight:600; margin:0;">Engineering Jobs - B.Tech / Diploma</h2>
+        <button id="toggleEngBtn" style="padding:.5rem 1rem; font-size:.85rem; background:var(--accent-color); color:white; border:none; border-radius:6px; cursor:pointer;">Show All Jobs</button>
+      </div>
+      <p style="color:var(--text-color); opacity:.6; font-size:.9rem; margin:0;">
+        Filter for engineering/technical qualifications (Diploma, B.Tech, B.E., Computer Science)
+      </p>
+    </div>
+  </section>
+
+  <section id="all-websites" style="padding:2rem; background:var(--card-bg); margin:2rem 0; border-radius:8px; border:1px solid var(--border-color);">
+    <div style="max-width:1200px; margin:0 auto; padding:1rem 1.5rem;">
+      <h3 style="color:var(--text-color); font-weight:600; margin-bottom:1rem;">Visit All Listed Government Websites</h3>
+      <p style="color:var(--text-color); opacity:.6; margin-bottom:1rem;">Quick links to official application portals for all job categories:</p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:.5rem;">
+        <a href="https://rrb.gov.in" target="_blank" rel="noopener noreferrer" style="padding:.5rem; background:var(--bg-color); border:1px solid var(--border-color); border-radius:6px; text-decoration:none; color:var(--text-color); font-size:.85rem; display:flex; align-items:center; gap:.5rem;">
+          <span>RRB/Indian Railways</span>
+        </a>
+        <a href="https://du.ac.in" target="_blank" rel="noopener noreferrer" style="padding:.5rem; background:var(--bg-color); border:1px solid var(--border-color); border-radius:6px; text-decoration:none; color:var(--text-color); font-size:.85rem; display:flex; align-items:center; gap:.5rem;">
+          <span>University of Delhi</span>
+        </a>
+        <a href="https://aiims.edu" target="_blank" rel="noopener noreferrer" style="padding:.5rem; background:var(--bg-color); border:1px solid var(--border-color); border-radius:6px; text-decoration:none; color:var(--text-color); font-size:.85rem; display:flex; align-items:center; gap:.5rem;">
+          <span>AIIMS New Delhi</span>
+        </a>
+        <a href="https://ssc.nic.in" target="_blank" rel="noopener noreferrer" style="padding:.5rem; background:var(--bg-color); border:1px solid var(--border-color); border-radius:6px; text-decoration:none; color:var(--text-color); font-size:.85rem; display:flex; align-items:center; gap:.5rem;">
+          <span>SSC CGL</span>
+        </a>
+        <a href="https://itd.nic.in" target="_blank" rel="noopener noreferrer" style="padding:.5rem; background:var(--bg-color); border:1px solid var(--border-color); border-radius:6px; text-decoration:none; color:var(--text-color); font-size:.85rem; display:flex; align-items:center; gap:.5rem;">
+          <span>Income Tax Dept</span>
+        </a>
+        <a href="https://delhipolice.gov.in" target="_blank" rel="noopener noreferrer" style="padding:.5rem; background:var(--bg-color); border:1px solid var(--border-color); border-radius:6px; text-decoration:none; color:var(--text-color); font-size:.85rem; display:flex; align-items:center; gap:.5rem;">
+          <span>Delhi Police</span>
+        </a>
+        <a href="https://ibps.in" target="_blank" rel="noopener noreferrer" style="padding:.5rem; background:var(--bg-color); border:1px solid var(--border-color); border-radius:6px; text-decoration:none; color:var(--text-color); font-size:.85rem; display:flex; align-items:center; gap:.5rem;">
+          <span>IBPS Clerk</span>
+        </a>
+        <a href="https://psc.gov.in" target="_blank" rel="noopener noreferrer" style="padding:.5rem; background:var(--bg-color); border:1px solid var(--border-color); border-radius:6px; text-decoration:none; color:var(--text-color); font-size:.85rem; display:flex; align-items:center; gap:.5rem;">
+          <span>State PSC</span>
+        </a>
+        <a href="https://isro.gov.in" target="_blank" rel="noopener noreferrer" style="padding:.5rem; background:var(--bg-color); border:1px solid var(--border-color); border-radius:6px; text-decoration:none; color:var(--text-color); font-size:.85rem; display:flex; align-items:center; gap:.5rem;">
+          <span>ISRO</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="internships" style="padding:2rem; background:var(--card-bg); margin:2rem 0; border-radius:8px; border:1px solid var(--border-color);">
+    <div style="max-width:1200px; margin:0 auto; padding:1rem 1.5rem;">
+      <h3 style="color:var(--text-color); font-weight:600; margin-bottom:1rem;">Internship Opportunities</h3>
+      <p style="color:var(--text-color); opacity:.6; margin-bottom:1rem;">Industry exposure and training positions for students:</p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:1.5rem;">
+        <!-- Internship cards will be populated by JavaScript -->
+      </div>
     </div>
   </section>
 
@@ -211,7 +337,62 @@
   </footer>
 
   <script>
-    // Theme system
+    // Engineering Jobs Filter
+    const engineeringQualifications = ['Diploma in Engineering', 'B.Tech', 'B.E.', 'Bachelor of Technology', 'Engineering'];
+
+    function isEngineeringJob(job) {
+      const qual = (job.eligibility?.qualification || '').toLowerCase();
+      return engineeringQualifications.some(q => qual.includes(q.toLowerCase()));
+    }
+
+    // Engineering Section Toggle
+    const engineeringSection = document.getElementById('engineering-jobs');
+    const toggleEngBtn = document.getElementById('toggleEngBtn');
+
+    if (toggleEngBtn) {
+      toggleEngBtn.addEventListener('click', () => {
+        const showAll = toggleEngBtn.textContent.includes('Show All');
+        if (showAll) {
+          toggleEngBtn.textContent = 'Show Engineering Only';
+          if (engineeringSection) {
+            engineeringSection.style.display = 'block';
+          }
+        } else {
+          toggleEngBtn.textContent = 'Show All Jobs';
+          if (engineeringSection) {
+            // Show only engineering jobs, hide others
+            const engineeringJobs = allJobs.filter(isEngineeringJob);
+            if (engineeringJobs.length > 0) {
+              engineeringSection.style.display = 'block';
+            } else {
+              engineeringSection.style.display = 'none';
+            }
+          }
+        }
+      });
+    }
+
+    // Initialize engineering jobs visibility on load
+    document.addEventListener('DOMContentLoaded', () => {
+      const engineeringJobs = allJobs.filter(isEngineeringJob);
+      const engineeringSection = document.getElementById('engineering-jobs');
+
+      if (engineeringSection) {
+        if (engineeringJobs.length > 0) {
+          engineeringSection.style.display = 'block';
+          // Update toggle button text based on initial state
+          if (toggleEngBtn) {
+            toggleEngBtn.textContent = 'Show Engineering Only';
+          }
+        } else {
+          engineeringSection.style.display = 'none';
+          if (toggleEngBtn) {
+            toggleEngBtn.textContent = 'Show All Jobs';
+          }
+        }
+      }
+    });
+
     const themeConfig = {
       "Newspaper": { "--bg-color":"#f4f1e9", "--text-color":"#2c2c2c", "--accent-color":"#7d5a30", "--font":"'Merriweather',serif" },
       "Material You": { "--bg-color":"#ffffff", "--text-color":"#212121", "--accent-color":"#6200ee", "--font":"'Roboto',sans-serif" },
@@ -243,9 +424,37 @@
 
     // Theme toggle handler
     const themeToggle = document.getElementById('themeToggle');
+    const themeDropdown = document.getElementById('themeDropdown');
     let currentThemeKey = storedTheme || 'Newspaper';
 
-    themeToggle.addEventListener('click', () => {
+    // Theme dropdown click handler
+    themeDropdown.addEventListener('click', (e) => {
+      const link = e.target.closest('a');
+      if (link) {
+        e.preventDefault();
+        const themeName = link.getAttribute('data-theme');
+        currentThemeKey = themeName;
+        localStorage.setItem('sarkari-theme', themeName);
+
+        const theme = themeConfig[themeName];
+        if (theme) {
+          Object.keys(theme).forEach(key => {
+            html.style.setProperty(key, theme[key]);
+          });
+        }
+        html.classList.remove('light-theme', 'dark-theme');
+        if (themeName.startsWith('Dracula') || themeName === 'AMOLED black' || themeName === 'Retro pixel') {
+          html.classList.add('dark-theme');
+        } else {
+          html.classList.add('light-theme');
+        }
+        // Update button text to match selected theme
+        themeToggle.textContent = '🌙'; // reset, or could set based on theme
+      }
+    });
+
+    themeToggle.addEventListener('click', (e) => {
+      e.stopPropagation(); // prevent closing dropdown when clicking button
       const keys = Object.keys(themeConfig);
       currentThemeKey = keys[(keys.indexOf(currentThemeKey) + 1) % keys.length];
       localStorage.setItem('sarkari-theme', currentThemeKey);
@@ -449,9 +658,18 @@
             filteredJobs = allJobs.filter(j => j.status.toLowerCase() === chip.dataset.status.toLowerCase() || j.status.toLowerCase().replace(/\s+/g, '-') === chip.dataset.status);
           } else if (chip.dataset.qualification) {
             const qual = chip.dataset.qualification;
-            filteredJobs = allJobs.filter(j =>
-              (j.eligibility?.qualification || '').toLowerCase().includes(qual.toLowerCase())
-            );
+            if (qual === 'internship') {
+              filteredJobs = allJobs.filter(j =>
+                (j.title.toLowerCase().includes('intern') ||
+                 j.org.toLowerCase().includes('intern') ||
+                 j.title.toLowerCase().includes('training')) &&
+                !isEngineeringJob(j)
+              );
+            } else {
+              filteredJobs = allJobs.filter(j =>
+                (j.eligibility?.qualification || '').toLowerCase().includes(qual.toLowerCase())
+              );
+            }
           } else if (chip.dataset.age) {
             const ageRange = chip.dataset.age;
             if (ageRange === '18-25') {
