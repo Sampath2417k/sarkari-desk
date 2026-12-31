@@ -8,25 +8,24 @@
   <!-- Theme Config loaded via JS -->
   <style>
     :root {
-      --bg-color:#f5f7fa;
-      --text-color:#2d3436;
-      --accent-color:#e63946;
-      --accent-hover:#d62839;
+      --bg-color:#f8f9fa;
+      --text-color:#212529;
+      --accent-color:#198754;
+      --accent-hover:#187741;
       --card-bg:#ffffff;
-      --border-color:#d6d6d6;
-      --theme-bg:#f5f7fa;
-      --theme-text:#2d3436;
-      --font:'Poppins',sans-serif;
+      --border-color:#dee2e6;
+      --theme-bg:#f8f9fa;
+      --theme-text:#212529;
     }
     .dark-theme {
-      --bg-color:#1e272e;
-      --text-color:#e9c46a;
-      --accent-color:#457b9c;
-      --accent-hover:#3d6b95;
-      --card-bg:#2a3a4f;
-      --border-color:#4a6b8c;
-      --theme-bg:#1e272e;
-      --theme-text:#e9c46a;
+      --bg-color:#212529;
+      --text-color:#adb5bd;
+      --accent-color:#28a745;
+      --accent-hover:#218838;
+      --card-bg:#343a40;
+      --border-color:#495057;
+      --theme-bg:#212529;
+      --theme-text:#adb5bd;
     }
     * { box-sizing:border-box; }
     body {
@@ -43,31 +42,33 @@
     img { max-width:100%; height:auto; }
 
     /* Container */
-    .max-width { max-width:1200px; margin:0 auto; padding:0 1rem; }
+    .max-width { max-width:1200px; margin:0 auto; padding:0 1.5rem; }
 
     /* Header */
     header {
       position:sticky; top:0; background:var(--card-bg); padding:1rem 2rem;
-      box-shadow:0 2px 6px rgba(0,0,0,.1); z-index:100;
+      box-shadow:0 1px 3px rgba(0,0,0,.1); z-index:100;
     }
     .Header-container {
       max-width:1200px; margin:0 auto; display:flex; justify-content:space-between; align-items:center;
-      flex-wrap:wrap; gap:.5rem;
+      flex-wrap:wrap; gap:1rem;
     }
     .logo {
-      font-size:1.8rem; font-weight:700; color:var(--accent-color);
-      display:flex; align-items:center; gap:.3rem;
+      font-size:1.75rem; font-weight:600; color:var(--accent-color);
+      display:flex; align-items:center; gap:.4rem;
+      font-family:var(--font);
     }
     .logo span { color:var(--text-color); }
 
     /* Navigation */
-    .nav { display:flex; gap:1.5rem; }
+    .nav { display:flex; gap:1.25rem; }
     .nav a {
       font-weight:500; color:var(--text-color); transition:color .2s; position:relative;
+      padding-bottom:2px;
     }
     .nav a::after {
-      content:''; position:absolute; bottom:-4px; width:0; height:2px; background:var(--accent-color);
-      transition:width .3s;
+      content:''; position:absolute; bottom:-2px; width:0; height:2px; background:var(--accent-color);
+      transition:width .2s;
     }
     .nav a:hover { color:var(--accent-color); }
     .nav a:hover::after { width:100%; }
@@ -75,32 +76,31 @@
     /* Theme Toggle */
     .theme-toggle {
       background:none; border:none; font-size:1rem; cursor:pointer; color:var(--text-color);
-      transition:color .2s; padding:.5rem; border-radius:4px;
+      transition:color .2s; padding:.5rem .75rem; border-radius:6px; font-weight:500;
     }
     .theme-toggle:hover { color:var(--accent-color); }
 
     /* Filter Bar */
     .filter-bar {
-      background:var(--card-bg); padding:1rem 2rem; margin:2rem 0;
+      background:var(--card-bg); padding:1.25rem 2rem; margin:2rem 0;
       border-radius:8px; border:1px solid var(--border-color); margin-bottom:2rem;
     }
     .filter-container {
-      max-width:1200px; margin:0 auto; display:flex; flex-wrap:wrap; gap:1rem; align-items:center;
+      max-width:1200px; margin:0 auto; display:flex; flex-wrap:wrap; gap:.75rem; align-items:center;
     }
     .filter-chip {
-      display:inline-block; padding:.5rem 1rem; font-size:.85rem; color:var(--text-color);
+      display:inline-block; padding:.4rem .8rem; font-size:.8rem; color:var(--text-color);
       background:transparent; border:1px solid var(--border-color); border-radius:20px;
-      cursor:pointer; transition:all .2s; font-weight:500;
+      cursor:pointer; transition:all .2s; font-weight:500; font-size:.85rem;
     }
     .filter-chip:hover { background:var(--bg-color); }
     .filter-chip.active { background:var(--accent-color); color:#ffffff; border-color:var(--accent-color); }
-    .filter-chip.all.active { background:var(--card-bg); color:var(--text-color); }
     .filter-chip span { vertical-align:middle; margin-left:.3rem; }
 
     /* Status Badges */
     .badge {
-      display:inline-block; padding:.2rem .6rem; font-size:.75rem; border-radius:4px;
-      font-weight:500; margin-left:.5rem; text-transform:capitalize;
+      display:inline-block; padding:.25rem .5rem; font-size:.7rem; border-radius:4px;
+      font-weight:500; margin-left:.25rem; text-transform:capitalize;
     }
     .badge-upcoming { background:#e8f6ff; color:#0284c7; }
     .badge-open { background:#f0fdf4; color:#16a34a; }
@@ -114,21 +114,21 @@
     /* Jobs Section */
     #jobs { padding:2rem 0; }
     .jobs-grid {
-      display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:1.5rem;
+      display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:1.25rem;
     }
     .job-card {
-      background:var(--card-bg); border:1px solid var(--border-color); border-radius:6px;
-      padding:1.5rem; transition:transform .2s,box-shadow .2s;
+      background:var(--card-bg); border:1px solid var(--border-color); border-radius:8px;
+      padding:1.5rem; transition:transform .2s,box-shadow .2s; display:flex; flex-direction:column;
+      justify-content:space-between;
     }
-    .job-card:hover { transform:translateY(-4px); box-shadow:0 4px 12px rgba(0,0,0,.1); }
+    .job-card:hover { transform:translateY(-2px); box-shadow:0 4px 16px rgba(0,0,0,.08); }
     .job-card.applied { border-color:#a855f6; }
     .job-card.applied .job-title { color:#a855f6; }
-    .job-card.applied .apply-btn { display:none; }
 
-    .job-card .job-title { font-size:1.3rem; font-weight:600; margin-bottom .5rem; }
-    .job-card .job-org { font-size:.9rem; color:var(--text-color); opacity:.8; margin-bottom .3rem; }
-    .job-card .job-location { font-size:.85rem; color:var(--text-color); opacity:.6; margin-bottom .3rem; }
-    .job-card .job-date { font-size:.75rem; color:var(--accent-color); font-weight:500; }
+    .job-card .job-title { font-size:1.15rem; font-weight:600; margin-bottom .4rem; line-height:1.3; }
+    .job-card .job-org { font-size:.85rem; color:var(--text-color); opacity:.8; margin-bottom .2rem; }
+    .job-card .job-location { font-size:.8rem; color:var(--text-color); opacity:.6; margin-bottom .2rem; }
+    .job-card .job-date { font-size:.7rem; color:var(--accent-color); font-weight:500; }
 
     /* Applied State */
     .job-card.applied { border-color:#a855f6; }
@@ -136,8 +136,8 @@
 
     /* Responsive */
     @media(max-width:768px) {
-      .Header-container { flex-direction:column; gap:1rem; text-align:center; }
-      .nav { margin-top:1rem; width:100%; justify-content:center; }
+      .Header-container { flex-direction:column; gap:.75rem; text-align:center; }
+      .nav { margin-top:.75rem; width:100%; justify-content:center; }
       .filter-container { flex-direction:column; align-items:center; text-align:center; }
       .filter-chip { margin:.2rem 0; }
       .jobs-grid { grid-template-columns:1fr; }
@@ -148,7 +148,7 @@
 
   <header>
     <div class="Header-container">
-      <div class="logo">Niyukti<span>.</span></div>
+      <div class="logo">Sarkari<span>.</span>Desk</div>
       <nav class="nav">
         <a href="/">Home</a><a href="#jobs">Jobs</a><a href="#about">About</a>
       </nav>
@@ -156,17 +156,18 @@
     </div>
   </header>
 
-  <section class="hero" style="text-align:center; padding:2rem 1rem; background:var(--card-bg); margin-bottom:1.5rem; border-bottom:1px solid var(--border-color);">
-    <h2>India's Largest Government Job Portal</h2>
-    <p>Find the latest Sarkari Naukri across central and state governments, UPSC, SSC, Banking, Railways, and more. Updated daily.</p>
+  <section class="hero" style="text-align:center; padding:3rem 1.5rem; background:var(--card-bg); margin-bottom:2rem; border-bottom:1px solid var(--border-color); border-radius:8px 8px 0 0;">
+    <div style="max-width:720px; margin:0 auto;">
+      <h2 style="color:var(--text-color); font-weight:600; margin-bottom .75rem;">India's Government Job Portal</h2>
+      <p style="color:var(--text-color); opacity:.6; font-size:1.05rem; line-height:1.6;">Find the latest Sarkari Naukri across central and state governments, UPSC, SSC, Banking, Railways, and more. Updated daily for aspiring candidates.</p>
+    </div>
     <!-- Search Box -->
-    <div style="max-width:600px; margin:1.5rem auto 0; display:flex; gap:.5rem;">
-      <input type="text" id="searchInput" placeholder="Search by title, organization, qualification..." style="flex:1; padding:.8rem 1rem; border:1px solid var(--border-color); border-radius:6px; font-size:1rem; font-family:inherit; background:var(--bg-color); color:var(--text-color);">
-      <button id="searchBtn" style="padding:.8rem 1.5rem; background:var(--accent-color); color:white; border:none; border-radius:6px; font-weight:600; cursor:pointer;">Search</button>
+    <div style="max-width:600px; margin:1.5rem auto 0; display:flex; gap:.5rem; justify-content:center;">
+      <input type="text" id="searchInput" placeholder="Search by title, organization, qualification..." style="flex:1; padding:.85rem 1rem; border:1px solid var(--border-color); border-radius:8px; font-size:1rem; font-family:inherit; background:var(--bg-color); color:var(--text-color);">
+      <button id="searchBtn" style="padding:.85rem 1.5rem; background:var(--accent-color); color:white; border:none; border-radius:8px; font-weight:600; cursor:pointer;">Search</button>
     </div>
   </section>
 
-  <!-- Filter Bar -->
   <section class="filter-bar">
     <div class="filter-container">
       <span>Filter by:</span>
@@ -212,18 +213,6 @@
   <script>
     // Theme system
     const themeConfig = {
-  "Newspaper": { "--bg-color":"#f4f1e9", "--text-color":"#2c2c2c", "--accent-color":"#7d5a30", "--font":"'Merriweather',serif" },
-  "Material You": { "--bg-color":"#ffffff", "--text-color":"#212121", "--accent-color":"#6200ee", "--font":"'Roboto',sans-serif" },
-  "Catppuccin": { "--bg-color":"#f4f1f5", "--text-color":"#4c4f69", "--accent-color":"#8aadf1", "--font":"'Inter',sans-serif" },
-  "Gruvbox": { "--bg-color":"#fbf1c7", "--text-color":"#3c3836", "--accent-color":"#d79921", "--font":"'Fira Code',monospace" },
-  "Nord": { "--bg-color":"#2e3440", "--text-color":"#d8dee9", "--accent-color":"#88c0d0", "--font":"'Poppins',sans-serif" },
-  "Dracula": { "--bg-color":"#282a36", "--text-color":"#f8f8f2", "--accent-color":"#bd93f9", "--font":"'Poppins',sans-serif" },
-  "AMOLED black": { "--bg-color":"#000000", "--text-color":"#ffffff", "--accent-color":"#ff00ff", "--font":"'Poppins',sans-serif" },
-  "Retro pixel": { "--bg-color":"#000000", "--text-color":"#ffff00", "--accent-color":"#ffa500", "--font":"'VT323',monospace" },
-  "Solarized Light": { "--bg-color":"#fdf6e3", "--text-color":"#657b83", "--accent-color":"#2aa198", "--font":"'Consolas',monospace" },
-  "Solarized Dark": { "--bg-color":"#002b36", "--text-color":"#839496", "--accent-color":"#859900", "--font":"'Consolas',monospace" },
-  "Monokai": { "--bg-color":"#272822", "--text-color":"#f8f8f2", "--accent-color":"#f92672", "--font":"'Monaco',monospace" },
-  "One Dark": { "--bg-color":"#282c34", "--text-color":"#abb2bf", "--accent-color":"#e06c75", "--font":"'Monaco',monospace" }
       "Newspaper": { "--bg-color":"#f4f1e9", "--text-color":"#2c2c2c", "--accent-color":"#7d5a30", "--font":"'Merriweather',serif" },
       "Material You": { "--bg-color":"#ffffff", "--text-color":"#212121", "--accent-color":"#6200ee", "--font":"'Roboto',sans-serif" },
       "Catppuccin": { "--bg-color":"#f4f1f5", "--text-color":"#4c4f69", "--accent-color":"#8aadf1", "--font":"'Inter',sans-serif" },
@@ -231,7 +220,11 @@
       "Nord": { "--bg-color":"#2e3440", "--text-color":"#d8dee9", "--accent-color":"#88c0d0", "--font":"'Poppins',sans-serif" },
       "Dracula": { "--bg-color":"#282a36", "--text-color":"#f8f8f2", "--accent-color":"#bd93f9", "--font":"'Poppins',sans-serif" },
       "AMOLED black": { "--bg-color":"#000000", "--text-color":"#ffffff", "--accent-color":"#ff00ff", "--font":"'Poppins',sans-serif" },
-      "Retro pixel": { "--bg-color":"#000000", "--text-color":"#ffff00", "--accent-color":"#ffa500", "--font":"'VT323',monospace" }
+      "Retro pixel": { "--bg-color":"#000000", "--text-color":"#ffff00", "--accent-color":"#ffa500", "--font":"'VT323',monospace" },
+      "Solarized Light": { "--bg-color":"#fdf6e3", "--text-color":"#657b83", "--accent-color":"#2aa198", "--font":"'Consolas',monospace" },
+      "Solarized Dark": { "--bg-color":"#002b36", "--text-color":"#839496", "--accent-color":"#859900", "--font":"'Consolas',monospace" },
+      "Monokai": { "--bg-color":"#272822", "--text-color":"#f8f8f2", "--accent-color":"#f92672", "--font":"'Monaco',monospace" },
+      "One Dark": { "--bg-color":"#282c34", "--text-color":"#abb2bf", "--accent-color":"#e06c75", "--font":"'Monaco',monospace" }
     };
 
     const storedTheme = localStorage.getItem('sarkari-theme');
