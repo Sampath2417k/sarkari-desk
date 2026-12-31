@@ -56,7 +56,7 @@
     }
     .logo {
       font-size:1.8rem; font-weight:700; color:var(--accent-color);
-      display:flex; align-itemscenter; gap:.3rem;
+      display:flex; align-items:center; gap:.3rem;
     }
     .logo span { color:var(--text-color); }
 
@@ -226,18 +226,6 @@
       "Retro pixel": { "--bg-color":"#000000", "--text-color":"#ffff00", "--accent-color":"#ffa500", "--font":"'VT323',monospace" }
     };
 
-    // Load theme from localStorage or use default
-    const themeConfig = {
-      "Newspaper": { "--bg-color":"#f4f1e9", "--text-color":"#2c2c2c", "--accent-color":"#7d5a30", "--font":"'Merriweather',serif" },
-      "Material You": { "--bg-color":"#ffffff", "--text-color":"#212121", "--accent-color":"#6200ee", "--font":"'Roboto',sans-serif" },
-      "Catppuccin": { "--bg-color":"#f4f1f5", "--text-color":"#4c4f69", "--accent-color":"#8aadf1", "--font":"'Inter',sans-serif" },
-      "Gruvbox": { "--bg-color":"#fbf1c7", "--text-color":"#3c3836", "--accent-color":"#d79921", "--font":"'Fira Code',monospace" },
-      "Nord": { "--bg-color":"#2e3440", "--text-color":"#d8dee9", "--accent-color":"#88c0d0", "--font":"'Poppins',sans-serif" },
-      "Dracula": { "--bg-color":"#282a36", "--text-color":"#f8f8f2", "--accent-color":"#bd93f9", "--font":"'Poppins',sans-serif" },
-      "AMOLED black": { "--bg-color":"#000000", "--text-color":"#ffffff", "--accent-color":"#ff00ff", "--font":"'Poppins',sans-serif" },
-      "Retro pixel": { "--bg-color":"#000000", "--text-color":"#ffff00", "--accent-color":"#ffa500", "--font":"'VT323',monospace" }
-    };
-
     const storedTheme = localStorage.getItem('sarkari-theme');
     const html = document.documentElement;
 
@@ -289,17 +277,6 @@
       })
       .catch(err => {
         console.error('Error loading jobs:', err);
-        // Fallback to sample data
-        allJobs = [
-          {id:1,title:"Junior Engineer",org:"Indian Railways",location:"Mumbai, MH",date:"2025-09-15",status:"Open",eligibility:{qualification:"Diploma in Engineering",age:{min:18,max:30}}},
-          {id:2,title:"Assistant Professor",org:"University of Delhi",location:"Delhi",date:"2025-09-10",status:"Open",eligibility:{qualification:"Ph.D. in Relevant Subject",age:{min:21,max:40}}},
-          {id:3,title:"Staff Nurse",org:"AIIMS New Delhi",location:"New Delhi",date:"2025-09-12",status:"Open",eligibility:{qualification:"B.Sc. Nursing",age:{min:18,max:35}}},
-          {id:4,title:"Computer Operator",org:"SSC CGL",location:"Pan India",date:"2025-09-18",status:"Open",eligibility:{qualification:"B.C.A./B.Sc. (Computer Science)",age:{min:18,max:30}}},
-          {id:5,title:"Tax Assistant",org:"Income Tax Department",location:"Bangalore, KA",date:"2025-09-14",status:"Open",eligibility:{qualification:"B.Com / M.Com",age:{min:20,max:27}}}
-        ];
-        filteredJobs = allJobs;
-        renderJobs(filteredJobs);
-        renderAppliedJobs();
       });
 
     function renderJobs(jobsToRender) {
@@ -321,8 +298,9 @@
           <div class="job-date">${j.date}</div>
           <div style="margin-top:.5rem;">
             <button class="apply-btn" data-id="${j.id}" style="margin-right:.5rem; padding:.4rem .8rem; font-size:.8rem; border:none; border-radius:4px; cursor:pointer; background:var(--accent-color); color:white;">Apply</button>
-            <span class="badge ${j.status.toLowerCase().replace(/\s+/g, '-')}"${j.status ? ' ' + j.status.toLowerCase().replace(/\s+/g, '-') : ''}>${j.status}</span>
+            <span class="badge ${j.status.toLowerCase().replace(/\s+/g, '-')}">${j.status}</span>
           </div>
+        `;
 
         // Add apply handler
         const applyBtn = card.querySelector('.apply-btn');
@@ -338,13 +316,11 @@
     }
 
     function applyJob(job) {
-      // Check if already applied
       if (appliedJobs.some(a => a.id === job.id)) {
         alert('You have already applied to this job!');
         return;
       }
 
-      // Add to applied jobs
       appliedJobs.push({
         id: job.id,
         title: job.title,
@@ -354,13 +330,9 @@
         appliedAt: new Date().toISOString()
       });
 
-      // Save to localStorage
       localStorage.setItem('sarkari-applied', JSON.stringify(appliedJobs));
-
-      // Update UI
       renderAppliedJobs();
-      renderJobs(allJobs); // Re-render to update button states
-
+      renderJobs(allJobs);
       alert(`Applied to ${job.title} at ${job.org}!`);
     }
 
@@ -378,9 +350,6 @@
       grid.innerHTML = '';
 
       appliedJobs.forEach(app => {
-        const job = allJobs.find(j => j.id === app.id);
-        if (!job) return;
-
         const card = document.createElement('div');
         card.className = 'job-card applied';
         card.innerHTML = `
@@ -423,79 +392,34 @@
     // Filter functionality
     document.addEventListener('DOMContentLoaded', () => {
       const filterChips = document.querySelectorAll('.filter-chip');
-      if (filterChips.length > 0) {
-        filterChips.forEach(chip => {
-          chip.addEventListener('click', () => {
-            const type = chip.dataset.type || 'category';
+      filterChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          filterChips.forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
 
-            if (chip.dataset.all) {
-              // "All" button - deactivate all specific filters
-              filterChips.forEach(c => {
-                if (c !== chip && (c.dataset.all || c.dataset.status || c.dataset.qualification || c.dataset.age)) {
-                  c.classList.remove('active');
-                }
-              });
-              chip.classList.add('active');
-              filteredJobs = allJobs;
-            } else if (chip.dataset.status) {
-              // Status filter
-              filterChips.forEach(c => c.classList.remove('active'));
-              chip.classList.add('active');
-              const status = chip.dataset.status;
-              if (status === 'all') {
-                filteredJobs = allJobs;
-              } else {
-                filteredJobs = allJobs.filter(j => j.status === status);
-              }
-            } else if (chip.dataset.qualification) {
-              // Qualification filter
-              filterChips.forEach(c => c.classList.remove('active'));
-              chip.classList.add('active');
-              const qual = chip.dataset.qualification;
-              filteredJobs = allJobs.filter(j =>
-                (j.eligibility?.qualification || '').toLowerCase().includes(qual.toLowerCase())
-              );
-            } else if (chip.dataset.age) {
-              // Age filter
-              filterChips.forEach(c => c.classList.remove('active'));
-              chip.classList.add('active');
-              const ageRange = chip.dataset.age;
-              if (ageRange === '18-25') {
-                filteredJobs = allJobs.filter(j => (j.eligibility?.age?.min || 0) >= 18 && (j.eligibility?.age?.max || 100) <= 25);
-              } else if (ageRange === '26-35') {
-                filteredJobs = allJobs.filter(j => (j.eligibility?.age?.min || 0) >= 26 && (j.eligibility?.age?.max || 100) <= 35);
-              } else if (ageRange === '35+') {
-                filteredJobs = allJobs.filter(j => (j.eligibility?.age?.max || 0) >= 35);
-              }
-            } else {
-              // Qualification chip
-              filterChips.forEach(c => c.classList.remove('active'));
-              chip.classList.add('active');
-              const qual = chip.dataset.qualification;
-              filteredJobs = allJobs.filter(j =>
-                (j.eligibility?.qualification || '').toLowerCase().includes(qual.toLowerCase())
-              );
+          if (chip.dataset.filter === 'all') {
+            filteredJobs = allJobs;
+          } else if (chip.dataset.status) {
+            filteredJobs = allJobs.filter(j => j.status === chip.dataset.status);
+          } else if (chip.dataset.qualification) {
+            const qual = chip.dataset.qualification;
+            filteredJobs = allJobs.filter(j =>
+              (j.eligibility?.qualification || '').toLowerCase().includes(qual.toLowerCase())
+            );
+          } else if (chip.dataset.age) {
+            const ageRange = chip.dataset.age;
+            if (ageRange === '18-25') {
+              filteredJobs = allJobs.filter(j => (j.eligibility?.age?.min || 0) >= 18 && (j.eligibility?.age?.max || 100) <= 25);
+            } else if (ageRange === '26-35') {
+              filteredJobs = allJobs.filter(j => (j.eligibility?.age?.min || 0) >= 26 && (j.eligibility?.age?.max || 100) <= 35);
+            } else if (ageRange === '35+') {
+              filteredJobs = allJobs.filter(j => (j.eligibility?.age?.max || 0) >= 35);
             }
-            renderJobs(filteredJobs);
-            updateFilterCounts(filteredJobs);
-          });
+          }
+          renderJobs(filteredJobs);
         });
-      }
-    });
-
-    // Eligibility check
-    function checkEligibility(userQual, userAge) {
-      const matching = allJobs.filter(j => {
-        const minAge = j.eligibility?.age?.min || 0;
-        const maxAge = j.eligibility?.age?.max || 100;
-        return j.eligibility?.qualification?.toLowerCase().includes(userQual.toLowerCase()) &&
-               userAge >= minAge && userAge <= maxAge;
       });
-      return matching;
-    }
-
-    // Initial render
-    // (handled after JSON fetch above)
+    });
   </script>
 </body>
 </html>
