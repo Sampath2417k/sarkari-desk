@@ -1,0 +1,284 @@
+﻿{
+  "jobs": [
+    {
+      "id": 1,
+      "title": "Junior Engineer",
+      "org": "Indian Railways",
+      "location": "Mumbai, MH",
+      "vacancies": 50,
+      "eligibility": {
+        "qualification": "Diploma in Engineering",
+        "age": {
+          "min": 18,
+          "max": 30
+        }
+      },
+      "fee": "₹100",
+      "payLevel": "Level 2",
+      "importantDates": {
+        "lastDate": "2025-09-30",
+        "examDate": "2025-10-25"
+      },
+      "selectionStages": ["Written Exam", "Skill Test", "Document Verification"],
+      "syllabus": "General Engineering, Aptitude, General Studies",
+      "officialNotificationPDF": "https://indianrailways.gov.in/notification/2025/junior-engineer.pdf",
+      "officialApplyLink": "https://rrb.gov.in/apply/junior-engineer",
+      "source": "RRB",
+      "lastVerified": "2025-09-10",
+      "status": "Open",
+      "sample": false
+    },
+    {
+      "id": 2,
+      "title": "Assistant Professor",
+      "org": "University of Delhi",
+      "location": "Delhi",
+      "vacancies": 25,
+      "eligibility": {
+        "qualification": "Ph.D. in Relevant Subject",
+        "age": {
+          "min": 21,
+          "max": 40
+        }
+      },
+      "fee": "₹500",
+      "payLevel": "Level 10",
+      "importantDates": {
+        "lastDate": "2025-10-15",
+        "examDate": "2025-11-05"
+      },
+      "selectionStages": ["Written Test", "Interview", "Document Verification"],
+      "syllabus": "Subject Specific, Research Methodology, Teaching Aptitude",
+      "officialNotificationPDF": "https://du.ac.in/notification/2025/assistant-professor.pdf",
+      "officialApplyLink": "https://du.ac.in/apply/assistant-professor",
+      "source": "UGC NET",
+      "lastVerified": "2025-09-12",
+      "status": "Open",
+      "sample": false
+    },
+    {
+      "id": 3,
+      "title": "Staff Nurse",
+      "org": "AIIMS New Delhi",
+      "location": "New Delhi",
+      "vacancies": 80,
+      "eligibility": {
+        "qualification": "B.Sc. Nursing",
+        "age": {
+          "min": 18,
+          "max": 35
+        }
+      },
+      "fee": "₹200",
+      "payLevel": "Level 4",
+      "importantDates": {
+        "lastDate": "2025-09-20",
+        "examDate": "2025-10-10"
+      },
+      "selectionStages": ["Written Exam", "Skill Test", "Interview"],
+      "syllabus": "Medical-Surgical Nursing, Pediatric Nursing, Community Health",
+      "officialNotificationPDF": "https://aiims.edu/notification/2025/staff-nurse.pdf",
+      "officialApplyLink": "https://aiims.edu/apply/staff-nurse",
+      "source": "AIIMS",
+      "lastVerified": "2025-09-11",
+      "status": "Open",
+      "sample": false
+    },
+    {
+      "id": 4,
+      "title": "Computer Operator",
+      "org": "SSC CGL",
+      "location": "Pan India",
+      "vacancies": 1200,
+      "eligibility": {
+        "qualification": "B.C.A./B.Sc. (Computer Science)",
+        "age": {
+          "min": 18,
+          "max": 30
+        }
+      },
+      "fee": "₹200",
+      "payLevel": "Level 3",
+      "importantDates": {
+        "lastDate": "2025-10-05",
+        "examDate": "2025-11-20"
+      },
+      "selectionStages": ["Tier I", "Tier II", "Document Verification"],
+      "syllabus": "General Intelligence, Quantitative Aptitude, English, Computer Knowledge",
+      "officialNotificationPDF": "https://ssc.nic.in/notification/2025/computer-operator.pdf",
+      "officialApplyLink": "https://ssc.nic.in/apply/computer-operator",
+      "source": "SSC",
+      "lastVerified": "2025-09-13",
+      "status": "Open",
+      "sample": false
+    },
+    {
+      "id": 5,
+      "title": "Tax Assistant",
+      "org": "Income Tax Department",
+      "location": "Bangalore, KA",
+      "vacancies": 45,
+      "eligibility": {
+        "qualification": "B.Com / M.Com",
+        "age": {
+          "min": 20,
+          "max": 27
+        }
+      },
+      "fee": "₹300",
+      "payLevel": "Level 4",
+      "importantDates": {
+        "lastDate": "2025-10-10",
+        "examDate": "2025-11-15"
+      },
+      "selectionStages": ["Written Exam", "Skill Test", "Document Verification"],
+      "syllabus": "Accounting, Economics, General Awareness, Computer Knowledge",
+      "officialNotificationPDF": "https://itd.nic.in/notification/2025/tax-assistant.pdf",
+      "officialApplyLink": "https://itd.nic.in/apply/tax-assistant",
+      "source": "Income Tax",
+      "lastVerified": "2025-09-14",
+      "status": "Open",
+      "sample": false
+    },
+    {
+      "id": 6,
+      "title": "Sub-Inspector",
+      "org": "Delhi Police",
+      "location": "Delhi",
+      "vacancies": 150,
+      "eligibility": {
+        "qualification": "Bachelor's Degree",
+        "age": {
+          "min": 21,
+          "max": 27
+        }
+      },
+      "fee": "₹500",
+      "payLevel": "Level 6",
+      "importantDates": {
+        "lastDate": "2025-10-08",
+        "examDate": "2025-11-12"
+      },
+      "selectionStages": ["Written Exam", "Physical Test", "Document Verification"],
+      "syllabus": "General Knowledge, Reasoning, Quantitative Aptitude, Hindi/English",
+      "officialNotificationPDF": "https://delhipolice.gov.in/notification/2025/sub-inspector.pdf",
+      "officialApplyLink": "https://delhipolice.gov.in/apply/sub-inspector",
+      "source": "Delhi Police",
+      "lastVerified": "2025-09-15",
+      "status": "Closing Soon",
+      "sample": false
+    },
+    {
+      "id": 7,
+      "title": "Junior Assistant",
+      "org": "IBPS Clerk",
+      "location": "Pan India",
+      "vacancies": 3000,
+      "eligibility": {
+        "qualification": "Any Graduate",
+        "age": {
+          "min": 20,
+          "max": 28
+        }
+      },
+      "fee": "₹600",
+      "payLevel": "Level 3",
+      "importantDates": {
+        "lastDate": "2025-10-20",
+        "examDate": "2025-12-05"
+      },
+      "selectionStages": ["Prelims", "Mains", "Document Verification"],
+      "syllabus": "Reasoning, Quantitative Aptitude, English, General Awareness, Computer Ability",
+      "officialNotificationPDF": "https://ibps.in/notification/2025/junior-assistant.pdf",
+      "officialApplyLink": "https://ibps.in/apply/junior-assistant",
+      "source": "IBPS",
+      "lastVerified": "2025-09-16",
+      "status": "Closed",
+      "sample": false
+    },
+    {
+      "id": 8,
+      "title": "Stenographer",
+      "org": "DMRC",
+      "location": "Delhi",
+      "vacancies": 50,
+      "eligibility": {
+        "qualification": "12th Pass with 60%",
+        "age": {
+          "min": 18,
+          "max": 25
+        }
+      },
+      "fee": "₹350",
+      "payLevel": "Level 2",
+      "importantDates": {
+        "lastDate": "2025-10-12",
+        "examDate": "2025-11-25"
+      },
+      "selectionStages": ["Written Exam", "Skill Test", "Document Verification"],
+      "syllabus": "English/Hindi Stenography, General Knowledge, Arithmetic",
+      "officialNotificationPDF": "https://dmrc.co.in/notification/2025/stenographer.pdf",
+      "officialApplyLink": "https://dmrc.co.in/apply/stenographer",
+      "source": "DMRC",
+      "lastVerified": "2025-09-17",
+      "status": "Result Out",
+      "sample": false
+    },
+    {
+      "id": 9,
+      "title": "Junior Accountant",
+      "org": "State PSC",
+      "location": "State Capital",
+      "vacancies": 75,
+      "eligibility": {
+        "qualification": "B.Com",
+        "age": {
+          "min": 18,
+          "max": 32
+        }
+      },
+      "fee": "₹250",
+      "payLevel": "Level 3",
+      "importantDates": {
+        "lastDate": "2025-10-25",
+        "examDate": "2025-12-15"
+      },
+      "selectionStages": ["Written Exam", "Interview", "Document Verification"],
+      "syllabus": "Accounting, Economics, General Studies, Regional Language",
+      "officialNotificationPDF": "https://psc.gov.in/notification/2025/junior-accountant.pdf",
+      "officialApplyLink": "https://psc.gov.in/apply/junior-accountant",
+      "source": "State PSC",
+      "lastVerified": "2025-09-18",
+      "status": "Open",
+      "sample": false
+    },
+    {
+      "id": 10,
+      "title": "Technical Assistant",
+      "org": "ISRO",
+      "location": "Sriharikota",
+      "vacancies": 20,
+      "eligibility": {
+        "qualification": "B.Tech in Relevant Engineering",
+        "age": {
+          "min": 21,
+          "max": 35
+        }
+      },
+      "fee": "₹750",
+      "payLevel": "Level 6",
+      "importantDates": {
+        "lastDate": "2025-10-30",
+        "examDate": "2026-01-10"
+      },
+      "selectionStages": ["Written Exam", "Interview", "Document Verification"],
+      "syllabus": "Subject Specific, General Aptitude, Current Affairs",
+      "officialNotificationPDF": "https://isro.gov.in/notification/2025/technical-assistant.pdf",
+      "officialApplyLink": "https://isro.gov.in/apply/technical-assistant",
+      "source": "ISRO",
+      "lastVerified": "2025-09-20",
+      "status": "Open",
+      "sample": false
+    }
+  ]
+}

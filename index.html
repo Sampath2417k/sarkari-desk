@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <title>Sarkari Desk - India's Government Job Portal</title>
+  <!-- Theme Config loaded via JS -->
+  <style>
+    :root {
+      --bg-color:#f5f7fa;
+      --text-color:#2d3436;
+      --accent-color:#e63946;
+      --accent-hover:#d62839;
+      --card-bg:#ffffff;
+      --border-color:#d6d6d6;
+      --theme-bg:#f5f7fa;
+      --theme-text:#2d3436;
+      --font:'Poppins',sans-serif;
+    }
+    .dark-theme {
+      --bg-color:#1e272e;
+      --text-color:#e9c46a;
+      --accent-color:#457b9c;
+      --accent-hover:#3d6b95;
+      --card-bg:#2a3a4f;
+      --border-color:#4a6b8c;
+      --theme-bg:#1e272e;
+      --theme-text:#e9c46a;
+    }
+    * { box-sizing:border-box; }
+    body {
+      font-family:var(--font);
+      background:var(--bg-color);
+      color:var(--text-color);
+      transition:background-color .3s,color .3s;
+      margin:0;
+    }
+    a { text-decoration:none; color:inherit; }
+    a:hover { color:var(--accent-color); }
+    ul { list-style:none; margin:0; padding:0; }
+    h1, h2, h3 { margin:0 0 .5rem; }
+    img { max-width:100%; height:auto; }
+
+    /* Container */
+    .max-width { max-width:1200px; margin:0 auto; padding:0 1rem; }
+
+    /* Header */
+    header {
+      position:sticky; top:0; background:var(--card-bg); padding:1rem 2rem;
+      box-shadow:0 2px 6px rgba(0,0,0,.1); z-index:100;
+    }
+    .Header-container {
+      max-width:1200px; margin:0 auto; display:flex; justify-content:space-between; align-items:center;
+      flex-wrap:wrap; gap:.5rem;
+    }
+    .logo {
+      font-size:1.8rem; font-weight:700; color:var(--accent-color);
+      display:flex; align-itemscenter; gap:.3rem;
+    }
+    .logo span { color:var(--text-color); }
+
+    /* Navigation */
+    .nav { display:flex; gap:1.5rem; }
+    .nav a {
+      font-weight:500; color:var(--text-color); transition:color .2s; position:relative;
+    }
+    .nav a::after {
+      content:''; position:absolute; bottom:-4px; width:0; height:2px; background:var(--accent-color);
+      transition:width .3s;
+    }
+    .nav a:hover { color:var(--accent-color); }
+    .nav a:hover::after { width:100%; }
+
+    /* Theme Toggle */
+    .theme-toggle {
+      background:none; border:none; font-size:1rem; cursor:pointer; color:var(--text-color);
+      transition:color .2s; padding:.5rem; border-radius:4px;
+    }
+    .theme-toggle:hover { color:var(--accent-color); }
+
+    /* Filter Bar */
+    .filter-bar {
+      background:var(--card-bg); padding:1rem 2rem; margin:2rem 0;
+      border-radius:8px; border:1px solid var(--border-color); margin-bottom:2rem;
+    }
+    .filter-container {
+      max-width:1200px; margin:0 auto; display:flex; flex-wrap:wrap; gap:1rem; align-items:center;
+    }
+    .filter-chip {
+      display:inline-block; padding:.5rem 1rem; font-size:.85rem; color:var(--text-color);
+      background:transparent; border:1px solid var(--border-color); border-radius:20px;
+      cursor:pointer; transition:all .2s; font-weight:500;
+    }
+    .filter-chip:hover { background:var(--bg-color); }
+    .filter-chip.active { background:var(--accent-color); color:#ffffff; border-color:var(--accent-color); }
+    .filter-chip.all.active { background:var(--card-bg); color:var(--text-color); }
+    .filter-chip span { vertical-align:middle; margin-left:.3rem; }
+
+    /* Status Badges */
+    .badge {
+      display:inline-block; padding:.2rem .6rem; font-size:.75rem; border-radius:4px;
+      font-weight:500; margin-left:.5rem; text-transform:capitalize;
+    }
+    .badge-upcoming { background:#e8f6ff; color:#0284c7; }
+    .badge-open { background:#f0fdf4; color:#16a34a; }
+    .badge-closing { background:#fffbeb; color:#d97706; }
+    .badge-closed { background:#fef2f2; color:#dc2626; }
+    .badge-result { background:#f0f4ff; color:#3b82f6; }
+
+    /* Application Badge */
+    .badge-applied { background:#a855f6; color:#ffffff; }
+
+    /* Jobs Section */
+    #jobs { padding:2rem 0; }
+    .jobs-grid {
+      display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:1.5rem;
+    }
+    .job-card {
+      background:var(--card-bg); border:1px solid var(--border-color); border-radius:6px;
+      padding:1.5rem; transition:transform .2s,box-shadow .2s;
+    }
+    .job-card:hover { transform:translateY(-4px); box-shadow:0 4px 12px rgba(0,0,0,.1); }
+    .job-card.applied { border-color:#a855f6; }
+    .job-card.applied .job-title { color:#a855f6; }
+    .job-card.applied .apply-btn { display:none; }
+
+    .job-card .job-title { font-size:1.3rem; font-weight:600; margin-bottom .5rem; }
+    .job-card .job-org { font-size:.9rem; color:var(--text-color); opacity:.8; margin-bottom .3rem; }
+    .job-card .job-location { font-size:.85rem; color:var(--text-color); opacity:.6; margin-bottom .3rem; }
+    .job-card .job-date { font-size:.75rem; color:var(--accent-color); font-weight:500; }
+
+    /* Applied State */
+    .job-card.applied { border-color:#a855f6; }
+    .job-card.applied .job-title { color:#a855f6; }
+
+    /* Responsive */
+    @media(max-width:768px) {
+      .Header-container { flex-direction:column; gap:1rem; text-align:center; }
+      .nav { margin-top:1rem; width:100%; justify-content:center; }
+      .filter-container { flex-direction:column; align-items:center; text-align:center; }
+      .filter-chip { margin:.2rem 0; }
+      .jobs-grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="Header-container">
+      <div class="logo">Niyukti<span>.</span></div>
+      <nav class="nav">
+        <a href="/">Home</a><a href="#jobs">Jobs</a><a href="#about">About</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+      <svg id="mascot" xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+        <style>.body{fill:#e63946;}.eye{fill:#2a9d8f;}.smile{fill:#f4a261;}</style>
+        <g class="body">
+          <circle cx="100" cy="100" r="80"/>
+          <circle cx="85" cy="95" r="8" class="eye"/>
+          <circle cx="115" cy="95" r="8" class="eye"/>
+          <path d="M70 110 Q100 130 130 110" class="smile"/>
+        </g>
+      </svg>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h2>India's Largest Government Job Portal</h2>
+    <p>Find the latest Sarkari Naukri across central and state governments, UPSC, SSC, Banking, Railways, and more. Updated daily.</p>
+  </section>
+
+  <!-- Filter Bar -->
+  <section class="filter-bar">
+    <div class="filter-container">
+      <span>Filter by:</span>
+
+      <!-- Qualification Filter -->
+      <button class="filter-chip all active" data-filter="all">All Categories</button>
+
+      <!-- Status Filters -->
+      <button class="filter-chip" data-status="open">Open</button>
+      <button class="filter-chip" data-status="closing">Closing Soon</button>
+      <button class="filter-chip" data-status="closed">Closed</button>
+      <button class="filter-chip" data-status="result">Result Out</button>
+
+      <!-- Qualification Level -->
+      <button class="filter-chip" data-qualification="engineering">Engineering</button>
+      <button class="filter-chip" data-qualification="medical">Medical</button>
+      <button class="filter-chip" data-qualification="defence">Defence</button>
+      <button class="filter-chip" data-qualification="banking">Banking</button>
+      <button class="filter-chip" data-qualification="ssc">SSC</button>
+
+      <!-- Age Group -->
+      <button class="filter-chip" data-age="18-25">18-25</button>
+      <button class="filter-chip" data-age="26-35">26-35</button>
+      <button class="filter-chip" data-age="35+">35+</button>
+    </div>
+  </section>
+
+  <section id="jobs" style="padding:2rem;">
+    <h2 style="text-align:center;margin-bottom:1.5rem;">Current Listings</h2>
+    <div class="jobs-grid" id="jobsGrid"></div>
+  </section>
+
+  <section id="applied-section" style="padding:2rem; background:var(--card-bg); margin:2rem 0; border-radius:8px;">
+    <h2 style="text-align:center;margin-bottom:1rem;">Applied Jobs</h2>
+    <div id="appliedGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:1rem;"></div>
+    <p style="text-align:center;color:var(--text-color);opacity:.6;padding:1rem;" id="noAppliedMsg">No jobs applied yet. Click "Apply" on any job card to save it.</p>
+  </section>
+
+  <footer>
+    <p>Made with ❤️ for Indian job seekers | Data for educational purposes</p>
+  </footer>
+
+  <script>
+    // Theme system
+    const themeConfig = {
+      "Newspaper": { "--bg-color":"#f4f1e9", "--text-color":"#2c2c2c", "--accent-color":"#7d5a30", "--font":"'Merriweather',serif" },
+      "Material You": { "--bg-color":"#ffffff", "--text-color":"#212121", "--accent-color":"#6200ee", "--font":"'Roboto',sans-serif" },
+      "Catppuccin": { "--bg-color":"#f4f1f5", "--text-color":"#4c4f69", "--accent-color":"#8aadf1", "--font":"'Inter',sans-serif" },
+      "Gruvbox": { "--bg-color":"#fbf1c7", "--text-color":"#3c3836", "--accent-color":"#d79921", "--font":"'Fira Code',monospace" },
+      "Nord": { "--bg-color":"#2e3440", "--text-color":"#d8dee9", "--accent-color":"#88c0d0", "--font":"'Poppins',sans-serif" },
+      "Dracula": { "--bg-color":"#282a36", "--text-color":"#f8f8f2", "--accent-color":"#bd93f9", "--font":"'Poppins',sans-serif" },
+      "AMOLED black": { "--bg-color":"#000000", "--text-color":"#ffffff", "--accent-color":"#ff00ff", "--font":"'Poppins',sans-serif" },
+      "Retro pixel": { "--bg-color":"#000000", "--text-color":"#ffff00", "--accent-color":"#ffa500", "--font":"'VT323',monospace" }
+    };
+
+    // Load theme from localStorage or use default
+    const themeConfig = {
+      "Newspaper": { "--bg-color":"#f4f1e9", "--text-color":"#2c2c2c", "--accent-color":"#7d5a30", "--font":"'Merriweather',serif" },
+      "Material You": { "--bg-color":"#ffffff", "--text-color":"#212121", "--accent-color":"#6200ee", "--font":"'Roboto',sans-serif" },
+      "Catppuccin": { "--bg-color":"#f4f1f5", "--text-color":"#4c4f69", "--accent-color":"#8aadf1", "--font":"'Inter',sans-serif" },
+      "Gruvbox": { "--bg-color":"#fbf1c7", "--text-color":"#3c3836", "--accent-color":"#d79921", "--font":"'Fira Code',monospace" },
+      "Nord": { "--bg-color":"#2e3440", "--text-color":"#d8dee9", "--accent-color":"#88c0d0", "--font":"'Poppins',sans-serif" },
+      "Dracula": { "--bg-color":"#282a36", "--text-color":"#f8f8f2", "--accent-color":"#bd93f9", "--font":"'Poppins',sans-serif" },
+      "AMOLED black": { "--bg-color":"#000000", "--text-color":"#ffffff", "--accent-color":"#ff00ff", "--font":"'Poppins',sans-serif" },
+      "Retro pixel": { "--bg-color":"#000000", "--text-color":"#ffff00", "--accent-color":"#ffa500", "--font":"'VT323',monospace" }
+    };
+
+    const storedTheme = localStorage.getItem('sarkari-theme');
+    const html = document.documentElement;
+
+    // Apply stored theme variables
+    if (storedTheme && themeConfig[storedTheme]) {
+      const theme = themeConfig[storedTheme];
+      Object.keys(theme).forEach(key => {
+        html.style.setProperty(key, theme[key]);
+      });
+      html.classList.add('light-theme');
+    } else {
+      html.classList.add('light-theme');
+    }
+
+    // Theme toggle handler
+    const themeToggle = document.getElementById('themeToggle');
+    let currentThemeKey = storedTheme || 'Newspaper';
+
+    themeToggle.addEventListener('click', () => {
+      const keys = Object.keys(themeConfig);
+      currentThemeKey = keys[(keys.indexOf(currentThemeKey) + 1) % keys.length];
+      localStorage.setItem('sarkari-theme', currentThemeKey);
+
+      const theme = themeConfig[currentThemeKey];
+      Object.keys(theme).forEach(key => {
+        html.style.setProperty(key, theme[key]);
+      });
+      html.classList.remove('light-theme', 'dark-theme');
+      if (currentThemeKey.startsWith('Dracula') || currentThemeKey === 'AMOLED black' || currentThemeKey === 'Retro pixel') {
+        html.classList.add('dark-theme');
+      } else {
+        html.classList.add('light-theme');
+      }
+    });
+
+    // Load job data from JSON
+    let allJobs = [];
+    let appliedJobs = JSON.parse(localStorage.getItem('sarkari-applied') || '[]');
+    let filteredJobs = [];
+
+    fetch('data/jobs.json')
+      .then(res => res.json())
+      .then(data => {
+        allJobs = data.jobs;
+        filteredJobs = allJobs;
+        renderJobs(filteredJobs);
+        updateFilterCounts(filteredJobs);
+        renderAppliedJobs();
+      })
+      .catch(err => {
+        console.error('Error loading jobs:', err);
+        // Fallback to sample data
+        allJobs = [
+          {id:1,title:"Junior Engineer",org:"Indian Railways",location:"Mumbai, MH",date:"2025-09-15",status:"Open",eligibility:{qualification:"Diploma in Engineering",age:{min:18,max:30}}},
+          {id:2,title:"Assistant Professor",org:"University of Delhi",location:"Delhi",date:"2025-09-10",status:"Open",eligibility:{qualification:"Ph.D. in Relevant Subject",age:{min:21,max:40}}},
+          {id:3,title:"Staff Nurse",org:"AIIMS New Delhi",location:"New Delhi",date:"2025-09-12",status:"Open",eligibility:{qualification:"B.Sc. Nursing",age:{min:18,max:35}}},
+          {id:4,title:"Computer Operator",org:"SSC CGL",location:"Pan India",date:"2025-09-18",status:"Open",eligibility:{qualification:"B.C.A./B.Sc. (Computer Science)",age:{min:18,max:30}}},
+          {id:5,title:"Tax Assistant",org:"Income Tax Department",location:"Bangalore, KA",date:"2025-09-14",status:"Open",eligibility:{qualification:"B.Com / M.Com",age:{min:20,max:27}}}
+        ];
+        filteredJobs = allJobs;
+        renderJobs(filteredJobs);
+        renderAppliedJobs();
+      });
+
+    function renderJobs(jobsToRender) {
+      const grid = document.getElementById('jobsGrid');
+      grid.innerHTML = '';
+      if (jobsToRender.length === 0) {
+        grid.innerHTML = '<p style="text-align:center;color:var(--text-color);opacity:.6;padding:2rem;">No jobs match your filters. Try adjusting the filters above.</p>';
+        return;
+      }
+      jobsToRender.forEach(j => {
+        const isApplied = appliedJobs.some(a => a.id === j.id);
+        const card = document.createElement('div');
+        card.className = `job-card${isApplied ? ' applied' : ''}`;
+        card.dataset.id = j.id;
+        card.innerHTML = `
+          <div class="job-title">${j.title}</div>
+          <div class="job-org">${j.org}</div>
+          <div class="job-location">${j.location}</div>
+          <div class="job-date">${j.date}</div>
+          <div style="margin-top:.5rem;">
+            <button class="apply-btn" data-id="${j.id}" style="margin-right:.5rem; padding:.4rem .8rem; font-size:.8rem; border:none; border-radius:4px; cursor:pointer; background:var(--accent-color); color:white;">Apply</button>
+            <span class="badge ${j.status.toLowerCase().replace(/\s+/g, '-')}"${j.status ? ' ' + j.status.toLowerCase().replace(/\s+/g, '-') : ''}>${j.status}</span>
+          </div>
+
+        // Add apply handler
+        const applyBtn = card.querySelector('.apply-btn');
+        if (applyBtn) {
+          applyBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            applyJob(j);
+          });
+        }
+
+        grid.appendChild(card);
+      });
+    }
+
+    function applyJob(job) {
+      // Check if already applied
+      if (appliedJobs.some(a => a.id === job.id)) {
+        alert('You have already applied to this job!');
+        return;
+      }
+
+      // Add to applied jobs
+      appliedJobs.push({
+        id: job.id,
+        title: job.title,
+        org: job.org,
+        location: job.location,
+        date: job.date,
+        appliedAt: new Date().toISOString()
+      });
+
+      // Save to localStorage
+      localStorage.setItem('sarkari-applied', JSON.stringify(appliedJobs));
+
+      // Update UI
+      renderAppliedJobs();
+      renderJobs(allJobs); // Re-render to update button states
+
+      alert(`Applied to ${job.title} at ${job.org}!`);
+    }
+
+    function renderAppliedJobs() {
+      const grid = document.getElementById('appliedGrid');
+      const noMsg = document.getElementById('noAppliedMsg');
+
+      if (appliedJobs.length === 0) {
+        grid.innerHTML = '';
+        noMsg.style.display = 'block';
+        return;
+      }
+
+      noMsg.style.display = 'none';
+      grid.innerHTML = '';
+
+      appliedJobs.forEach(app => {
+        const job = allJobs.find(j => j.id === app.id);
+        if (!job) return;
+
+        const card = document.createElement('div');
+        card.className = 'job-card applied';
+        card.innerHTML = `
+          <div class="job-title">${app.title}</div>
+          <div class="job-org">${app.org}</div>
+          <div class="job-location">${app.location}</div>
+          <div class="job-date">Applied: ${new Date(app.appliedAt).toLocaleDateString()}</div>
+          <button class="remove-apply-btn" data-id="${app.id}" style="margin-top:.5rem; padding:.4rem .8rem; font-size:.8rem; border:none; border-radius:4px; cursor:pointer; background:#e53e3e; color:white;">Remove</button>
+        `;
+
+        const removeBtn = card.querySelector('.remove-apply-btn');
+        if (removeBtn) {
+          removeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            removeApplication(app.id);
+          });
+        }
+
+        grid.appendChild(card);
+      });
+    }
+
+    function removeApplication(jobId) {
+      appliedJobs = appliedJobs.filter(a => a.id !== jobId);
+      localStorage.setItem('sarkari-applied', JSON.stringify(appliedJobs));
+      renderAppliedJobs();
+      renderJobs(allJobs);
+    }
+
+    function updateFilterCounts(jobsToRender) {
+      const openCount = jobsToRender.filter(j => j.status === 'Open').length;
+      const chips = document.querySelectorAll('.filter-chip[data-status]');
+      chips.forEach(chip => {
+        if (chip.dataset.status === 'open') {
+          chip.textContent = `Open (${openCount})`;
+        }
+      });
+    }
+
+    // Filter functionality
+    document.addEventListener('DOMContentLoaded', () => {
+      const filterChips = document.querySelectorAll('.filter-chip');
+      if (filterChips.length > 0) {
+        filterChips.forEach(chip => {
+          chip.addEventListener('click', () => {
+            const type = chip.dataset.type || 'category';
+
+            if (chip.dataset.all) {
+              // "All" button - deactivate all specific filters
+              filterChips.forEach(c => {
+                if (c !== chip && (c.dataset.all || c.dataset.status || c.dataset.qualification || c.dataset.age)) {
+                  c.classList.remove('active');
+                }
+              });
+              chip.classList.add('active');
+              filteredJobs = allJobs;
+            } else if (chip.dataset.status) {
+              // Status filter
+              filterChips.forEach(c => c.classList.remove('active'));
+              chip.classList.add('active');
+              const status = chip.dataset.status;
+              if (status === 'all') {
+                filteredJobs = allJobs;
+              } else {
+                filteredJobs = allJobs.filter(j => j.status === status);
+              }
+            } else if (chip.dataset.qualification) {
+              // Qualification filter
+              filterChips.forEach(c => c.classList.remove('active'));
+              chip.classList.add('active');
+              const qual = chip.dataset.qualification;
+              filteredJobs = allJobs.filter(j =>
+                (j.eligibility?.qualification || '').toLowerCase().includes(qual.toLowerCase())
+              );
+            } else if (chip.dataset.age) {
+              // Age filter
+              filterChips.forEach(c => c.classList.remove('active'));
+              chip.classList.add('active');
+              const ageRange = chip.dataset.age;
+              if (ageRange === '18-25') {
+                filteredJobs = allJobs.filter(j => (j.eligibility?.age?.min || 0) >= 18 && (j.eligibility?.age?.max || 100) <= 25);
+              } else if (ageRange === '26-35') {
+                filteredJobs = allJobs.filter(j => (j.eligibility?.age?.min || 0) >= 26 && (j.eligibility?.age?.max || 100) <= 35);
+              } else if (ageRange === '35+') {
+                filteredJobs = allJobs.filter(j => (j.eligibility?.age?.max || 0) >= 35);
+              }
+            } else {
+              // Qualification chip
+              filterChips.forEach(c => c.classList.remove('active'));
+              chip.classList.add('active');
+              const qual = chip.dataset.qualification;
+              filteredJobs = allJobs.filter(j =>
+                (j.eligibility?.qualification || '').toLowerCase().includes(qual.toLowerCase())
+              );
+            }
+            renderJobs(filteredJobs);
+            updateFilterCounts(filteredJobs);
+          });
+        });
+      }
+    });
+
+    // Eligibility check
+    function checkEligibility(userQual, userAge) {
+      const matching = allJobs.filter(j => {
+        const minAge = j.eligibility?.age?.min || 0;
+        const maxAge = j.eligibility?.age?.max || 100;
+        return j.eligibility?.qualification?.toLowerCase().includes(userQual.toLowerCase()) &&
+               userAge >= minAge && userAge <= maxAge;
+      });
+      return matching;
+    }
+
+    // Initial render
+    // (handled after JSON fetch above)
+  </script>
+</body>
+</html>
