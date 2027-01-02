@@ -77,11 +77,14 @@
   /* ---------------- context / system prompt ---------------- */
   function computedStatus(job) {
     const stored = String(job.status || '').trim();
-    const lastDate = job.importantDates?.lastDate;
+    if (stored === 'Result Out') return 'Result Out';
+    const now = new Date();
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    if (job.applicationStart && job.applicationStart > today && !['Closed', 'Result Out'].includes(stored)) return 'Upcoming';
+    const lastDate = job.lastDate ?? job.importantDates?.lastDate;
     if (!lastDate) return stored || 'Upcoming';
     const deadline = new Date(`${lastDate}T23:59:59`);
     if (Number.isNaN(deadline.getTime())) return stored || 'Upcoming';
-    const now = new Date();
     if (now > deadline) return stored === 'Result Out' ? 'Result Out' : 'Closed';
     const daysLeft = Math.ceil((deadline - now) / 86400000);
     return daysLeft <= 7 ? 'Closing Soon' : 'Open';
@@ -98,21 +101,20 @@
     const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
     const applied = appliedIds();
 
-    const jobsLines = siteJobs.map((job) => {
-      const dates = job.importantDates || {};
-      const age = job.eligibility?.age;
+    const activeJobs = siteJobs.filter((job) => { const status = computedStatus(job); return status === 'Open' || status === 'Closing Soon' || status === 'Upcoming'; }).sort((a,b) => String(a.lastDate ?? a.importantDates?.lastDate ?? '9999').localeCompare(String(b.lastDate ?? b.importantDates?.lastDate ?? '9999')));
+    const selected = [];
+    const jobsRows = [];
+    let jobsChars = 0;
+    for (const job of activeJobs.slice(0, 600)) {
       const id = String(job.id ?? job.title ?? '');
-      return [
-        `- ${job.title || 'Untitled'} | Organisation: ${job.org || '-'} | Location: ${job.location || '-'}`,
-        `Status: ${computedStatus(job)} | Last date: ${dates.lastDate || 'not listed'} | Exam date: ${dates.examDate || 'not listed'}`,
-        `Qualification: ${job.eligibility?.qualification || 'not listed'} | Age: ${age?.min ?? '?'}-${age?.max ?? '?'} years`,
-        `Vacancies: ${job.vacancies ?? 'not listed'} | Fee: ${job.fee || 'not listed'} | Pay: ${job.payLevel || 'not listed'}`,
-        `Selection: ${Array.isArray(job.selectionStages) ? job.selectionStages.join(', ') : (job.selectionStages || 'not listed')} | Syllabus: ${job.syllabus || 'not listed'}`,
-        `Apply: ${job.officialApplyLink || 'not listed'} | Notification PDF: ${job.officialNotificationPDF || 'not listed'}`,
-        `Marked applied on this device: ${applied.includes(id) ? 'yes' : 'no'}`
-      ].join(' | ');
-    }).join('\n');
-
+      const stages = Array.isArray(job.selectionStages) ? job.selectionStages.slice(0, 3).join(', ') : (job.selectionStages || '-');
+      const row = [job.title || 'Untitled', job.org || '-', `category ${job.category || '-'}`, `sector ${job.sector || '-'}`, `state ${job.state || job.location || '-'}`, computedStatus(job), `posted ${job.postDate || '-'}`, `opens ${job.applicationStart || '-'}`, `last ${job.lastDate ?? job.importantDates?.lastDate ?? '-'}`, `exam ${job.examDate ?? job.importantDates?.examDate ?? '-'}`, `qual ${job.qualification ?? job.eligibility?.qualification ?? '-'}`, `age ${job.ageMin ?? job.eligibility?.age?.min ?? '?'}-${job.ageMax ?? job.eligibility?.age?.max ?? '?'}`, `${job.vacancies ?? '-'} vacancies`, `fee ${job.fee || '-'}`, `pay ${job.payLevel || job.salary || '-'}`, `stages ${stages}`, `apply ${job.officialApplyLink || '-'}`, `notification ${job.officialNotificationPDF || '-'}`, `source ${job.source || '-'} ${job.sourceUrl || ''}`, `applied ${applied.includes(id) ? 'yes' : 'no'}`].join(' | ');
+      if (jobsChars + row.length + 1 > 80000) break;
+      jobsRows.push(row);
+      selected.push(job);
+      jobsChars += row.length + 1;
+    }
+    const jobsLines = jobsRows.join('\n');
     let portalLines = 'Official portal directory could not be loaded.';
     if (sitePortals?.categories?.length) {
       portalLines = sitePortals.categories.map((category) => {
@@ -132,20 +134,20 @@
 
 You have full access to the website's data below (jobs on the site and the official portal directory the site links to). Treat this data as the only source of truth about listings and portals. Never invent a job, vacancy count, date, fee, eligibility rule or URL. If information is not in the data, say you do not have it and point the user to the relevant official portal.
 
-SITE LISTINGS (${siteJobs.length} jobs; "Status" is calculated from the last date as of today):
-${jobsLines || '- No listings loaded.'}
+SITE LISTINGS (${activeJobs.length} active jobs total; first ${selected.length} shown sorted by deadline${activeJobs.length > selected.length ? `; truncated ${activeJobs.length - selected.length} listings` : ''}; "Status" is calculated from new lastDate or legacy importantDates.lastDate):
+${jobsLines || '- No active listings loaded.'}
 
 OFFICIAL PORTAL DIRECTORY:
 ${portalLines}
 
 HOW THE WEBSITE WORKS:
-- Search box and filters (status, field/qualification, age band) live in the "Find your fit" section (#jobs). Status filter values are Open, Closing Soon, Closed, Result Out, Upcoming.
+- Search box and filters (status, category, sector, state/UT, qualification, age band, minimum vacancies, sort, closed toggle) live in the "Find your fit" section (#jobs), with a mobile Filters drawer. Job details open in an accessible dialog.
 - "Mark applied" saves a job to the "Applied jobs" section in this browser (localStorage key sarkari-applied); it does not submit any application. Real applications happen on the official portal.
 - The "National websites" section (#websites) has the national portal directory with category filters.
 - The "State & UT portals" section (#state-jobs) has two dropdowns: pick a state/union territory, then optionally filter by portal type (PSC, boards, police, other). Only that state's portals are shown. When the user asks for state jobs, guide them to these dropdowns and name the exact portals for that state.
 - Themes (Newspaper, Material You, Catppuccin, Gruvbox, Nord, Dracula, AMOLED Black, Retro Pixel, Solarized Light, Solarized Dark, Monokai, One Dark, System) are changeable from the header.
 - AI chat is bring-your-own-key: the user's API key is stored only in their browser and never sent to this website's servers.
-- The site's listings can be stale or demo data. If all listings are Closed/Result Out, say so plainly and point the user to the official portals (e.g. SSC, UPSC, RRB, state commissions in the directory) to find live notifications.
+- The site's listings can be stale or demo data. If no active listings are available, say so plainly and point the user to the official portals (e.g. SSC, UPSC, RRB, state commissions in the directory) to find live notifications.
 
 STYLE:
 - Use short paragraphs and "- " bullet lists. Bold key facts with **bold**.

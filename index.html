@@ -7,9 +7,6 @@
   <meta name="description" content="Find government job opportunities across India with Sarkari Desk.">
   <title>Sarkari Desk — Your next chapter, in public service</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231c7655'/%3E%3Cpath d='M13 28 18 9l14 11L46 9l5 19v9c0 11-8 18-19 18S13 48 13 37z' fill='%23e9b96e'/%3E%3Ccircle cx='24' cy='35' r='8' fill='white'/%3E%3Ccircle cx='40' cy='35' r='8' fill='white'/%3E%3Ccircle cx='24' cy='35' r='3' fill='%232b3940'/%3E%3Ccircle cx='40' cy='35' r='3' fill='%232b3940'/%3E%3Cpath d='m28 44 4-5 4 5-4 4z' fill='%23cf754c'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&family=Fira+Code:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Nunito:wght@400;600;700;800&family=Public+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
   <script src="assistant.js" defer></script>
@@ -44,7 +41,7 @@
             <button class="search-clear" id="clearSearch" type="button" aria-label="Clear search" hidden>×</button>
             <button class="search-submit" type="submit">Search <span aria-hidden="true">↗</span></button>
           </form>
-          <a class="text-link hero-link" href="#jobs">Browse all opportunities <span aria-hidden="true">↓</span></a>
+          <div class="persona-chips" id="personaChips" aria-label="Browse by qualification or field"></div><a class="text-link hero-link" href="#jobs">Browse all opportunities <span aria-hidden="true">↓</span></a>
         </div>
         <div class="hero-art" aria-label="A wise owl companion sitting beside books and a cup of chai">
           <div class="art-sun"></div><div class="art-arch"></div><div class="art-shelf"></div>
@@ -58,16 +55,11 @@
 
     <section class="jobs-section wrap" id="jobs" aria-labelledby="jobsTitle">
       <div class="section-heading"><div><p class="eyebrow">THE OPPORTUNITY BOARD</p><h2 id="jobsTitle">Find your <em>fit.</em></h2></div><p class="section-note">Thoughtful work. A chance to make a difference.</p></div>
-      <section class="filter-panel" aria-label="Filter job listings">
-        <div class="filter-group"><h3>Application status</h3><div class="chip-row" id="statusFilters"></div></div>
-        <div class="filter-divider"></div>
-        <div class="filter-group"><h3>Field &amp; qualification</h3><div class="chip-row" id="categoryFilters"></div></div>
-        <div class="filter-divider"></div>
-        <div class="filter-group"><h3>Age eligibility</h3><div class="chip-row" id="ageFilters"></div></div>
-      </section>
-      <div class="results-line"><p id="resultsSummary" aria-live="polite"></p><button class="reset-filters" id="resetFilters" type="button">Reset filters <span aria-hidden="true">↺</span></button></div>
-      <div class="jobs-grid" id="jobsGrid" aria-live="polite"></div>
+      <div class="discovery-layout"><aside class="filter-panel" aria-label="Filter job listings"><h3>Refine results</h3><div id="filterFields"></div><button class="reset-filters" id="resetFilters" type="button">Clear all filters</button></aside>
+      <div class="results-column"><div class="results-toolbar"><button id="openFilters" class="button-secondary mobile-filter-button" type="button" aria-haspopup="dialog">Filters</button><label class="sort-field">Sort<select id="sortJobs"><option value="closing">Closing soon</option><option value="newest">Newest posted</option><option value="vacancies">Most vacancies</option><option value="title">Title A–Z</option></select></label></div><div id="activeFilters" class="active-filters"></div><div class="results-line"><p id="resultsSummary" aria-live="polite"></p></div>
+      <div class="jobs-grid" id="jobsGrid" aria-live="polite"></div><button id="loadMore" class="button-secondary load-more" type="button">Load more jobs</button>
       <div class="empty-state" id="emptyState" hidden><span class="empty-icon" aria-hidden="true">⌕</span><h3>No matches just yet</h3><p>Try a different search or reset your filters to see every opportunity.</p><button class="button-secondary" id="emptyReset" type="button">Show all listings</button></div>
+      </div></div><div id="filterDrawer" class="filter-drawer" hidden><section class="filter-sheet" role="dialog" aria-modal="true" aria-labelledby="filterDrawerTitle"><header><h2 id="filterDrawerTitle">Filters</h2><button id="closeFilters" type="button" aria-label="Close filters">×</button></header><div id="mobileFilterFields"></div><footer><button id="clearMobileFilters" class="button-secondary" type="button">Clear</button><button id="applyMobileFilters" class="search-submit" type="button">Show results</button></footer></section></div><div id="dialogRoot"></div>
     </section>
 
     <section class="applied-section wrap" id="applied" aria-labelledby="appliedTitle"><div class="section-heading compact"><div><p class="eyebrow">YOUR APPLICATIONS</p><h2 id="appliedTitle">Applied <em>jobs.</em> <span class="count-pill" id="appliedCount">0</span></h2></div><p class="section-note">Keep track of the opportunities you’re working toward.</p></div><div id="appliedGrid" class="applied-grid"></div></section>
