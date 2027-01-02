@@ -1,0 +1,72 @@
+{
+  "lastRun": "2027-01-02T14:33:04+05:30",
+  "sources": {
+    "sarkariresult": {
+      "name": "SarkariResult",
+      "status": "ok",
+      "count": 41,
+      "durationSeconds": 34.1,
+      "error": null,
+      "finishedAt": "2027-01-02T14:22:54+05:30"
+    },
+    "sarkariexam": {
+      "name": "SarkariExam",
+      "status": "ok",
+      "count": 36,
+      "durationSeconds": 4.8,
+      "error": null,
+      "finishedAt": "2027-01-02T14:22:59+05:30"
+    },
+    "sarkarijobfind": {
+      "name": "SarkariJobFind",
+      "status": "ok",
+      "count": 54,
+      "durationSeconds": 12.5,
+      "error": null,
+      "finishedAt": "2027-01-02T14:23:11+05:30"
+    },
+    "sarkariresultcm": {
+      "name": "SarkariResultCM",
+      "status": "ok",
+      "count": 36,
+      "durationSeconds": 28.5,
+      "error": null,
+      "finishedAt": "2027-01-02T14:23:39+05:30"
+    },
+    "rojgarresult": {
+      "name": "RojgarResult",
+      "status": "ok",
+      "count": 70,
+      "durationSeconds": 17.4,
+      "error": null,
+      "finishedAt": "2027-01-02T14:23:57+05:30"
+    },
+    "freejobalert": {
+      "name": "FreeJobAlert",
+      "status": "ok",
+      "count": 1925,
+      "durationSeconds": 425.2,
+      "error": null,
+      "finishedAt": "2027-01-02T14:31:02+05:30"
+    },
+    "indgovtjobs": {
+      "name": "IndGovtJobs",
+      "status": "ok",
+      "count": 100,
+      "durationSeconds": 85.3,
+      "error": null,
+      "finishedAt": "2027-01-02T14:32:27+05:30"
+    },
+    "govtjobguru": {
+      "name": "GovtJobGuru",
+      "status": "ok",
+      "count": 173,
+      "durationSeconds": 36.6,
+      "error": null,
+      "finishedAt": "2027-01-02T14:33:04+05:30"
+    }
+  },
+  "cutoffDate": "2027-01-02",
+  "totalActiveJobs": 1733,
+  "generatedAt": "2027-01-02T14:34:15+05:30"
+}

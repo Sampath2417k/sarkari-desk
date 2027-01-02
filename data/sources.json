@@ -1,0 +1,220 @@
+{
+  "updated": "2027-01-02",
+  "schedule": "Daily at 06:00 IST (00:30 UTC) via .github/workflows/update-jobs.yml",
+  "sources": [
+    {
+      "id": "sarkariresult",
+      "name": "SarkariResult",
+      "kind": "aggregator",
+      "automated": true,
+      "module": "sarkariresult",
+      "baseUrl": "https://www.sarkariresult.com",
+      "listUrls": [
+        "https://www.sarkariresult.com/latestjob/",
+        "https://www.sarkariresult.com/railwayall/",
+        "https://www.sarkariresult.com/ibpsall/",
+        "https://www.sarkariresult.com/sscall/",
+        "https://www.sarkariresult.com/upsssc/",
+        "https://www.sarkariresult.com/upscall/",
+        "https://www.sarkariresult.com/policeall/",
+        "https://www.sarkariresult.com/indian-air-force/",
+        "https://www.sarkariresult.com/indian-navy/",
+        "https://www.sarkariresult.com/rpsc/",
+        "https://www.sarkariresult.com/delhi-dsssb/",
+        "https://www.sarkariresult.com/haryana-hssc/",
+        "https://www.sarkariresult.com/tetall/",
+        "https://www.sarkariresult.com/bpsc/"
+      ],
+      "technique": "Static HTML category/latest-job pages; cards carry '| Last Date : DD/MM/YYYY'. Fetch active cards plus recent undated links, then parse detail-page tables.",
+      "coverage": "All-India and state recruitment across categories; defence entries appear in latestjob and force categories.",
+      "notes": "Detail page is authoritative for the deadline (prevents exam dates being mistaken for application deadlines)."
+    },
+    {
+      "id": "sarkariexam",
+      "name": "SarkariExam",
+      "kind": "aggregator",
+      "automated": true,
+      "module": "sarkariexam",
+      "baseUrl": "https://www.sarkariexam.com",
+      "listUrls": [
+        "https://www.sarkariexam.com/top-online-form/",
+        "https://www.sarkariexam.com/wp-json/wp/v2/posts?categories=61,67"
+      ],
+      "technique": "WordPress REST API (wp/v2/posts, fields id/date/link/title/content). Categories: 61 Top Online Form, 67 Defence Jobs. Filter job-like titles, parse content tables.",
+      "coverage": "Central/state online forms, teaching, engineering, defence.",
+      "notes": "WP API exposes full post content; avoid category 64 (misc mixed posts)."
+    },
+    {
+      "id": "sarkarijobfind",
+      "name": "SarkariJobFind",
+      "kind": "aggregator",
+      "automated": true,
+      "module": "sarkarijobfind",
+      "baseUrl": "https://sarkarijobfind.com",
+      "listUrls": [
+        "https://sarkarijobfind.com/latest-jobs/",
+        "https://sarkarijobfind.com/wp-json/wp/v2/posts?categories=1,21"
+      ],
+      "technique": "WordPress REST API (wp/v2/posts). Categories: 1 Latest Jobs, 21 Online Form/Recruitment. Parse post content tables.",
+      "coverage": "Defence (IAF Agniveer, AFCAT, Army), police, SSC, state commissions, PSU.",
+      "notes": "Titles must be taken from the API/listing, not the page H1 (site H1 is generic)."
+    },
+    {
+      "id": "sarkariresultcm",
+      "name": "SarkariResultCM",
+      "kind": "aggregator",
+      "automated": true,
+      "module": "sarkariresultcm",
+      "baseUrl": "https://sarkariresult.com.cm",
+      "listUrls": [
+        "https://sarkariresult.com.cm/",
+        "https://sarkariresult.com.cm/wp-json/wp/v2/posts?categories=5,7,176"
+      ],
+      "technique": "WordPress REST API for titles/links/dates; HTML post pages for details (WP content field is empty because content is rendered via GenerateBlocks).",
+      "coverage": "Latest jobs, Sarkari Jobs, Last Date Jobs; defence (Army/Navy/Air Force) posts.",
+      "notes": "Categories: 5 Latest Job, 7 Sarkari Job, 176 Last Date Jobs."
+    },
+    {
+      "id": "rojgarresult",
+      "name": "RojgarResult",
+      "kind": "aggregator",
+      "automated": true,
+      "module": "rojgarresult",
+      "baseUrl": "https://rojgarresult.com",
+      "listUrls": [
+        "https://rojgarresult.com/",
+        "https://rojgarresult.com/wp-json/wp/v2/posts?categories=38,39,47,69"
+      ],
+      "technique": "WordPress REST API (wp/v2/posts). Categories: 38 Recruitment, 39 Top Online Form, 47 Defence Jobs, 69 Offline Form. Parse content tables.",
+      "coverage": "All-India and state recruitment, defence (Air Force/Army/Navy), PSU.",
+      "notes": "Overview table carries Last Date, Total Vacancy, Age Limit, Application Fees."
+    },
+    {
+      "id": "freejobalert",
+      "name": "FreeJobAlert",
+      "kind": "aggregator",
+      "automated": true,
+      "module": "freejobalert",
+      "baseUrl": "https://www.freejobalert.com",
+      "listUrls": [
+        "https://www.freejobalert.com/latest-notifications/"
+      ],
+      "technique": "Parse table.lattbl grids on /latest-notifications/ grouped by sector/state (columns: Post Date, Recruitment Board, Exam/Post Name, Qualification, Advt No, Last Date, More Information). Fetch each active article for structured overview fields.",
+      "coverage": "Very large open-notification index across all states/UTs and departments, including Defence, Railways, Banking, SSC, UPSC and state jobs.",
+      "notes": "High volume (~1,900 open rows/day). Article pages carry an Overview table with Organisation, Vacancies, Qualification, Age Limit, Last Date to Apply."
+    },
+    {
+      "id": "indgovtjobs",
+      "name": "IndGovtJobs",
+      "kind": "aggregator",
+      "automated": true,
+      "module": "indgovtjobs",
+      "baseUrl": "https://www.indgovtjobs.in",
+      "listUrls": [
+        "https://www.indgovtjobs.in/feeds/posts/default?alt=json&max-results=150&start-index=1"
+      ],
+      "technique": "Blogger JSON feed (max-results=150, paginated start-index) for recent posts; filter recruitment titles; parse .post-body tables on detail pages.",
+      "coverage": "Central/state government, PSU, bank, defence and teaching recruitment.",
+      "notes": "Feed content previews are used to shortlist; detail page table rows provide labelled fields."
+    },
+    {
+      "id": "govtjobguru",
+      "name": "GovtJobGuru",
+      "kind": "aggregator",
+      "automated": true,
+      "module": "govtjobguru",
+      "baseUrl": "https://govtjobguru.in",
+      "listUrls": [
+        "https://govtjobguru.in/sitemap.xml",
+        "https://govtjobguru.in/jobs-sitemap9.xml",
+        "https://govtjobguru.in/jobs-sitemap8.xml"
+      ],
+      "technique": "Read /sitemap.xml -> jobs-sitemap*.xml (newest two), take all latest job URLs plus up to 120 newest from the previous sitemap, parse each job page's overview table.",
+      "coverage": "Department-wise central/state/PSU/defence jobs; detailed overview blocks.",
+      "notes": "WordPress REST API is blocked (HTTP 401), so use sitemaps + HTML. Detail overview labels: Organisation, Total Number of Vacancies, Qualification, Last Date to Apply."
+    }
+  ],
+  "disabledSources": [
+    {
+      "id": "employmentnews",
+      "name": "Employment News (employmentnews.gov.in)",
+      "automated": false,
+      "reason": "Previously returned empty/blocked response from this environment; official weekly PDF notifications are heavy to parse reliably. Verify manually or revisit with a PDF pipeline."
+    },
+    {
+      "id": "sarkarinaukridaily",
+      "name": "SarkariNaukriDaily (sarkarinaukridaily.in)",
+      "automated": false,
+      "reason": "Previously returned empty/blocked response; no reliable public list feed."
+    }
+  ],
+  "officialVerificationPortals": [
+    {
+      "name": "Indian Coast Guard - CGCAT (Officers)",
+      "url": "https://joinindiancoastguard.cdac.in/cgcat/",
+      "use": "Verify Coast Guard Assistant Commandant (GD/Technical) batches, application windows and Stage I/II dates.",
+      "scrape": "Official notice links are PDF/CDAC forms; dates are not consistently machine-readable on the landing page. Aggregator coverage (SarkariResult/SarkariExam/SarkariJobFind/FreeJobAlert) is monitored daily, and this portal is the manual cross-check."
+    },
+    {
+      "name": "Indian Coast Guard - CGEPT (Enrolled Personnel)",
+      "url": "https://cgept.parikshasaarthi.in/",
+      "use": "Verify Navik GD/DB and Yantrik recruitment windows.",
+      "scrape": "Login portal / official notices; check aggregator listings and cross-verify here."
+    },
+    {
+      "name": "Indian Air Force / AFCAT",
+      "url": "https://afcat.edcil.co.in/",
+      "use": "Verify AFCAT batch (e.g. AFCAT 01/2027), correction window and exam date.",
+      "scrape": "Official AFCAT registration portal; DNS for afcat.cdac.in was unreachable from this environment. Notifications are mirrored by SarkariResult/SarkariJobFind/SarkariExam/FreeJobAlert."
+    },
+    {
+      "name": "Indian Air Force",
+      "url": "https://indianairforce.nic.in/",
+      "use": "Verify Agniveervayu, Air Force Group C and officer entries; notifications list page.",
+      "scrape": "Large dynamic government portal; notifications are PDFs. Use aggregators for daily machine-readable listings and this site for final verification."
+    },
+    {
+      "name": "Join Indian Navy",
+      "url": "https://www.joinindiannavy.gov.in/",
+      "use": "Verify SSC Officer, 10+2 B.Tech Cadet Entry, Agniveer SSR/MR and INET windows.",
+      "scrape": "Server-rendered HTML has current application window text; aggregator sources provide dated listings."
+    },
+    {
+      "name": "Join Indian Army",
+      "url": "https://joinindianarmy.nic.in/",
+      "use": "Verify Army SSC Technical, TES, NCC, JAG and Agniveer rallies.",
+      "scrape": "Javascript/CAPTCHA-heavy; cross-check aggregator listings manually."
+    },
+    {
+      "name": "UPSC",
+      "url": "https://upsc.gov.in/recruitment",
+      "use": "Verify civil services / engineering services / combined defence notifications.",
+      "scrape": "Official HTML/PDF notices; aggregator coverage monitored."
+    },
+    {
+      "name": "Staff Selection Commission (SSC)",
+      "url": "https://ssc.gov.in/",
+      "use": "Verify SSC CGL, CHSL, MTS, GD, CPO, Stenographer notifications.",
+      "scrape": "Official portal with dynamic notices; aggregator coverage monitored."
+    },
+    {
+      "name": "IBPS",
+      "url": "https://www.ibps.in/",
+      "use": "Verify PO, Clerk, SO, RRB and specialist officer notifications.",
+      "scrape": "Official HTML notices; aggregator coverage monitored."
+    },
+    {
+      "name": "Railway Recruitment Boards (RRB)",
+      "url": "https://www.rrbapply.gov.in/",
+      "use": "Verify RRB NTPC, Group D, ALP, JE and technician notifications.",
+      "scrape": "Official application portal; aggregator coverage monitored."
+    }
+  ],
+  "scrapeContract": {
+    "outputDir": "data/scraped",
+    "outputShape": "{ source, scrapedAt, count, jobs: [raw job records] }",
+    "requiredPerJob": ["title", "sourceUrl", "lastDate"],
+    "activeRule": "Only listings with lastDate >= today's date in IST are published; scripts/build_jobs.py re-checks the cutoff, normalizes, categorizes, merges duplicates, and writes data/jobs.json.",
+    "addingASource": "Create scripts/scrapers/<id>.py with scrape() -> list[dict], add an entry in data/sources.json with automated=true and module=<id>, then run python scripts/update_jobs.py --source <id> to test."
+  }
+}

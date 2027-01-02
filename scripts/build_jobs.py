@@ -19,7 +19,7 @@ from datetime import date, datetime, timezone, timedelta
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRAPED_DIR = os.path.join(ROOT, "data", "scraped")
 OUT_PATH = os.path.join(ROOT, "data", "jobs.json")
-TODAY = date.today()  # build day; active listings must have lastDate >= today
+TODAY = datetime.now(timezone(timedelta(hours=5, minutes=30))).date()  # IST build day; active listings need lastDate >= today
 CUTOFF = TODAY.isoformat()
 
 CATEGORIES = [
