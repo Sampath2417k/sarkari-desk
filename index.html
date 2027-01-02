@@ -1,17 +1,355 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en" data-theme="newspaper">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f5ef">
   <meta name="description" content="Find government job opportunities across India with Sarkari Desk.">
-  <title>Sarkari Desk — Your next chapter, in public service</title>
+  <title>Sarkari Desk â€” Your next chapter, in public service</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231c7655'/%3E%3Cpath d='M13 28 18 9l14 11L46 9l5 19v9c0 11-8 18-19 18S13 48 13 37z' fill='%23e9b96e'/%3E%3Ccircle cx='24' cy='35' r='8' fill='white'/%3E%3Ccircle cx='40' cy='35' r='8' fill='white'/%3E%3Ccircle cx='24' cy='35' r='3' fill='%232b3940'/%3E%3Ccircle cx='40' cy='35' r='3' fill='%232b3940'/%3E%3Cpath d='m28 44 4-5 4 5-4 4z' fill='%23cf754c'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
   <script src="assistant.js" defer></script>
-</head>
-<body>
+  <style>
+
+/* Unified Navigation Bar */
+#unified-nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10000;
+  background: rgba(11, 11, 10, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(245, 242, 234, 0.15);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+#unified-nav-bar * {
+  box-sizing: border-box;
+}
+
+.unified-nav-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.unified-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #f5f2ea;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.unified-nav-brand:hover {
+  opacity: 0.8;
+}
+
+.unified-nav-brand svg {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.unified-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.unified-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  color: #a8a49a;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+  background: transparent;
+}
+
+.unified-nav-link:hover,
+.unified-nav-link.active {
+  color: #f5f2ea;
+  border-color: rgba(245, 242, 234, 0.25);
+  background: rgba(245, 242, 234, 0.06);
+}
+
+.unified-nav-link .nav-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.unified-nav-projects {
+  position: relative;
+}
+
+.unified-nav-projects-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 242, 234, 0.2);
+  color: #f5f2ea;
+  background: rgba(245, 242, 234, 0.08);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+
+.unified-nav-projects-btn:hover {
+  background: rgba(245, 242, 234, 0.15);
+  border-color: rgba(245, 242, 234, 0.35);
+}
+
+.unified-nav-projects-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 280px;
+  background: #1a1917;
+  border: 1px solid rgba(245, 242, 234, 0.15);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: all 0.2s ease;
+  z-index: 10001;
+}
+
+.unified-nav-projects:hover .unified-nav-projects-dropdown,
+.unified-nav-projects:focus-within .unified-nav-projects-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.unified-nav-project-header {
+  padding: 8px 12px 12px;
+  border-bottom: 1px solid rgba(245, 242, 234, 0.1);
+  margin: -12px -12px 8px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #a8a49a;
+}
+
+.unified-nav-project-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.unified-nav-project-item {
+  margin: 0;
+}
+
+.unified-nav-project-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #e7e1d5;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.unified-nav-project-link:hover {
+  background: rgba(245, 242, 234, 0.08);
+  color: #f5f2ea;
+}
+
+.unified-nav-project-link.current {
+  background: rgba(240, 79, 45, 0.15);
+  color: #f04f2d;
+}
+
+.unified-nav-project-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.unified-nav-project-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.unified-nav-project-name {
+  display: block;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.unified-nav-project-desc {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: #a8a49a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.unified-nav-divider {
+  height: 1px;
+  background: rgba(245, 242, 234, 0.1);
+  margin: 8px 0;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .unified-nav-inner {
+    height: auto;
+    padding: 10px 14px;
+    flex-wrap: wrap;
+  }
+  
+  .unified-nav-brand span {
+    display: none;
+  }
+  
+  .unified-nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(245, 242, 234, 0.1);
+  }
+  
+  .unified-nav-link span {
+    display: none;
+  }
+  
+  .unified-nav-link {
+    padding: 8px 10px;
+  }
+  
+  .unified-nav-projects-dropdown {
+    right: 0;
+    left: auto;
+    min-width: 260px;
+  }
+}
+
+/* Ensure page content isn't hidden behind fixed nav */
+body {
+  padding-top: 56px;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-top: 100px;
+  }
+}
+
+  </style>
+
+
+  <div id="unified-nav-bar" role="navigation" aria-label="Site navigation">
+  <div class="unified-nav-inner">
+    <a class="unified-nav-brand" href="https://sampath2417k.github.io/" aria-label="Sampath2417k - Home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M12 28 17 9l15 11L47 9l5 19v9c0 11-8 18-20 18S12 48 12 37z" fill="currentColor"/>
+        <circle cx="24" cy="35" r="8" fill="currentColor"/>
+        <circle cx="40" cy="35" r="8" fill="currentColor"/>
+        <circle cx="24" cy="35" r="3" fill="#f5f2ea"/>
+        <circle cx="40" cy="35" r="3" fill="#f5f2ea"/>
+        <path d="m28 44 4-5 4 5-4 4z" fill="#f04f2d"/>
+      </svg>
+      <span>Sampath2417k</span>
+    </a>
+    
+    <div class="unified-nav-links">
+      <a class="unified-nav-link" href="https://sampath2417k.github.io/#about" data-page="about">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+        </svg>
+        <span>About</span>
+      </a>
+      <a class="unified-nav-link" href="https://sampath2417k.github.io/#work" data-page="work">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="3" width="20" height="14" rx="2"/>
+          <path d="M8 21h8M12 17v4"/>
+        </svg>
+        <span>Work</span>
+      </a>
+      <a class="unified-nav-link" href="https://sampath2417k.github.io/#contact" data-page="contact">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        <span>Contact</span>
+      </a>
+    </div>
+    
+    <div class="unified-nav-projects">
+      <button class="unified-nav-projects-btn" aria-expanded="false" aria-haspopup="true" aria-label="Browse projects">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="3" width="7" height="9" rx="1"/>
+          <rect x="15" y="3" width="7" height="9" rx="1"/>
+          <rect x="2" y="15" width="7" height="9" rx="1"/>
+          <rect x="15" y="15" width="7" height="9" rx="1"/>
+        </svg>
+        <span>Projects</span>
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px;">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </button>
+      <div class="unified-nav-projects-dropdown" role="menu" id="projectsDropdown">
+        <div class="unified-nav-project-header">All Projects</div>
+        <ul class="unified-nav-project-list" id="projectsList">
+          <!-- Populated by JavaScript -->
+        </ul>
+        <div class="unified-nav-divider"></div>
+        <div class="unified-nav-project-header">Profile</div>
+        <ul class="unified-nav-project-list">
+          <li class="unified-nav-project-item">
+            <a class="unified-nav-project-link" href="https://github.com/Sampath2417k" target="_blank" rel="noopener">
+              <svg class="unified-nav-project-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.305-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              <span class="unified-nav-project-name">GitHub Profile</span>
+              <span class="unified-nav-project-desc">View all repositories</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner wrap">
@@ -22,7 +360,7 @@
       <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation"><span></span><span></span></button>
       <nav class="primary-nav" id="primaryNav" aria-label="Main navigation"><a href="#jobs">Find jobs</a><a href="#websites">Official sites</a><a href="#state-jobs">State jobs</a><a href="#assistant">Ask Mitra</a><a href="#about">About</a></nav>
       <div class="theme-wrap">
-        <button class="theme-trigger" id="themeTrigger" aria-haspopup="true" aria-expanded="false" aria-controls="themeMenu"><span class="theme-dot"></span><span id="themeLabel">Newspaper</span><span class="chevron" aria-hidden="true">⌄</span></button>
+        <button class="theme-trigger" id="themeTrigger" aria-haspopup="true" aria-expanded="false" aria-controls="themeMenu"><span class="theme-dot"></span><span id="themeLabel">Newspaper</span><span class="chevron" aria-hidden="true">âŒ„</span></button>
         <div class="theme-menu" id="themeMenu" role="menu" aria-label="Choose a color theme" hidden></div>
       </div>
     </div>
@@ -36,18 +374,18 @@
           <h1>Your next chapter<br>starts <em>in service.</em></h1>
           <p class="hero-description">Explore government careers across India. Find the details that matter, then take your next step with confidence.</p>
           <form class="search-form" id="searchForm" role="search">
-            <span class="search-icon" aria-hidden="true">⌕</span><label class="sr-only" for="jobSearch">Search jobs, departments or locations</label>
-            <input id="jobSearch" type="search" placeholder="Try “Railways” or “Delhi”…" autocomplete="off">
-            <button class="search-clear" id="clearSearch" type="button" aria-label="Clear search" hidden>×</button>
-            <button class="search-submit" type="submit">Search <span aria-hidden="true">↗</span></button>
+            <span class="search-icon" aria-hidden="true">âŒ•</span><label class="sr-only" for="jobSearch">Search jobs, departments or locations</label>
+            <input id="jobSearch" type="search" placeholder="Try â€œRailwaysâ€ or â€œDelhiâ€â€¦" autocomplete="off">
+            <button class="search-clear" id="clearSearch" type="button" aria-label="Clear search" hidden>Ã—</button>
+            <button class="search-submit" type="submit">Search <span aria-hidden="true">â†—</span></button>
           </form>
-          <div class="persona-chips" id="personaChips" aria-label="Browse by qualification or field"></div><a class="text-link hero-link" href="#jobs">Browse all opportunities <span aria-hidden="true">↓</span></a>
+          <div class="persona-chips" id="personaChips" aria-label="Browse by qualification or field"></div><a class="text-link hero-link" href="#jobs">Browse all opportunities <span aria-hidden="true">â†“</span></a>
         </div>
         <div class="hero-art" aria-label="A wise owl companion sitting beside books and a cup of chai">
           <div class="art-sun"></div><div class="art-arch"></div><div class="art-shelf"></div>
           <svg class="mascot" viewBox="0 0 430 430" role="img" aria-labelledby="owlTitle owlDesc"><title id="owlTitle">Mitra, the Sarkari Desk owl</title><desc id="owlDesc">A friendly, wise owl in a warm study nook, ready to guide your job search.</desc><defs><linearGradient id="bodyGrad" x1="0" x2="1" y1="0" y2="1"><stop stop-color="var(--owl-light)"/><stop offset="1" stop-color="var(--owl-dark)"/></linearGradient><linearGradient id="wingGrad" x1="0" x2="1"><stop stop-color="var(--owl-dark)"/><stop offset="1" stop-color="var(--owl-light)"/></linearGradient><radialGradient id="eyeShine"><stop stop-color="#fff"/><stop offset="1" stop-color="#d9e8dd"/></radialGradient></defs><ellipse cx="215" cy="385" rx="137" ry="17" fill="var(--accent)" opacity=".12"/><path d="M98 232c0-96 48-163 117-163s117 67 117 163v111H98z" fill="url(#bodyGrad)"/><path d="M104 148 116 72l67 55m143 21-12-76-67 55" fill="var(--owl-dark)" stroke="var(--owl-dark)" stroke-width="5" stroke-linejoin="round"/><path d="M122 278c-29-13-45-43-36-70 8-24 32-31 53-15m169 85c29-13 45-43 36-70-8-24-32-31-53-15" fill="url(#wingGrad)"/><path d="M130 251c12 17 17 38 15 61m155-61c-12 17-17 38-15 61" fill="none" stroke="var(--owl-highlight)" stroke-width="5" stroke-linecap="round" opacity=".7"/><ellipse cx="215" cy="224" rx="95" ry="89" fill="var(--owl-bib)"/><path d="M133 196c-2-38 21-67 54-67 20 0 36 11 45 29 9-18 25-29 45-29 33 0 56 29 54 67-2 46-37 71-99 71s-97-25-99-71" fill="var(--owl-face)"/><ellipse cx="178" cy="197" rx="29" ry="32" fill="url(#eyeShine)"/><ellipse cx="252" cy="197" rx="29" ry="32" fill="url(#eyeShine)"/><circle cx="181" cy="198" r="15" fill="var(--owl-ink)"/><circle cx="249" cy="198" r="15" fill="var(--owl-ink)"/><circle cx="186" cy="192" r="5" fill="white"/><circle cx="254" cy="192" r="5" fill="white"/><path d="m205 220 10-13 10 13-10 14z" fill="var(--owl-beak)"/><path d="M174 267c11 12 25 18 41 18s30-6 41-18" fill="none" stroke="var(--owl-detail)" stroke-width="4" stroke-linecap="round"/><path d="M176 343v21m78-21v21" stroke="var(--owl-beak)" stroke-width="9" stroke-linecap="round"/><path d="M162 366h-18m18 0 9 5m85-5h18m-18 0-9 5" stroke="var(--owl-beak)" stroke-width="7" stroke-linecap="round"/><path d="M131 115c18 9 31 24 38 43m130-43c-18 9-31 24-38 43" fill="none" stroke="var(--owl-highlight)" stroke-width="4" stroke-linecap="round" opacity=".75"/><path d="M119 305h192" stroke="var(--owl-detail)" stroke-width="4" opacity=".35"/></svg>
           <div class="art-book book-one"></div><div class="art-book book-two"></div><div class="art-cup"><span></span></div>
-          <div class="mascot-note"><span class="note-star">✳</span><span><strong>Meet Mitra</strong><small>Your guide to what’s next</small></span></div>
+          <div class="mascot-note"><span class="note-star">âœ³</span><span><strong>Meet Mitra</strong><small>Your guide to whatâ€™s next</small></span></div>
         </div>
       </div>
       <div class="stats-wrap wrap" id="stats" aria-label="Job listing statistics"></div>
@@ -56,30 +394,30 @@
     <section class="jobs-section wrap" id="jobs" aria-labelledby="jobsTitle">
       <div class="section-heading"><div><p class="eyebrow">THE OPPORTUNITY BOARD</p><h2 id="jobsTitle">Find your <em>fit.</em></h2></div><p class="section-note">Thoughtful work. A chance to make a difference.</p></div>
       <div class="discovery-layout"><aside class="filter-panel" aria-label="Filter job listings"><h3>Refine results</h3><div id="filterFields"></div><button class="reset-filters" id="resetFilters" type="button">Clear all filters</button></aside>
-      <div class="results-column"><div class="results-toolbar"><button id="openFilters" class="button-secondary mobile-filter-button" type="button" aria-haspopup="dialog">Filters</button><label class="sort-field">Sort<select id="sortJobs"><option value="closing">Closing soon</option><option value="newest">Newest posted</option><option value="vacancies">Most vacancies</option><option value="title">Title A–Z</option></select></label></div><div id="activeFilters" class="active-filters"></div><div class="results-line"><p id="resultsSummary" aria-live="polite"></p></div>
+      <div class="results-column"><div class="results-toolbar"><button id="openFilters" class="button-secondary mobile-filter-button" type="button" aria-haspopup="dialog">Filters</button><label class="sort-field">Sort<select id="sortJobs"><option value="closing">Closing soon</option><option value="newest">Newest posted</option><option value="vacancies">Most vacancies</option><option value="title">Title Aâ€“Z</option></select></label></div><div id="activeFilters" class="active-filters"></div><div class="results-line"><p id="resultsSummary" aria-live="polite"></p></div>
       <div class="jobs-grid" id="jobsGrid" aria-live="polite"></div><button id="loadMore" class="button-secondary load-more" type="button">Load more jobs</button>
-      <div class="empty-state" id="emptyState" hidden><span class="empty-icon" aria-hidden="true">⌕</span><h3>No matches just yet</h3><p>Try a different search or reset your filters to see every opportunity.</p><button class="button-secondary" id="emptyReset" type="button">Show all listings</button></div>
-      </div></div><div id="filterDrawer" class="filter-drawer" hidden><section class="filter-sheet" role="dialog" aria-modal="true" aria-labelledby="filterDrawerTitle"><header><h2 id="filterDrawerTitle">Filters</h2><button id="closeFilters" type="button" aria-label="Close filters">×</button></header><div id="mobileFilterFields"></div><footer><button id="clearMobileFilters" class="button-secondary" type="button">Clear</button><button id="applyMobileFilters" class="search-submit" type="button">Show results</button></footer></section></div><div id="dialogRoot"></div>
+      <div class="empty-state" id="emptyState" hidden><span class="empty-icon" aria-hidden="true">âŒ•</span><h3>No matches just yet</h3><p>Try a different search or reset your filters to see every opportunity.</p><button class="button-secondary" id="emptyReset" type="button">Show all listings</button></div>
+      </div></div><div id="filterDrawer" class="filter-drawer" hidden><section class="filter-sheet" role="dialog" aria-modal="true" aria-labelledby="filterDrawerTitle"><header><h2 id="filterDrawerTitle">Filters</h2><button id="closeFilters" type="button" aria-label="Close filters">Ã—</button></header><div id="mobileFilterFields"></div><footer><button id="clearMobileFilters" class="button-secondary" type="button">Clear</button><button id="applyMobileFilters" class="search-submit" type="button">Show results</button></footer></section></div><div id="dialogRoot"></div>
     </section>
 
-    <section class="applied-section wrap" id="applied" aria-labelledby="appliedTitle"><div class="section-heading compact"><div><p class="eyebrow">YOUR APPLICATIONS</p><h2 id="appliedTitle">Applied <em>jobs.</em> <span class="count-pill" id="appliedCount">0</span></h2></div><p class="section-note">Keep track of the opportunities you’re working toward.</p></div><div id="appliedGrid" class="applied-grid"></div></section>
+    <section class="applied-section wrap" id="applied" aria-labelledby="appliedTitle"><div class="section-heading compact"><div><p class="eyebrow">YOUR APPLICATIONS</p><h2 id="appliedTitle">Applied <em>jobs.</em> <span class="count-pill" id="appliedCount">0</span></h2></div><p class="section-note">Keep track of the opportunities youâ€™re working toward.</p></div><div id="appliedGrid" class="applied-grid"></div></section>
 
     <section class="official-section" id="websites" aria-labelledby="sitesTitle"><div class="wrap"><div class="section-heading compact"><div><p class="eyebrow">GO TO THE SOURCE</p><h2 id="sitesTitle">National <em>websites.</em></h2></div><p class="section-note">Central government portals. Always verify details with the recruiting authority.</p></div><div class="site-filters" id="siteFilters" role="group" aria-label="Filter official websites by category"></div><div class="site-directory" id="officialGrid"></div></div></section>
 
-    <section class="state-section" id="state-jobs" aria-labelledby="stateTitle"><div class="wrap"><div class="section-heading compact"><div><p class="eyebrow">YOUR STATE, YOUR PORTALS</p><h2 id="stateTitle">State &amp; UT <em>portals.</em></h2></div><p class="section-note">Pick your state to see only its official job boards — no other states mixed in.</p></div><div class="state-chooser"><div class="state-field"><label for="stateSelect">State / Union Territory</label><select id="stateSelect"></select></div><div class="state-field"><label for="stateTypeSelect">Portal type</label><select id="stateTypeSelect" disabled></select></div></div><div class="site-directory" id="stateGrid"><p class="state-empty">Loading state portals…</p></div></div></section>
+    <section class="state-section" id="state-jobs" aria-labelledby="stateTitle"><div class="wrap"><div class="section-heading compact"><div><p class="eyebrow">YOUR STATE, YOUR PORTALS</p><h2 id="stateTitle">State &amp; UT <em>portals.</em></h2></div><p class="section-note">Pick your state to see only its official job boards â€” no other states mixed in.</p></div><div class="state-chooser"><div class="state-field"><label for="stateSelect">State / Union Territory</label><select id="stateSelect"></select></div><div class="state-field"><label for="stateTypeSelect">Portal type</label><select id="stateTypeSelect" disabled></select></div></div><div class="site-directory" id="stateGrid"><p class="state-empty">Loading state portalsâ€¦</p></div></div></section>
 
     <section class="assistant-section wrap" id="assistant" aria-labelledby="assistantTitle">
       <div class="assistant-card">
         <div class="assistant-copy">
           <p class="eyebrow">YOUR AI STUDY COMPANION</p>
           <h2 id="assistantTitle">Ask <em>Mitra.</em></h2>
-          <p>Chat with an AI assistant that knows every job listing and official portal on Sarkari Desk. Bring your own API key from a supported provider — it stays in this browser and is sent directly to your provider, never to us.</p>
+          <p>Chat with an AI assistant that knows every job listing and official portal on Sarkari Desk. Bring your own API key from a supported provider â€” it stays in this browser and is sent directly to your provider, never to us.</p>
           <ul class="assistant-points">
             <li>Finds jobs by qualification, age, location or field</li>
             <li>Explains eligibility, fees, dates and selection stages</li>
             <li>Points you to the right official portal for your next step</li>
           </ul>
-          <button class="button-secondary assistant-open" id="aiOpenChat" type="button">Open chat <span aria-hidden="true">↗</span></button>
+          <button class="button-secondary assistant-open" id="aiOpenChat" type="button">Open chat <span aria-hidden="true">â†—</span></button>
         </div>
         <form class="key-card" id="keyForm" autocomplete="off" aria-label="Connect your own AI provider">
           <div class="key-card-head"><span class="key-badge">BYOK</span><h3>Connect your own AI provider</h3></div>
@@ -96,30 +434,139 @@
           <div class="key-actions">
             <button class="search-submit" type="submit">Save key</button>
             <button class="button-secondary" id="aiClear" type="button">Remove key</button>
-            <a class="key-link" id="aiKeyLink" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Get a key ↗</a>
+            <a class="key-link" id="aiKeyLink" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Get a key â†—</a>
           </div>
           <p class="key-note">Your key is saved only in this browser's local storage. It is never sent to Sarkari Desk or any server we control.</p>
         </form>
       </div>
     </section>
 
-    <section class="about-section wrap" id="about"><div class="about-card"><div class="about-copy"><p class="eyebrow">A LITTLE ABOUT US</p><h2>Good work can<br>change <em>everything.</em></h2><p>Sarkari Desk brings public service opportunities into one calm, clear place. We want every applicant to find the details they need and feel ready for the road ahead.</p><p class="about-story"><strong>Why an owl?</strong> Meet Mitra, our study-room companion. Patient, curious, and always awake for one more page, Mitra is a little reminder that steady preparation opens doors.</p></div><div class="about-owl"><svg class="about-mascot" viewBox="0 0 430 430" aria-hidden="true"></svg><span class="about-stamp">Curiosity<br>takes you<br>places <b>✳</b></span></div></div></section>
+    <section class="about-section wrap" id="about"><div class="about-card"><div class="about-copy"><p class="eyebrow">A LITTLE ABOUT US</p><h2>Good work can<br>change <em>everything.</em></h2><p>Sarkari Desk brings public service opportunities into one calm, clear place. We want every applicant to find the details they need and feel ready for the road ahead.</p><p class="about-story"><strong>Why an owl?</strong> Meet Mitra, our study-room companion. Patient, curious, and always awake for one more page, Mitra is a little reminder that steady preparation opens doors.</p></div><div class="about-owl"><svg class="about-mascot" viewBox="0 0 430 430" aria-hidden="true"></svg><span class="about-stamp">Curiosity<br>takes you<br>places <b>âœ³</b></span></div></div></section>
   </main>
-  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand footer-brand" href="#top"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path class="owl-feather" d="M12 28 17 9l15 11L47 9l5 19v9c0 11-8 18-20 18S12 48 12 37z"/><circle class="owl-eye" cx="24" cy="35" r="8"/><circle class="owl-eye" cx="40" cy="35" r="8"/><circle class="owl-pupil" cx="24" cy="35" r="3"/><circle class="owl-pupil" cx="40" cy="35" r="3"/><path class="owl-beak" d="m28 44 4-5 4 5-4 4z"/></svg><span>Sarkari<span class="brand-light">Desk</span></span></a><p>Data for educational purposes. Please verify all details with official sources.</p><nav aria-label="Footer links"><a href="#jobs">Jobs</a><a href="#websites">Official sites</a><a href="#state-jobs">State jobs</a><a href="#about">About</a><a href="#top">Back to top ↑</a></nav><small>© <span id="year"></span> Sarkari Desk · Made for your next chapter.</small></div></footer>
+  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand footer-brand" href="#top"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path class="owl-feather" d="M12 28 17 9l15 11L47 9l5 19v9c0 11-8 18-20 18S12 48 12 37z"/><circle class="owl-eye" cx="24" cy="35" r="8"/><circle class="owl-eye" cx="40" cy="35" r="8"/><circle class="owl-pupil" cx="24" cy="35" r="3"/><circle class="owl-pupil" cx="40" cy="35" r="3"/><path class="owl-beak" d="m28 44 4-5 4 5-4 4z"/></svg><span>Sarkari<span class="brand-light">Desk</span></span></a><p>Data for educational purposes. Please verify all details with official sources.</p><nav aria-label="Footer links"><a href="#jobs">Jobs</a><a href="#websites">Official sites</a><a href="#state-jobs">State jobs</a><a href="#about">About</a><a href="#top">Back to top â†‘</a></nav><small>Â© <span id="year"></span> Sarkari Desk Â· Made for your next chapter.</small></div></footer>
   <button class="chat-fab" id="chatFab" type="button" aria-expanded="false" aria-controls="chatPanel" aria-label="Open Mitra AI chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.2 7.7L3 21l1.8-5.8A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h7M8.5 14h4.5"/></svg><span>Ask Mitra</span></button>
   <section class="chat-panel" id="chatPanel" aria-label="Mitra AI assistant" hidden>
     <header class="chat-head">
       <div><strong>Mitra</strong><span id="chatKeyState">No AI key connected</span></div>
-      <div class="chat-head-actions"><button id="chatClear" type="button" aria-label="Clear conversation" title="Clear conversation">↺</button><button id="chatClose" type="button" aria-label="Close chat" title="Close">×</button></div>
+      <div class="chat-head-actions"><button id="chatClear" type="button" aria-label="Clear conversation" title="Clear conversation">â†º</button><button id="chatClose" type="button" aria-label="Close chat" title="Close">Ã—</button></div>
     </header>
     <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
     <div class="chat-suggestions" id="chatSuggestions"></div>
     <form class="chat-form" id="chatForm">
       <label class="sr-only" for="chatInput">Ask Mitra a question</label>
-      <textarea id="chatInput" rows="1" placeholder="Ask about jobs, eligibility, or how to apply…"></textarea>
-      <button id="chatSend" type="submit" aria-label="Send message">➤</button>
+      <textarea id="chatInput" rows="1" placeholder="Ask about jobs, eligibility, or how to applyâ€¦"></textarea>
+      <button id="chatSend" type="submit" aria-label="Send message">âž¤</button>
     </form>
   </section>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-</body>
+
+// Unified Navigation Data & Logic
+const UNIFIED_PROJECTS = [
+  { 
+    id: '30_days-', 
+    name: 'STARS.DIRECTORY', 
+    desc: 'Browse 500+ starred repos by category',
+    url: 'https://sampath2417k.github.io/30_days-/',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+  },
+  { 
+    id: 'sarkari-desk', 
+    name: 'Sarkari Desk', 
+    desc: 'Government job finder across India',
+    url: 'https://sampath2417k.github.io/sarkari-desk/',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>'
+  },
+  { 
+    id: 'github-stars', 
+    name: 'GitHub Stars', 
+    desc: 'Visual directory of starred repositories',
+    url: 'https://sampath2417k.github.io/github-stars/',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+  },
+  { 
+    id: 'rom-search', 
+    name: 'ROM Search', 
+    desc: 'Find custom ROMs across XDA, Reddit, Telegram',
+    url: 'https://sampath2417k.github.io/rom-search/',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h-2"/><path d="M9 6h6"/><path d="M7 10h10"/><path d="M7 14h10"/></svg>'
+  },
+  { 
+    id: 'Beryllium-Files', 
+    name: 'Beryllium Files', 
+    desc: 'POCO F1 ROMs, kernels, recoveries',
+    url: 'https://sampath2417k.github.io/Beryllium-Files/',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>'
+  },
+  { 
+    id: 'photo-diary', 
+    name: 'Photo Diary', 
+    desc: 'Personal photo journal',
+    url: 'https://sampath2417k.github.io/photo-diary/',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>'
+  }
+];
+
+// Detect current page
+function getCurrentProjectId() {
+  const path = window.location.pathname;
+  for (const proj of UNIFIED_PROJECTS) {
+    if (path.includes('/' + proj.id + '/')) {
+      return proj.id;
+    }
+  }
+  return null;
+}
+
+// Populate projects dropdown
+function populateProjectsDropdown() {
+  const list = document.getElementById('projectsList');
+  if (!list) return;
+  
+  const currentId = getCurrentProjectId();
+  
+  list.innerHTML = UNIFIED_PROJECTS.map(proj => {
+    const isCurrent = proj.id === currentId;
+    return `
+      <li class="unified-nav-project-item">
+        <a class="unified-nav-project-link ${isCurrent ? 'current' : ''}" 
+           href="${proj.url}" 
+           role="menuitem"
+           ${isCurrent ? 'aria-current="page"' : ''}>
+          <span class="unified-nav-project-icon">${proj.icon}</span>
+          <span class="unified-nav-project-info">
+            <span class="unified-nav-project-name">${proj.name}</span>
+            <span class="unified-nav-project-desc">${proj.desc}</span>
+          </span>
+        </a>
+      </li>
+    `;
+  }).join('');
+}
+
+// Initialize on DOM ready
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', populateProjectsDropdown);
+} else {
+  populateProjectsDropdown();
+}
+
+// Close dropdown on outside click
+document.addEventListener('click', (e) => {
+  const dropdown = document.getElementById('projectsDropdown');
+  const projectsBtn = document.querySelector('.unified-nav-projects');
+  if (dropdown && projectsBtn && !projectsBtn.contains(e.target)) {
+    // Dropdown closes via CSS :hover/:focus-without
+  }
+});
+
+// Keyboard navigation
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const btn = document.querySelector('.unified-nav-projects-btn');
+    if (btn) btn.blur();
+  }
+});
+
+
 </html>
+
