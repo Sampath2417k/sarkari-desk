@@ -1,0 +1,4 @@
+# Scraped raw staging data (rebuilt into data/jobs.json by scripts/build_jobs.py)
+data/scraped/
+__pycache__/
+*.pyc
