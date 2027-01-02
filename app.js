@@ -66,6 +66,8 @@
     rupee: `<circle cx="12" cy="12" r="8.6"/><text x="12" y="16" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" fill="currentColor" stroke="none">₹</text>`
   };
   let portalData = null; let activeSiteCategory = 'all';
+  let activeStateId = ''; let activeStateType = 'all';
+  const stateKey = 'sarkari-state';
   const appliedKey = 'sarkari-applied';
   let applied = new Set(); let jobs = []; let activeFilter = 'all'; let searchTerm = ''; let toastTimer;
   try { const saved = JSON.parse(localStorage.getItem(appliedKey) || '[]'); if (Array.isArray(saved)) applied = new Set(saved.map(String)); } catch { applied = new Set(); }
@@ -154,6 +156,37 @@
     const visible = activeSiteCategory === 'all' ? categories : categories.filter((category) => category.id === activeSiteCategory);
     grid.innerHTML = visible.length ? visible.map((category) => `<section class="site-group" aria-label="${escapeAttr(category.name)}"><div class="site-group-head"><h3>${escapeHTML(category.name)}</h3><span class="site-count">${category.sites?.length || 0} ${(category.sites?.length || 0) === 1 ? 'portal' : 'portals'}</span></div><div class="official-grid">${(category.sites || []).map(siteCard).join('')}</div></section>`).join('') : '<p class="site-loading">No official websites in this category yet.</p>';
   }
+  const stateTypeNames = { psc: 'Service commission (PSC)', board: 'Boards & selection commissions', police: 'Police & uniformed services', other: 'Other boards' };
+  const stateTypeOrder = ['psc', 'board', 'police', 'other'];
+  function renderStateDirectory() {
+    const grid = $('#stateGrid'); const stateSel = $('#stateSelect'); const typeSel = $('#stateTypeSelect'); if (!grid || !stateSel) return;
+    if (!portalData) { grid.innerHTML = '<p class="site-loading">Loading state portals…</p>'; return; }
+    const states = Array.isArray(portalData.states) ? portalData.states : [];
+    if (!stateSel.options.length) {
+      const saved = localStorage.getItem(stateKey) || '';
+      activeStateId = states.some((st) => st.id === saved) ? saved : '';
+      stateSel.innerHTML = '<option value="">Choose a state or UT…</option>' + states.map((st) => `<option value="${escapeAttr(st.id)}">${escapeHTML(st.name)} (${st.sites?.length || 0})</option>`).join('');
+    }
+    if (activeStateId && !states.some((st) => st.id === activeStateId)) { activeStateId = ''; localStorage.removeItem(stateKey); }
+    stateSel.value = activeStateId;
+    const state = states.find((st) => st.id === activeStateId) || null;
+    if (typeSel) {
+      if (!state) { typeSel.innerHTML = '<option value="all">All types</option>'; typeSel.disabled = true; activeStateType = 'all'; }
+      else {
+        typeSel.disabled = false;
+        const counts = {}; (state.sites || []).forEach((site) => { const t = stateTypeOrder.includes(site.type) ? site.type : 'other'; counts[t] = (counts[t] || 0) + 1; });
+        typeSel.innerHTML = '<option value="all">All types (' + (state.sites?.length || 0) + ')</option>' + stateTypeOrder.filter((t) => counts[t]).map((t) => `<option value="${t}">${stateTypeNames[t]} (${counts[t]})</option>`).join('');
+        if (activeStateType !== 'all' && !counts[activeStateType]) activeStateType = 'all';
+        typeSel.value = activeStateType;
+      }
+    }
+    if (!state) { grid.innerHTML = '<p class="state-empty">Choose your state or union territory above to see only its official recruitment portals — PSCs, boards, police recruiters and more.</p>'; return; }
+    const sites = activeStateType === 'all' ? (state.sites || []) : (state.sites || []).filter((site) => (stateTypeOrder.includes(site.type) ? site.type : 'other') === activeStateType);
+    const count = sites.length;
+    grid.innerHTML = count ? `<section class="site-group" aria-label="${escapeAttr(state.name)}"><div class="site-group-head"><h3>${escapeHTML(state.name)}</h3><span class="site-count">${count} ${count === 1 ? 'portal' : 'portals'}</span></div><div class="official-grid">${sites.map(siteCard).join('')}</div></section>` : '<p class="site-loading">No portals of this type in this state yet.</p>';
+  }
+  $('#stateSelect')?.addEventListener('change', (event) => { activeStateId = event.target.value; if (activeStateId) localStorage.setItem(stateKey, activeStateId); else localStorage.removeItem(stateKey); renderStateDirectory(); });
+  $('#stateTypeSelect')?.addEventListener('change', (event) => { activeStateType = event.target.value; renderStateDirectory(); });
   function persistApplied() { localStorage.setItem(appliedKey, JSON.stringify([...applied])); }
   document.addEventListener('click', (event) => {
     const filter = event.target.closest('[data-filter]'); if (filter) { activeFilter = filter.dataset.filter; renderJobs(); return; }
@@ -169,7 +202,7 @@
   $('#searchForm').addEventListener('submit', (event) => { event.preventDefault(); searchTerm = searchInput.value.trim().toLowerCase(); $('#jobs').scrollIntoView({ behavior: 'smooth' }); renderJobs(); });
   $('#year').textContent = String(new Date().getFullYear());
 
-  fetch('data/portals.json').then((response) => { if (!response.ok) throw new Error(`HTTP ${response.status}`); return response.json(); }).then((data) => { if (!data || !Array.isArray(data.categories)) throw new Error('The official websites list is missing.'); portalData = data; renderOfficialSites(); }).catch((error) => { console.error('Could not load official websites:', error); const grid = $('#officialGrid'); if (grid) grid.innerHTML = '<p class="site-loading">The official websites directory could not be loaded right now. Please refresh in a moment.</p>'; });
+  fetch('data/portals.json').then((response) => { if (!response.ok) throw new Error(`HTTP ${response.status}`); return response.json(); }).then((data) => { if (!data || !Array.isArray(data.categories)) throw new Error('The official websites list is missing.'); portalData = data; renderOfficialSites(); renderStateDirectory(); }).catch((error) => { console.error('Could not load official websites:', error); const grid = $('#officialGrid'); if (grid) grid.innerHTML = '<p class="site-loading">The official websites directory could not be loaded right now. Please refresh in a moment.</p>'; const sGrid = $('#stateGrid'); if (sGrid) sGrid.innerHTML = '<p class="site-loading">The state portals directory could not be loaded right now. Please refresh in a moment.</p>'; });
   fetch('data/jobs.json').then((response) => { if (!response.ok) throw new Error(`HTTP ${response.status}`); return response.json(); }).then((data) => {
     if (!Array.isArray(data.jobs)) throw new Error('The jobs list is missing.');
     jobs = data.jobs; renderStats(); renderJobs(); renderApplied(); renderOfficialSites();

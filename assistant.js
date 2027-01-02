@@ -120,6 +120,13 @@
         return `- ${category.name}: ${sites}`;
       }).join('\n');
     }
+    if (sitePortals?.states?.length) {
+      const stateLines = sitePortals.states.map((st) => {
+        const sites = (st.sites || []).map((site) => `${site.name} [${site.type || 'other'}] — ${site.url}`).join('; ');
+        return `- ${st.name}: ${sites}`;
+      }).join('\n');
+      portalLines += `\n\nSTATE & UT PORTALS (shown in the #state-jobs dropdown section; "type" is psc, board, police or other):\n${stateLines}`;
+    }
 
     return `You are Mitra, the friendly owl assistant built into Sarkari Desk, an Indian government-jobs website. Today's date is ${today}. You are chatting with a job seeker on the site. Be warm, concise, practical and honest.
 
@@ -134,7 +141,8 @@ ${portalLines}
 HOW THE WEBSITE WORKS:
 - Search box and filters (status, field/qualification, age band) live in the "Find your fit" section (#jobs). Status filter values are Open, Closing Soon, Closed, Result Out, Upcoming.
 - "Mark applied" saves a job to the "Applied jobs" section in this browser (localStorage key sarkari-applied); it does not submit any application. Real applications happen on the official portal.
-- The "Official websites" section (#websites) has the portal directory with category filters.
+- The "National websites" section (#websites) has the national portal directory with category filters.
+- The "State & UT portals" section (#state-jobs) has two dropdowns: pick a state/union territory, then optionally filter by portal type (PSC, boards, police, other). Only that state's portals are shown. When the user asks for state jobs, guide them to these dropdowns and name the exact portals for that state.
 - Themes (Newspaper, Material You, Catppuccin, Gruvbox, Nord, Dracula, AMOLED Black, Retro Pixel, Solarized Light, Solarized Dark, Monokai, One Dark, System) are changeable from the header.
 - AI chat is bring-your-own-key: the user's API key is stored only in their browser and never sent to this website's servers.
 - The site's listings can be stale or demo data. If all listings are Closed/Result Out, say so plainly and point the user to the official portals (e.g. SSC, UPSC, RRB, state commissions in the directory) to find live notifications.

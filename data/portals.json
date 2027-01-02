@@ -756,628 +756,6 @@
       ]
     },
     {
-      "id": "telangana",
-      "name": "Telangana",
-      "sites": [
-        {
-          "name": "TGPSC",
-          "url": "https://www.tgpsc.gov.in/",
-          "covers": "State commission",
-          "priority": "A",
-          "brand": "#6d28d9",
-          "icon": "landmark"
-        },
-        {
-          "name": "TGPRB",
-          "url": "https://tgprb.in/",
-          "covers": "Telangana police recruitment",
-          "priority": "A",
-          "brand": "#b3261e",
-          "icon": "shield"
-        }
-      ]
-    },
-    {
-      "id": "andhra-pradesh",
-      "name": "Andhra Pradesh",
-      "sites": [
-        {
-          "name": "APPSC",
-          "url": "https://psc.ap.gov.in/",
-          "covers": "State commission",
-          "priority": "A",
-          "brand": "#b45309",
-          "icon": "landmark"
-        },
-        {
-          "name": "AP SLPRB",
-          "url": "https://slprb.ap.gov.in/",
-          "covers": "Andhra Pradesh police recruitment",
-          "priority": "A",
-          "brand": "#1e3a8a",
-          "icon": "shield"
-        },
-        {
-          "name": "APTRANSCO",
-          "url": "https://aptransco.gov.in/",
-          "covers": "Power utility",
-          "priority": "B",
-          "brand": "#0f766e",
-          "icon": "bolt"
-        }
-      ]
-    },
-    {
-      "id": "delhi",
-      "name": "Delhi",
-      "sites": [
-        {
-          "name": "Delhi Police",
-          "url": "https://delhipolice.gov.in/",
-          "covers": "Delhi Police recruitment",
-          "priority": "B",
-          "brand": "#1e3a8a",
-          "icon": "shield"
-        },
-        {
-          "name": "DSSSB",
-          "url": "https://dsssb.delhi.gov.in/",
-          "covers": "Delhi subordinate services board",
-          "priority": "A",
-          "brand": "#b3261e",
-          "icon": "landmark"
-        }
-      ]
-    },
-    {
-      "id": "arunachal-pradesh",
-      "name": "Arunachal Pradesh",
-      "sites": [
-        {
-          "name": "APPSC",
-          "url": "https://appsc.gov.in/",
-          "covers": "State public service commission",
-          "priority": "A",
-          "brand": "#1c7655",
-          "icon": "landmark"
-        }
-      ]
-    },
-    {
-      "id": "assam",
-      "name": "Assam",
-      "sites": [
-        {
-          "name": "APSC",
-          "url": "https://apsc.nic.in/",
-          "covers": "Assam Public Service Commission",
-          "priority": "A",
-          "brand": "#1e4f8f",
-          "icon": "landmark"
-        },
-        {
-          "name": "Assam Police",
-          "url": "https://police.assam.gov.in/",
-          "covers": "Assam Police recruitment",
-          "priority": "B",
-          "brand": "#1e3a8a",
-          "icon": "shield"
-        }
-      ]
-    },
-    {
-      "id": "bihar",
-      "name": "Bihar",
-      "sites": [
-        {
-          "name": "BPSC",
-          "url": "https://bpsc.bihar.gov.in/",
-          "covers": "Bihar Public Service Commission",
-          "priority": "A",
-          "brand": "#7a1f2b",
-          "icon": "landmark"
-        },
-        {
-          "name": "BSSC",
-          "url": "https://bssc.bihar.gov.in/",
-          "covers": "Bihar Staff Selection Commission",
-          "priority": "A",
-          "brand": "#b45309",
-          "icon": "briefcase"
-        },
-        {
-          "name": "CSBC",
-          "url": "https://csbc.bihar.gov.in/",
-          "covers": "Bihar Police and constable recruitment",
-          "priority": "A",
-          "brand": "#1e3a8a",
-          "icon": "shield"
-        }
-      ]
-    },
-    {
-      "id": "chhattisgarh",
-      "name": "Chhattisgarh",
-      "sites": [
-        {
-          "name": "CGPSC",
-          "url": "https://psc.cg.gov.in/",
-          "covers": "State public service commission",
-          "priority": "A",
-          "brand": "#1c7655",
-          "icon": "landmark"
-        },
-        {
-          "name": "CG Vyapam",
-          "url": "https://vyapam.cgstate.gov.in/",
-          "covers": "State professional exam board",
-          "priority": "B",
-          "brand": "#b45309",
-          "icon": "laptop"
-        }
-      ]
-    },
-    {
-      "id": "goa",
-      "name": "Goa",
-      "sites": [
-        {
-          "name": "GPSC",
-          "url": "https://gpsc.goa.gov.in/",
-          "covers": "Goa Public Service Commission",
-          "priority": "B",
-          "brand": "#0f766e",
-          "icon": "landmark"
-        }
-      ]
-    },
-    {
-      "id": "gujarat",
-      "name": "Gujarat",
-      "sites": [
-        {
-          "name": "GPSC",
-          "url": "https://gpsc.gujarat.gov.in/",
-          "covers": "Gujarat Public Service Commission",
-          "priority": "A",
-          "brand": "#d9480f",
-          "icon": "landmark"
-        },
-        {
-          "name": "GSSSB",
-          "url": "https://gsssb.gujarat.gov.in/",
-          "covers": "Gujarat Gaun Seva Pasandgi Board",
-          "priority": "A",
-          "brand": "#1e4f8f",
-          "icon": "briefcase"
-        }
-      ]
-    },
-    {
-      "id": "haryana",
-      "name": "Haryana",
-      "sites": [
-        {
-          "name": "HPSC",
-          "url": "https://hpsc.gov.in/",
-          "covers": "Haryana Public Service Commission",
-          "priority": "A",
-          "brand": "#1c7655",
-          "icon": "landmark"
-        },
-        {
-          "name": "HSSC",
-          "url": "https://hssc.gov.in/",
-          "covers": "Haryana Staff Selection Commission",
-          "priority": "A",
-          "brand": "#b45309",
-          "icon": "briefcase"
-        }
-      ]
-    },
-    {
-      "id": "himachal-pradesh",
-      "name": "Himachal Pradesh",
-      "sites": [
-        {
-          "name": "HPPSC",
-          "url": "https://hppsc.hp.gov.in/",
-          "covers": "Himachal Pradesh Public Service Commission",
-          "priority": "A",
-          "brand": "#1d4f91",
-          "icon": "landmark"
-        },
-        {
-          "name": "HPSSC",
-          "url": "https://hpsssb.hp.gov.in/",
-          "covers": "HP Staff Selection Commission",
-          "priority": "A",
-          "brand": "#0f766e",
-          "icon": "briefcase"
-        }
-      ]
-    },
-    {
-      "id": "jharkhand",
-      "name": "Jharkhand",
-      "sites": [
-        {
-          "name": "JPSC",
-          "url": "https://jpsc.gov.in/",
-          "covers": "Jharkhand Public Service Commission",
-          "priority": "A",
-          "brand": "#1e4f8f",
-          "icon": "landmark"
-        },
-        {
-          "name": "JSSC",
-          "url": "https://jssc.nic.in/",
-          "covers": "Jharkhand Staff Selection Commission",
-          "priority": "A",
-          "brand": "#b45309",
-          "icon": "briefcase"
-        }
-      ]
-    },
-    {
-      "id": "karnataka",
-      "name": "Karnataka",
-      "sites": [
-        {
-          "name": "KPSC",
-          "url": "https://kpsc.karnataka.gov.in/",
-          "covers": "Karnataka Public Service Commission",
-          "priority": "A",
-          "brand": "#7a1f2b",
-          "icon": "landmark"
-        },
-        {
-          "name": "KEA",
-          "url": "https://cetonline.karnataka.gov.in/kea/",
-          "covers": "Karnataka Examinations Authority",
-          "priority": "B",
-          "brand": "#1c7655",
-          "icon": "laptop"
-        }
-      ]
-    },
-    {
-      "id": "kerala",
-      "name": "Kerala",
-      "sites": [
-        {
-          "name": "Kerala PSC",
-          "url": "https://www.keralapsc.gov.in/",
-          "covers": "Kerala Public Service Commission",
-          "priority": "A",
-          "brand": "#1c7655",
-          "icon": "landmark"
-        },
-        {
-          "name": "Kerala Police",
-          "url": "https://keralapolice.gov.in/",
-          "covers": "Kerala Police recruitment",
-          "priority": "B",
-          "brand": "#1e3a8a",
-          "icon": "shield"
-        }
-      ]
-    },
-    {
-      "id": "madhya-pradesh",
-      "name": "Madhya Pradesh",
-      "sites": [
-        {
-          "name": "MPPSC",
-          "url": "https://mppsc.mp.gov.in/",
-          "covers": "MP Public Service Commission",
-          "priority": "A",
-          "brand": "#1d4f91",
-          "icon": "landmark"
-        },
-        {
-          "name": "MPESB",
-          "url": "https://esb.mp.gov.in/",
-          "covers": "MP Employee Selection Board (Vyapam)",
-          "priority": "A",
-          "brand": "#b45309",
-          "icon": "laptop"
-        }
-      ]
-    },
-    {
-      "id": "maharashtra",
-      "name": "Maharashtra",
-      "sites": [
-        {
-          "name": "MPSC",
-          "url": "https://mpsc.gov.in/",
-          "covers": "Maharashtra Public Service Commission",
-          "priority": "A",
-          "brand": "#d9480f",
-          "icon": "landmark"
-        }
-      ]
-    },
-    {
-      "id": "manipur",
-      "name": "Manipur",
-      "sites": [
-        {
-          "name": "MPSC",
-          "url": "https://mpscmanipur.gov.in/",
-          "covers": "Manipur Public Service Commission",
-          "priority": "B",
-          "brand": "#1c7655",
-          "icon": "landmark"
-        }
-      ]
-    },
-    {
-      "id": "mizoram",
-      "name": "Mizoram",
-      "sites": [
-        {
-          "name": "Mizoram PSC",
-          "url": "https://mpsc.mizoram.gov.in/",
-          "covers": "Mizoram Public Service Commission",
-          "priority": "B",
-          "brand": "#1e4f8f",
-          "icon": "landmark"
-        }
-      ]
-    },
-    {
-      "id": "nagaland",
-      "name": "Nagaland",
-      "sites": [
-        {
-          "name": "NPSC",
-          "url": "https://npsc.nagaland.gov.in/",
-          "covers": "Nagaland Public Service Commission",
-          "priority": "B",
-          "brand": "#7a1f2b",
-          "icon": "landmark"
-        }
-      ]
-    },
-    {
-      "id": "odisha",
-      "name": "Odisha",
-      "sites": [
-        {
-          "name": "OPSC",
-          "url": "https://opsc.gov.in/",
-          "covers": "Odisha Public Service Commission",
-          "priority": "A",
-          "brand": "#1d4f91",
-          "icon": "landmark"
-        },
-        {
-          "name": "OSSC",
-          "url": "https://ossc.gov.in/",
-          "covers": "Odisha Staff Selection Commission",
-          "priority": "A",
-          "brand": "#b45309",
-          "icon": "briefcase"
-        },
-        {
-          "name": "Odisha Police",
-          "url": "https://odishapolice.gov.in/",
-          "covers": "Odisha Police recruitment",
-          "priority": "B",
-          "brand": "#1e3a8a",
-          "icon": "shield"
-        }
-      ]
-    },
-    {
-      "id": "punjab",
-      "name": "Punjab",
-      "sites": [
-        {
-          "name": "PPSC",
-          "url": "https://ppsc.gov.in/",
-          "covers": "Punjab Public Service Commission",
-          "priority": "A",
-          "brand": "#1c7655",
-          "icon": "landmark"
-        },
-        {
-          "name": "PSSSB",
-          "url": "https://sssb.punjab.gov.in/",
-          "covers": "Punjab Subordinate Services Selection Board",
-          "priority": "A",
-          "brand": "#b45309",
-          "icon": "briefcase"
-        }
-      ]
-    },
-    {
-      "id": "rajasthan",
-      "name": "Rajasthan",
-      "sites": [
-        {
-          "name": "RPSC",
-          "url": "https://rpsc.rajasthan.gov.in/",
-          "covers": "Rajasthan Public Service Commission",
-          "priority": "A",
-          "brand": "#d9480f",
-          "icon": "landmark"
-        },
-        {
-          "name": "RSMSSB",
-          "url": "https://rsmssb.rajasthan.gov.in/",
-          "covers": "Rajasthan Staff Selection Board",
-          "priority": "A",
-          "brand": "#b45309",
-          "icon": "briefcase"
-        },
-        {
-          "name": "Rajasthan Police",
-          "url": "https://police.rajasthan.gov.in/",
-          "covers": "Rajasthan Police recruitment",
-          "priority": "B",
-          "brand": "#1e3a8a",
-          "icon": "shield"
-        }
-      ]
-    },
-    {
-      "id": "sikkim",
-      "name": "Sikkim",
-      "sites": [
-        {
-          "name": "SPSC",
-          "url": "https://spscskm.gov.in/",
-          "covers": "Sikkim Public Service Commission",
-          "priority": "C",
-          "brand": "#1c7655",
-          "icon": "landmark"
-        }
-      ]
-    },
-    {
-      "id": "tamil-nadu",
-      "name": "Tamil Nadu",
-      "sites": [
-        {
-          "name": "TNPSC",
-          "url": "https://www.tnpsc.gov.in/",
-          "covers": "Tamil Nadu Public Service Commission",
-          "priority": "A",
-          "brand": "#b3261e",
-          "icon": "landmark"
-        },
-        {
-          "name": "TNUSRB",
-          "url": "https://tnusrb.tn.gov.in/",
-          "covers": "Tamil Nadu Uniformed Services Recruitment Board",
-          "priority": "A",
-          "brand": "#1e3a8a",
-          "icon": "shield"
-        },
-        {
-          "name": "TNMRB",
-          "url": "https://mrb.tn.gov.in/",
-          "covers": "Tamil Nadu Medical Services Recruitment Board",
-          "priority": "B",
-          "brand": "#0f766e",
-          "icon": "medical"
-        }
-      ]
-    },
-    {
-      "id": "tripura",
-      "name": "Tripura",
-      "sites": [
-        {
-          "name": "TPSC",
-          "url": "https://tpsc.tripura.gov.in/",
-          "covers": "Tripura Public Service Commission",
-          "priority": "B",
-          "brand": "#1c7655",
-          "icon": "landmark"
-        }
-      ]
-    },
-    {
-      "id": "uttar-pradesh",
-      "name": "Uttar Pradesh",
-      "sites": [
-        {
-          "name": "UPPSC",
-          "url": "https://uppsc.up.nic.in/",
-          "covers": "UP Public Service Commission",
-          "priority": "A",
-          "brand": "#b45309",
-          "icon": "landmark"
-        },
-        {
-          "name": "UPSSSC",
-          "url": "https://upsssc.gov.in/",
-          "covers": "UP Subordinate Services Selection Commission",
-          "priority": "A",
-          "brand": "#1c7655",
-          "icon": "briefcase"
-        },
-        {
-          "name": "UPPRPB",
-          "url": "https://uppbpb.gov.in/",
-          "covers": "UP Police Recruitment and Promotion Board",
-          "priority": "A",
-          "brand": "#1e3a8a",
-          "icon": "shield"
-        }
-      ]
-    },
-    {
-      "id": "uttarakhand",
-      "name": "Uttarakhand",
-      "sites": [
-        {
-          "name": "UKPSC",
-          "url": "https://ukpsc.net.in/",
-          "covers": "Uttarakhand Public Service Commission",
-          "priority": "A",
-          "brand": "#1d4f91",
-          "icon": "landmark"
-        },
-        {
-          "name": "UKSSSC",
-          "url": "https://sssc.uk.gov.in/",
-          "covers": "Uttarakhand Subordinate Services Selection Commission",
-          "priority": "A",
-          "brand": "#b45309",
-          "icon": "briefcase"
-        }
-      ]
-    },
-    {
-      "id": "west-bengal",
-      "name": "West Bengal",
-      "sites": [
-        {
-          "name": "WBPSC",
-          "url": "https://wbpsc.gov.in/",
-          "covers": "West Bengal Public Service Commission",
-          "priority": "A",
-          "brand": "#7a1f2b",
-          "icon": "landmark"
-        },
-        {
-          "name": "WBP",
-          "url": "https://wbpolice.gov.in/",
-          "covers": "West Bengal Police recruitment",
-          "priority": "B",
-          "brand": "#1e3a8a",
-          "icon": "shield"
-        }
-      ]
-    },
-    {
-      "id": "jammu-kashmir",
-      "name": "Jammu & Kashmir",
-      "sites": [
-        {
-          "name": "JKPSC",
-          "url": "https://jkpsc.nic.in/",
-          "covers": "J&K Public Service Commission",
-          "priority": "B",
-          "brand": "#1d4f91",
-          "icon": "landmark"
-        },
-        {
-          "name": "JKSSB",
-          "url": "https://jkssb.nic.in/",
-          "covers": "J&K Services Selection Board",
-          "priority": "B",
-          "brand": "#b45309",
-          "icon": "briefcase"
-        }
-      ]
-    },
-    {
       "id": "teaching",
       "name": "Teaching & Universities",
       "sites": [
@@ -1506,6 +884,686 @@
           "priority": "B",
           "brand": "#1e3a8a",
           "icon": "briefcase"
+        }
+      ]
+    }
+  ],
+  "states": [
+    {
+      "id": "andhra-pradesh",
+      "name": "Andhra Pradesh",
+      "sites": [
+        {
+          "name": "APPSC",
+          "url": "https://psc.ap.gov.in/",
+          "covers": "State commission",
+          "priority": "A",
+          "brand": "#b45309",
+          "icon": "landmark",
+          "type": "psc"
+        },
+        {
+          "name": "AP SLPRB",
+          "url": "https://slprb.ap.gov.in/",
+          "covers": "Andhra Pradesh police recruitment",
+          "priority": "A",
+          "brand": "#1e3a8a",
+          "icon": "shield",
+          "type": "police"
+        },
+        {
+          "name": "APTRANSCO",
+          "url": "https://aptransco.gov.in/",
+          "covers": "Power utility",
+          "priority": "B",
+          "brand": "#0f766e",
+          "icon": "bolt",
+          "type": "other"
+        }
+      ]
+    },
+    {
+      "id": "arunachal-pradesh",
+      "name": "Arunachal Pradesh",
+      "sites": [
+        {
+          "name": "APPSC",
+          "url": "https://appsc.gov.in/",
+          "covers": "State public service commission",
+          "priority": "A",
+          "brand": "#1c7655",
+          "icon": "landmark",
+          "type": "psc"
+        }
+      ]
+    },
+    {
+      "id": "assam",
+      "name": "Assam",
+      "sites": [
+        {
+          "name": "APSC",
+          "url": "https://apsc.nic.in/",
+          "covers": "Assam Public Service Commission",
+          "priority": "A",
+          "brand": "#1e4f8f",
+          "icon": "landmark",
+          "type": "psc"
+        },
+        {
+          "name": "Assam Police",
+          "url": "https://police.assam.gov.in/",
+          "covers": "Assam Police recruitment",
+          "priority": "B",
+          "brand": "#1e3a8a",
+          "icon": "shield",
+          "type": "police"
+        }
+      ]
+    },
+    {
+      "id": "bihar",
+      "name": "Bihar",
+      "sites": [
+        {
+          "name": "BPSC",
+          "url": "https://bpsc.bihar.gov.in/",
+          "covers": "Bihar Public Service Commission",
+          "priority": "A",
+          "brand": "#7a1f2b",
+          "icon": "landmark",
+          "type": "psc"
+        },
+        {
+          "name": "BSSC",
+          "url": "https://bssc.bihar.gov.in/",
+          "covers": "Bihar Staff Selection Commission",
+          "priority": "A",
+          "brand": "#b45309",
+          "icon": "briefcase",
+          "type": "board"
+        },
+        {
+          "name": "CSBC",
+          "url": "https://csbc.bihar.gov.in/",
+          "covers": "Bihar Police and constable recruitment",
+          "priority": "A",
+          "brand": "#1e3a8a",
+          "icon": "shield",
+          "type": "police"
+        }
+      ]
+    },
+    {
+      "id": "chhattisgarh",
+      "name": "Chhattisgarh",
+      "sites": [
+        {
+          "name": "CGPSC",
+          "url": "https://psc.cg.gov.in/",
+          "covers": "State public service commission",
+          "priority": "A",
+          "brand": "#1c7655",
+          "icon": "landmark",
+          "type": "psc"
+        },
+        {
+          "name": "CG Vyapam",
+          "url": "https://vyapam.cgstate.gov.in/",
+          "covers": "State professional exam board",
+          "priority": "B",
+          "brand": "#b45309",
+          "icon": "laptop",
+          "type": "board"
+        }
+      ]
+    },
+    {
+      "id": "delhi",
+      "name": "Delhi",
+      "sites": [
+        {
+          "name": "Delhi Police",
+          "url": "https://delhipolice.gov.in/",
+          "covers": "Delhi Police recruitment",
+          "priority": "B",
+          "brand": "#1e3a8a",
+          "icon": "shield",
+          "type": "police"
+        },
+        {
+          "name": "DSSSB",
+          "url": "https://dsssb.delhi.gov.in/",
+          "covers": "Delhi subordinate services board",
+          "priority": "A",
+          "brand": "#b3261e",
+          "icon": "landmark",
+          "type": "board"
+        }
+      ]
+    },
+    {
+      "id": "goa",
+      "name": "Goa",
+      "sites": [
+        {
+          "name": "GPSC",
+          "url": "https://gpsc.goa.gov.in/",
+          "covers": "Goa Public Service Commission",
+          "priority": "B",
+          "brand": "#0f766e",
+          "icon": "landmark",
+          "type": "psc"
+        }
+      ]
+    },
+    {
+      "id": "gujarat",
+      "name": "Gujarat",
+      "sites": [
+        {
+          "name": "GPSC",
+          "url": "https://gpsc.gujarat.gov.in/",
+          "covers": "Gujarat Public Service Commission",
+          "priority": "A",
+          "brand": "#d9480f",
+          "icon": "landmark",
+          "type": "psc"
+        },
+        {
+          "name": "GSSSB",
+          "url": "https://gsssb.gujarat.gov.in/",
+          "covers": "Gujarat Gaun Seva Pasandgi Board",
+          "priority": "A",
+          "brand": "#1e4f8f",
+          "icon": "briefcase",
+          "type": "board"
+        }
+      ]
+    },
+    {
+      "id": "haryana",
+      "name": "Haryana",
+      "sites": [
+        {
+          "name": "HPSC",
+          "url": "https://hpsc.gov.in/",
+          "covers": "Haryana Public Service Commission",
+          "priority": "A",
+          "brand": "#1c7655",
+          "icon": "landmark",
+          "type": "psc"
+        },
+        {
+          "name": "HSSC",
+          "url": "https://hssc.gov.in/",
+          "covers": "Haryana Staff Selection Commission",
+          "priority": "A",
+          "brand": "#b45309",
+          "icon": "briefcase",
+          "type": "board"
+        }
+      ]
+    },
+    {
+      "id": "himachal-pradesh",
+      "name": "Himachal Pradesh",
+      "sites": [
+        {
+          "name": "HPPSC",
+          "url": "https://hppsc.hp.gov.in/",
+          "covers": "Himachal Pradesh Public Service Commission",
+          "priority": "A",
+          "brand": "#1d4f91",
+          "icon": "landmark",
+          "type": "psc"
+        },
+        {
+          "name": "HPSSC",
+          "url": "https://hpsssb.hp.gov.in/",
+          "covers": "HP Staff Selection Commission",
+          "priority": "A",
+          "brand": "#0f766e",
+          "icon": "briefcase",
+          "type": "board"
+        }
+      ]
+    },
+    {
+      "id": "jammu-kashmir",
+      "name": "Jammu & Kashmir",
+      "sites": [
+        {
+          "name": "JKPSC",
+          "url": "https://jkpsc.nic.in/",
+          "covers": "J&K Public Service Commission",
+          "priority": "B",
+          "brand": "#1d4f91",
+          "icon": "landmark",
+          "type": "psc"
+        },
+        {
+          "name": "JKSSB",
+          "url": "https://jkssb.nic.in/",
+          "covers": "J&K Services Selection Board",
+          "priority": "B",
+          "brand": "#b45309",
+          "icon": "briefcase",
+          "type": "board"
+        }
+      ]
+    },
+    {
+      "id": "jharkhand",
+      "name": "Jharkhand",
+      "sites": [
+        {
+          "name": "JPSC",
+          "url": "https://jpsc.gov.in/",
+          "covers": "Jharkhand Public Service Commission",
+          "priority": "A",
+          "brand": "#1e4f8f",
+          "icon": "landmark",
+          "type": "psc"
+        },
+        {
+          "name": "JSSC",
+          "url": "https://jssc.nic.in/",
+          "covers": "Jharkhand Staff Selection Commission",
+          "priority": "A",
+          "brand": "#b45309",
+          "icon": "briefcase",
+          "type": "board"
+        }
+      ]
+    },
+    {
+      "id": "karnataka",
+      "name": "Karnataka",
+      "sites": [
+        {
+          "name": "KPSC",
+          "url": "https://kpsc.karnataka.gov.in/",
+          "covers": "Karnataka Public Service Commission",
+          "priority": "A",
+          "brand": "#7a1f2b",
+          "icon": "landmark",
+          "type": "psc"
+        },
+        {
+          "name": "KEA",
+          "url": "https://cetonline.karnataka.gov.in/kea/",
+          "covers": "Karnataka Examinations Authority",
+          "priority": "B",
+          "brand": "#1c7655",
+          "icon": "laptop",
+          "type": "board"
+        }
+      ]
+    },
+    {
+      "id": "kerala",
+      "name": "Kerala",
+      "sites": [
+        {
+          "name": "Kerala PSC",
+          "url": "https://www.keralapsc.gov.in/",
+          "covers": "Kerala Public Service Commission",
+          "priority": "A",
+          "brand": "#1c7655",
+          "icon": "landmark",
+          "type": "psc"
+        },
+        {
+          "name": "Kerala Police",
+          "url": "https://keralapolice.gov.in/",
+          "covers": "Kerala Police recruitment",
+          "priority": "B",
+          "brand": "#1e3a8a",
+          "icon": "shield",
+          "type": "police"
+        }
+      ]
+    },
+    {
+      "id": "madhya-pradesh",
+      "name": "Madhya Pradesh",
+      "sites": [
+        {
+          "name": "MPPSC",
+          "url": "https://mppsc.mp.gov.in/",
+          "covers": "MP Public Service Commission",
+          "priority": "A",
+          "brand": "#1d4f91",
+          "icon": "landmark",
+          "type": "psc"
+        },
+        {
+          "name": "MPESB",
+          "url": "https://esb.mp.gov.in/",
+          "covers": "MP Employee Selection Board (Vyapam)",
+          "priority": "A",
+          "brand": "#b45309",
+          "icon": "laptop",
+          "type": "board"
+        }
+      ]
+    },
+    {
+      "id": "maharashtra",
+      "name": "Maharashtra",
+      "sites": [
+        {
+          "name": "MPSC",
+          "url": "https://mpsc.gov.in/",
+          "covers": "Maharashtra Public Service Commission",
+          "priority": "A",
+          "brand": "#d9480f",
+          "icon": "landmark",
+          "type": "psc"
+        }
+      ]
+    },
+    {
+      "id": "manipur",
+      "name": "Manipur",
+      "sites": [
+        {
+          "name": "MPSC",
+          "url": "https://mpscmanipur.gov.in/",
+          "covers": "Manipur Public Service Commission",
+          "priority": "B",
+          "brand": "#1c7655",
+          "icon": "landmark",
+          "type": "psc"
+        }
+      ]
+    },
+    {
+      "id": "mizoram",
+      "name": "Mizoram",
+      "sites": [
+        {
+          "name": "Mizoram PSC",
+          "url": "https://mpsc.mizoram.gov.in/",
+          "covers": "Mizoram Public Service Commission",
+          "priority": "B",
+          "brand": "#1e4f8f",
+          "icon": "landmark",
+          "type": "psc"
+        }
+      ]
+    },
+    {
+      "id": "nagaland",
+      "name": "Nagaland",
+      "sites": [
+        {
+          "name": "NPSC",
+          "url": "https://npsc.nagaland.gov.in/",
+          "covers": "Nagaland Public Service Commission",
+          "priority": "B",
+          "brand": "#7a1f2b",
+          "icon": "landmark",
+          "type": "psc"
+        }
+      ]
+    },
+    {
+      "id": "odisha",
+      "name": "Odisha",
+      "sites": [
+        {
+          "name": "OPSC",
+          "url": "https://opsc.gov.in/",
+          "covers": "Odisha Public Service Commission",
+          "priority": "A",
+          "brand": "#1d4f91",
+          "icon": "landmark",
+          "type": "psc"
+        },
+        {
+          "name": "OSSC",
+          "url": "https://ossc.gov.in/",
+          "covers": "Odisha Staff Selection Commission",
+          "priority": "A",
+          "brand": "#b45309",
+          "icon": "briefcase",
+          "type": "board"
+        },
+        {
+          "name": "Odisha Police",
+          "url": "https://odishapolice.gov.in/",
+          "covers": "Odisha Police recruitment",
+          "priority": "B",
+          "brand": "#1e3a8a",
+          "icon": "shield",
+          "type": "police"
+        }
+      ]
+    },
+    {
+      "id": "punjab",
+      "name": "Punjab",
+      "sites": [
+        {
+          "name": "PPSC",
+          "url": "https://ppsc.gov.in/",
+          "covers": "Punjab Public Service Commission",
+          "priority": "A",
+          "brand": "#1c7655",
+          "icon": "landmark",
+          "type": "psc"
+        },
+        {
+          "name": "PSSSB",
+          "url": "https://sssb.punjab.gov.in/",
+          "covers": "Punjab Subordinate Services Selection Board",
+          "priority": "A",
+          "brand": "#b45309",
+          "icon": "briefcase",
+          "type": "board"
+        }
+      ]
+    },
+    {
+      "id": "rajasthan",
+      "name": "Rajasthan",
+      "sites": [
+        {
+          "name": "RPSC",
+          "url": "https://rpsc.rajasthan.gov.in/",
+          "covers": "Rajasthan Public Service Commission",
+          "priority": "A",
+          "brand": "#d9480f",
+          "icon": "landmark",
+          "type": "psc"
+        },
+        {
+          "name": "RSMSSB",
+          "url": "https://rsmssb.rajasthan.gov.in/",
+          "covers": "Rajasthan Staff Selection Board",
+          "priority": "A",
+          "brand": "#b45309",
+          "icon": "briefcase",
+          "type": "board"
+        },
+        {
+          "name": "Rajasthan Police",
+          "url": "https://police.rajasthan.gov.in/",
+          "covers": "Rajasthan Police recruitment",
+          "priority": "B",
+          "brand": "#1e3a8a",
+          "icon": "shield",
+          "type": "police"
+        }
+      ]
+    },
+    {
+      "id": "sikkim",
+      "name": "Sikkim",
+      "sites": [
+        {
+          "name": "SPSC",
+          "url": "https://spscskm.gov.in/",
+          "covers": "Sikkim Public Service Commission",
+          "priority": "C",
+          "brand": "#1c7655",
+          "icon": "landmark",
+          "type": "psc"
+        }
+      ]
+    },
+    {
+      "id": "tamil-nadu",
+      "name": "Tamil Nadu",
+      "sites": [
+        {
+          "name": "TNPSC",
+          "url": "https://www.tnpsc.gov.in/",
+          "covers": "Tamil Nadu Public Service Commission",
+          "priority": "A",
+          "brand": "#b3261e",
+          "icon": "landmark",
+          "type": "psc"
+        },
+        {
+          "name": "TNUSRB",
+          "url": "https://tnusrb.tn.gov.in/",
+          "covers": "Tamil Nadu Uniformed Services Recruitment Board",
+          "priority": "A",
+          "brand": "#1e3a8a",
+          "icon": "shield",
+          "type": "police"
+        },
+        {
+          "name": "TNMRB",
+          "url": "https://mrb.tn.gov.in/",
+          "covers": "Tamil Nadu Medical Services Recruitment Board",
+          "priority": "B",
+          "brand": "#0f766e",
+          "icon": "medical",
+          "type": "board"
+        }
+      ]
+    },
+    {
+      "id": "telangana",
+      "name": "Telangana",
+      "sites": [
+        {
+          "name": "TGPSC",
+          "url": "https://www.tgpsc.gov.in/",
+          "covers": "State commission",
+          "priority": "A",
+          "brand": "#6d28d9",
+          "icon": "landmark",
+          "type": "psc"
+        },
+        {
+          "name": "TGPRB",
+          "url": "https://tgprb.in/",
+          "covers": "Telangana police recruitment",
+          "priority": "A",
+          "brand": "#b3261e",
+          "icon": "shield",
+          "type": "police"
+        }
+      ]
+    },
+    {
+      "id": "tripura",
+      "name": "Tripura",
+      "sites": [
+        {
+          "name": "TPSC",
+          "url": "https://tpsc.tripura.gov.in/",
+          "covers": "Tripura Public Service Commission",
+          "priority": "B",
+          "brand": "#1c7655",
+          "icon": "landmark",
+          "type": "psc"
+        }
+      ]
+    },
+    {
+      "id": "uttar-pradesh",
+      "name": "Uttar Pradesh",
+      "sites": [
+        {
+          "name": "UPPSC",
+          "url": "https://uppsc.up.nic.in/",
+          "covers": "UP Public Service Commission",
+          "priority": "A",
+          "brand": "#b45309",
+          "icon": "landmark",
+          "type": "psc"
+        },
+        {
+          "name": "UPSSSC",
+          "url": "https://upsssc.gov.in/",
+          "covers": "UP Subordinate Services Selection Commission",
+          "priority": "A",
+          "brand": "#1c7655",
+          "icon": "briefcase",
+          "type": "board"
+        },
+        {
+          "name": "UPPRPB",
+          "url": "https://uppbpb.gov.in/",
+          "covers": "UP Police Recruitment and Promotion Board",
+          "priority": "A",
+          "brand": "#1e3a8a",
+          "icon": "shield",
+          "type": "police"
+        }
+      ]
+    },
+    {
+      "id": "uttarakhand",
+      "name": "Uttarakhand",
+      "sites": [
+        {
+          "name": "UKPSC",
+          "url": "https://ukpsc.net.in/",
+          "covers": "Uttarakhand Public Service Commission",
+          "priority": "A",
+          "brand": "#1d4f91",
+          "icon": "landmark",
+          "type": "psc"
+        },
+        {
+          "name": "UKSSSC",
+          "url": "https://sssc.uk.gov.in/",
+          "covers": "Uttarakhand Subordinate Services Selection Commission",
+          "priority": "A",
+          "brand": "#b45309",
+          "icon": "briefcase",
+          "type": "board"
+        }
+      ]
+    },
+    {
+      "id": "west-bengal",
+      "name": "West Bengal",
+      "sites": [
+        {
+          "name": "WBPSC",
+          "url": "https://wbpsc.gov.in/",
+          "covers": "West Bengal Public Service Commission",
+          "priority": "A",
+          "brand": "#7a1f2b",
+          "icon": "landmark",
+          "type": "psc"
+        },
+        {
+          "name": "WBP",
+          "url": "https://wbpolice.gov.in/",
+          "covers": "West Bengal Police recruitment",
+          "priority": "B",
+          "brand": "#1e3a8a",
+          "icon": "shield",
+          "type": "police"
         }
       ]
     }
